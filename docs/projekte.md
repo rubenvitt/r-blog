@@ -112,4 +112,5 @@ Noch nicht entschieden, ob und wie sie rein sollen: `lichtung` (laut README im A
 `witterung` (persönliche Wetter-App für genau eine angemeldete Person, läuft nur auf dem Homelab, Image privat, ohne Lizenzdatei),
 `typo3-drk-dienstabende` (TYPO3-Extension, Name, Paket und Screenshots tragen „DRK“, das auf der Website nicht vorkommen darf),
 `drk-kalender` (Terminkalender für die Vereinsseite, Name und Inhalt tragen „DRK“, teils noch Beispieldaten),
-`freiraum` (Finanz-Cockpit für Paare, Repo seit 2026-11-17, noch im Aufbau).
+`freiraum` (Finanz-Cockpit für Paare, Repo seit 2026-11-17, noch im Aufbau),
+`session-journal` (Claude-Code-Mod fürs Tagesjournal; README nennt das Repo privat und hängt in Cloud-Sessions am Vault Cockpit, das selbst noch als privat geführt ist).
