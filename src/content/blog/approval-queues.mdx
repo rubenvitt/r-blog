@@ -1,0 +1,301 @@
+---
+title: "Approval Queues: Warum eine Freigabe ein Ablaufdatum braucht"
+description: "Ein Agent schlägt um 9:12 einen Termin vor, freigegeben wird um 19:40 im Zug. Was dazwischen passiert, entscheidet, ob die Freigabe noch etwas bedeutet. Wie eine Approval Queue Stunden und Tage übersteht: gebunden an eine Aktion, befristet, vor der Ausführung neu geprüft und einmal verbraucht."
+date: 2026-11-30
+tags: ["ai", "software-engineering", "security"]
+image: ./_images/approval-queues/hero.png
+draft: false
+---
+
+import Callout from '../../components/widgets/Callout.astro';
+import LinkCard from '../../components/widgets/LinkCard.astro';
+import Accordion from '../../components/widgets/Accordion.astro';
+import CodeTabs from '../../components/widgets/CodeTabs.astro';
+
+> Eine Freigabe gilt für genau eine Aktion, bis zu einem festen Zeitpunkt und genau einmal. Und nur, solange die Welt beim Ausführen noch so aussieht wie beim Fragen.
+
+Montag, 9:12. Claude schaut über den MCP-Server von Lichtung, meiner Kalender-App, in die Woche und schlägt einen Termin vor: "Abstimmung Release", Donnerstag 14:00 bis 15:00, vier externe Teilnehmer. Freigeben kann ich das erst abends, um 19:40 im Zug, auf dem Handy. Dazwischen ist Lichtung zweimal neu deployt worden, um 15:30 ist ein anderer Termin auf Donnerstag 14:00 gerutscht, und die Claude-Session vom Vormittag ist längst zu.
+
+Was passiert beim Klick? Im besten Fall gar nichts, weil der Server merkt, dass der Vorschlag nicht mehr passt. Im schlechtesten bekommen vier Leute eine Einladung in einen Slot, der seit Stunden belegt ist, und nach dem nächsten Retry gleich noch eine.
+
+Im Post über Human in the Loop ging es darum, wann ein Agent fragen muss. Eine Frage blieb dort ausdrücklich offen: "State Persistence, Crash Recovery, und die Frage, was mit einem Approval passiert, das erst nach drei Stunden kommt." Das hier ist dieser Post.
+
+<LinkCard url="/blog/human-in-the-loop"/>
+
+Kurz zur Rollenverteilung: Lichtung hat keine AI-Features. Was in den Kalender soll, schlägt Claude vor; Lichtung führt aus, was über seinen MCP-Server ankommt. Eine Approval Queue hat Lichtung bisher nicht. Was hier steht, ist ein Entwurf, so würde ich sie bauen.
+
+## Der Dialog lebt so lange wie die Verbindung
+
+Heute läuft es so: Claude will `create_event` an Lichtung schicken, und der Client auf meinem Rechner fragt vorher "Erlauben?". Diese Rollenverteilung steht so in der [MCP-Spec](https://modelcontextprotocol.io/specification/2026-07-28/server/tools): "there SHOULD always be a human in the loop with the ability to deny tool invocations", und die Bestätigung ist Aufgabe der Anwendung, also des Clients. Lichtung bekommt davon nur ein `tools/call` zu sehen. In `CallToolRequestParams` stehen neben `name` und `arguments` nur `_meta`, `inputResponses` und `requestState`, ein Feld für eine erteilte Freigabe gibt es nicht. Ob vor dem Call ein Mensch geklickt oder eine Allow-Regel gegriffen hat, kann der Server nicht unterscheiden.
+
+Dazu hängt der Dialog an einem Prozess. Im Claude Agent SDK pausiert der `canUseTool`-Callback die Ausführung, und [die Doku](https://code.claude.com/docs/en/agent-sdk/user-input) sagt dazu: "The callback can stay pending indefinitely." Unbegrenzt heißt hier: solange der Prozess läuft. Für längere Pausen gibt es in Claude Code den Hook-Ausgang [`defer`](https://code.claude.com/docs/en/hooks#defer-a-tool-call-for-later), der den Turn beendet und die Session später per `--resume` fortsetzt, allerdings nur im nicht-interaktiven Modus mit `-p`.
+
+Und selbst wenn ich den Prozess offen ließe, hängt irgendwo dazwischen eine Verbindung mit eigener Uhr. [Cloudflare](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524/) bricht mit Error 524 ab, wenn der Origin nicht innerhalb von 125 Sekunden antwortet. Die [MCP-Spec 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/changelog) hat außerdem die Resumability von SSE-Streams gestrichen; reißt der Stream, ist der laufende Request weg, und "clients MUST re-issue it as a new request with a new request ID". Zwischen 9:12 und 19:40 liegen 10 Stunden und 28 Minuten.
+
+Wenn ich um 19:40 im Zug entscheiden will, muss die Frage also an einem Ort stehen, der den Feierabend meines Laptops übersteht. Übrig bleibt der Speicher des Tool-Servers. Für einen einzelnen Termin am Donnerstag um 14:00 mit vier Externen braucht es dort einen eigenen Datensatz.
+
+## Was in der Queue liegt
+
+So würde ich es in Lichtung bauen: Ruft Claude `create_event` mit externen Teilnehmern auf, schreibt der Server erst einmal nichts in den Kalender. Er legt eine Freigabe an und antwortet mit `approval_id` und `status: "pending"`. Das ist ein Handle, wie es die MCP-Spec für zustandsbehaftete Tools vorsieht: vom Server ausgegeben, als gewöhnliches Argument weitergereicht. Solche Handles überdauern jede einzelne Verbindung, ihre Aufbewahrungsfrist gehört in die Tool-Beschreibung, und ein Aufruf mit abgelaufenem Handle bekommt einen Tool-Fehler, der das auch so benennt.
+
+Der vollständige Datensatz bleibt auf dem Server:
+
+```json
+{
+  "approval_id": "apr_7Kq2",
+  "tool": "create_event",
+  "args": {
+    "calendar_id": "arbeit",
+    "title": "Abstimmung Release",
+    "start": "2026-12-03T14:00:00+01:00",
+    "end": "2026-12-03T15:00:00+01:00",
+    "attendees": ["4 externe Adressen"]
+  },
+  "action_digest": "sha256:...",
+  "event_uid": "0193a7f2-5c1e@lichtung",
+  "versions": { "policy": "2026-11-28", "tool_schema": "create_event@3" },
+  "requested_at": "2026-11-30T09:12:00+01:00",
+  "expires_at": "2026-12-03T12:00:00+01:00",
+  "status": "pending",
+  "decided_by": null,
+  "decided_at": null
+}
+```
+
+**action_digest** ist ein SHA-256 über `tool` und `args`, vorher kanonisiert nach RFC 8785 (JCS): Schlüssel sortiert, kein Whitespace, Zahlen in einer festen Schreibweise. JCS sortiert die Schlüssel von Objekten, Arrays bleiben in ihrer Reihenfolge. Die Liste der Teilnehmer geht also so in den Digest ein, wie Claude sie schickt. Wird aus 14:00 ein 14:30 oder kommt eine fünfte Adresse dazu, passt der Digest nicht mehr. Schickt Claude denselben Vorschlag nach einem abgerissenen Stream noch einmal, findet der Server über den Digest die offene Freigabe und gibt deren `approval_id` zurück. Die Idee stammt aus ADR-0030 im Agent Governance Toolkit von Microsoft, dort heißt es knapp: "An approval for one binding cannot authorize another."
+
+<LinkCard url="https://microsoft.github.io/agent-governance-toolkit/adr/0030-action-bound-approval-protocol/"/>
+
+**event_uid** steht fest, bevor irgendetwas an den Kalender geht. Jeder Versuch, den Termin anzulegen, benutzt dieselbe UID.
+
+**versions** hält fest, unter welcher Policy und welchem Tool-Schema gefragt wurde. Ändert ein Deploy bis zum Klick `create_event`, beschreibt die Freigabe eine Aktion, die es so nicht mehr gibt.
+
+**expires_at** leite ich aus der Sache ab. Es gilt der frühere von zwei Zeitpunkten: sieben Tage Policy-Frist oder Terminbeginn minus zwei Stunden Vorlauf. Hier also Donnerstag 12:00.
+
+**status** mit `decided_by` und `decided_at` sagt, wo die Freigabe gerade steht und wer sie wann entschieden hat.
+
+Jede Freigabe beginnt als `pending`. Mein Klick setzt sie auf `approved`, und zu einem Eintrag im Kalender führt nur der Weg weiter nach `consumed`. Alle anderen Wege enden ohne Wirkung: `denied`, wenn ich ablehne; `expired`, wenn Donnerstag 12:00 verstreicht, bevor ausgeführt wurde; `superseded`, wenn die Freigabe nicht mehr zur Lage passt, etwa weil inzwischen ein anderer Termin im Slot liegt oder eine neue Policy gilt. Auch eine Freigabe, die schon auf `approved` steht, kann noch ablaufen, überholt oder von mir zurückgezogen werden (dann `denied`), solange nichts ausgeführt ist.
+
+<figure class="not-prose my-8">
+  <svg viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="aq-states-title aq-states-desc" class="w-full max-w-full h-auto">
+    <title id="aq-states-title">Lebenszyklus einer Freigabe</title>
+    <desc id="aq-states-desc">Oben drei Zustände in einer Reihe: pending, approved, consumed, verbunden durch Pfeile. Nur dieser Weg führt zur Ausführung. Von pending und approved führt eine gestrichelte Linie zu drei Endzuständen in der unteren Reihe: denied, expired und superseded. Sie beenden die Freigabe ohne Wirkung.</desc>
+
+    <rect x="40" y="40" width="160" height="52" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+    <text x="120" y="64" text-anchor="middle" font-family="var(--font-mono)" font-size="13" fill="var(--color-text)">pending</text>
+    <text x="120" y="82" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--color-text-secondary)">9:12, Claude fragt</text>
+
+    <rect x="280" y="40" width="160" height="52" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
+    <text x="360" y="64" text-anchor="middle" font-family="var(--font-mono)" font-size="13" fill="var(--color-text)">approved</text>
+    <text x="360" y="82" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--color-text-secondary)">19:40, Klick im Zug</text>
+
+    <rect x="520" y="40" width="160" height="52" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-signal)" stroke-width="1.5"/>
+    <text x="600" y="64" text-anchor="middle" font-family="var(--font-mono)" font-size="13" fill="var(--color-text)">consumed</text>
+    <text x="600" y="82" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--color-text-secondary)">einmal, Ausführung beginnt</text>
+
+    <line x1="200" y1="66" x2="272" y2="66" stroke="var(--color-signal)" stroke-width="1.5"/>
+    <path d="M 280 66 L 271 61 L 271 71 Z" fill="var(--color-signal)"/>
+    <line x1="440" y1="66" x2="512" y2="66" stroke="var(--color-signal)" stroke-width="1.5"/>
+    <path d="M 520 66 L 511 61 L 511 71 Z" fill="var(--color-signal)"/>
+
+    <line x1="120" y1="92" x2="120" y2="130" stroke="var(--color-border)" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <line x1="360" y1="92" x2="360" y2="130" stroke="var(--color-border)" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <line x1="120" y1="130" x2="600" y2="130" stroke="var(--color-border)" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <line x1="120" y1="130" x2="120" y2="164" stroke="var(--color-border)" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <path d="M 120 172 L 115 163 L 125 163 Z" fill="var(--color-text-muted)"/>
+    <line x1="360" y1="130" x2="360" y2="164" stroke="var(--color-border)" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <path d="M 360 172 L 355 163 L 365 163 Z" fill="var(--color-text-muted)"/>
+    <line x1="600" y1="130" x2="600" y2="164" stroke="var(--color-border)" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <path d="M 600 172 L 595 163 L 605 163 Z" fill="var(--color-text-muted)"/>
+
+    <rect x="40" y="172" width="160" height="52" rx="8" fill="none" stroke="var(--color-border)" stroke-width="1"/>
+    <text x="120" y="196" text-anchor="middle" font-family="var(--font-mono)" font-size="13" fill="var(--color-text)">denied</text>
+    <text x="120" y="214" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--color-text-secondary)">abgelehnt</text>
+
+    <rect x="280" y="172" width="160" height="52" rx="8" fill="none" stroke="var(--color-border)" stroke-width="1"/>
+    <text x="360" y="196" text-anchor="middle" font-family="var(--font-mono)" font-size="13" fill="var(--color-text)">expired</text>
+    <text x="360" y="214" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--color-text-secondary)">Frist Do 12:00 vorbei</text>
+
+    <rect x="520" y="172" width="160" height="52" rx="8" fill="none" stroke="var(--color-border)" stroke-width="1"/>
+    <text x="600" y="196" text-anchor="middle" font-family="var(--font-mono)" font-size="13" fill="var(--color-text)">superseded</text>
+    <text x="600" y="214" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--color-text-secondary)">Lage hat sich geändert</text>
+
+    <text x="360" y="256" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--color-text-muted)">Die untere Reihe beendet eine Freigabe ohne Wirkung</text>
+  </svg>
+  <figcaption class="mt-3 text-center text-sm text-(--color-text-muted)">Der Lebenszyklus einer Freigabe. Nur pending → approved → consumed führt zur Ausführung.</figcaption>
+</figure>
+
+<Accordion title="Was MCP, A2A, AG-UI und OpenTelemetry dazu regeln">
+
+- **MCP Tasks** (Extension `io.modelcontextprotocol/tasks`): Ein Task wartet mit `inputRequests` auf Eingaben, der Client antwortet per `tasks/update`, und "Clients SHOULD persist task IDs to durable storage". Die `ttlMs` regelt nur, wann der Server aufräumen darf (danach endet der Task als `failed` oder ist weg), und "A task is not a higher-trust channel."
+- **MCP Multi Round-Trip Requests**: `requestState` soll an den Principal, eine kurze TTL und einen Digest der Parameter gebunden sein. Diese Maßnahmen "do not by themselves guarantee single-use", Einmaligkeit muss der Server selbst durchsetzen.
+- **A2A**: Die Spec nennt für `TASK_STATE_AUTH_REQUIRED` als Beispiel "An agent requiring human approval before a destructive action is taken". Im aktuellen Entwurf (§7.6.4, noch in keinem Release) steht, dass A2A Scope, Gültigkeit und Widerruf dieser Freigabe nicht definiert.
+- **AG-UI 1.0**: `expiresAt` an einem Interrupt ist optional und "deliberately format-unconstrained". Ob etwas abgelaufen ist, entscheidet der Consumer nach eigener Lesart.
+- **OpenTelemetry GenAI**: Ein Agent, der auf eine Freigabe wartet, lässt sich auf `invoke_agent`-Spans noch nicht abbilden. Issue #729 sagt dazu "We can't record any of this on `invoke_agent` spans today", der PR #445 mit Lifecycle-Events für Pause und Resume ist offen.
+
+Durchsetzen muss Frist, Bindung an die Aktion und Einmal-Verbrauch in allen Fällen der Server.
+
+</Accordion>
+
+## Warten im Speicher
+
+Liegt die Queue im Tool-Server, muss Claude gar nicht warten. Um 9:12 ruft es `create_event` auf, bekommt `apr_7Kq2` mit Status `pending` zurück und ist fertig, die Session darf zugehen. Um 19:40 entscheidet Lichtung selbst, ob der freigegebene Schritt noch läuft. Im Server gibt es dafür zwei Bauformen, eine Statusspalte mit Worker oder Durable Execution. Wer den Agent selbst baut und ihn warten lässt, hat noch eine dritte: den Checkpoint im Framework.
+
+**Statusspalte und Worker.** Die schlichteste Form ist eine Tabelle `approvals` und ein Worker, der die Outbox abarbeitet und fällige Einträge auf `expired` setzt. Die Frist ist eine Spalte, das Verbrauchen ein bedingtes `UPDATE`. [Nango](https://nango.dev/blog/migrating-from-temporal-to-a-postgres-based-task-orchestrator) ist diesen Weg aus der Gegenrichtung gegangen und hat Temporal durch eine Postgres-Tabelle mit Spalten wie `state` und `run_at` ersetzt, weil Temporal zu "a pretty expensive and complex queuing and scheduling system for us" geworden war. Die Skizze ist in Postgres geschrieben, das bedingte `UPDATE ... RETURNING` geht genauso in SQLite.
+
+<CodeTabs labels={["Postgres", "Temporal (Python)"]}>
+```sql
+CREATE TABLE approvals (
+  approval_id   text        PRIMARY KEY,   -- 'apr_7Kq2'
+  tool          text        NOT NULL,      -- 'create_event'
+  args          jsonb       NOT NULL,
+  action_digest text        NOT NULL,      -- sha256 über JCS(tool + args)
+  event_uid     text        NOT NULL UNIQUE,
+  versions      jsonb       NOT NULL,      -- policy, tool_schema
+  status        text        NOT NULL DEFAULT 'pending' CHECK (status IN
+    ('pending','approved','consumed','denied','expired','superseded')),
+  requested_at  timestamptz NOT NULL DEFAULT now(),
+  expires_at    timestamptz NOT NULL,      -- Donnerstag 12:00
+  decided_by    text,
+  decided_at    timestamptz,
+  executed_at   timestamptz                -- PUT bestätigt
+);
+-- derselbe Vorschlag zweimal: nur eine offene Freigabe
+CREATE UNIQUE INDEX one_open_per_action ON approvals (action_digest)
+  WHERE status IN ('pending', 'approved');
+
+-- Klick: nur die Aktion, die angezeigt wurde, und nur vor Ablauf
+UPDATE approvals SET status = 'approved', decided_by = $2, decided_at = now()
+ WHERE approval_id = $1 AND status = 'pending'
+   AND action_digest = $3 AND expires_at > now();
+
+-- nach dem Neu-Lesen der Welt: einmal verbrauchen
+UPDATE approvals SET status = 'consumed'
+ WHERE approval_id = $1 AND status = 'approved' AND expires_at > now()
+RETURNING tool, args, event_uid;
+```
+
+```python
+@workflow.defn
+class ApprovalWorkflow:
+    def __init__(self) -> None:
+        self.action_digest = ""
+        self.decision: Decision | None = None  # approved, decided_by, action_digest
+
+    @workflow.run
+    async def run(self, action_digest: str, ttl: timedelta) -> str:
+        self.action_digest = action_digest
+        try:
+            await workflow.wait_condition(lambda: self.decision is not None, timeout=ttl)
+        except asyncio.TimeoutError:
+            return "expired"
+        # approved: Activity starten (Welt neu lesen, mit event_uid idempotent ausführen)
+        return "approved" if self.decision.approved else "denied"
+
+    @workflow.update
+    def decide(self, d: Decision) -> str:
+        self.decision = d
+        return "accepted"
+
+    @decide.validator
+    def validate_decide(self, d: Decision) -> None:
+        if self.decision is not None or d.action_digest != self.action_digest:
+            raise ValueError("approval does not match the pending action")
+```
+</CodeTabs>
+
+**Durable Execution.** Temporal, Cloudflare Workflows, Inngest oder DBOS halten den Wartepunkt im Workflow-Code, die Frist ist ein durable Timer. In Temporal wartet `wait_condition` mit `timeout`. Kommt die Entscheidung als Update mit Validator, lehnt der Validator einen falschen Digest ab, und das abgelehnte Update erscheint gar nicht erst in der Event History. Activities laufen dabei at-least-once; einmalig wird die Wirkung erst durch die feste `event_uid`.
+
+- **Früher Klick:** Inngests `waitForEvent` sieht nur Events, die nach dem Wartebeginn eintreffen. Wer freigibt, bevor der Wartepunkt registriert ist, weckt ihn nie auf. Cloudflare Workflows puffert solche Events und liefert sie nach.
+- **Default-Fristen:** Cloudflares `waitForEvent` wartet ohne Angabe 24 Stunden, höchstens 365 Tage, und lässt die Instanz bei Timeout scheitern. `DBOS.recv` gibt per Default nach 60 Sekunden `None` zurück, für einen Menschen im Zug ziemlich knapp.
+- **Frist nachrüsten:** In Temporal ist der Wechsel von `timeout=None` auf einen Wert eine nicht-deterministische Änderung. Laufende Workflows brauchen dann Patching oder Versioning.
+
+**Checkpoint im Agent-Framework.** Hier wartet der Agent selbst und wacht beim Resume wieder auf. [LangGraph](https://docs.langchain.com/oss/python/langgraph/interrupts) hält den Graph bei `interrupt()` an, der Checkpointer speichert den Zustand, und beim Resume startet der Node von vorn - alles vor dem `interrupt()` läuft also ein zweites Mal und muss idempotent sein. Im [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/human_in_the_loop/) serialisierst du den `RunState`, und laut Doku gilt: "Approval permits a tool call to execute; it does not guarantee exactly-once execution." `RunState.from_json()` authentifiziert außerdem weder den Snapshot noch die Person, die ihn einreicht. Das Vercel AI SDK 7 antwortet bei `toolApproval` mit einer `tool-approval-request`, und mit `experimental_toolApprovalSecret` signiert der Server die Anfragen per HMAC, sodass eine gefälschte Freigabe vor dem Tool scheitert. Frist und Einmal-Verbrauch baut in allen drei Fällen die App drumherum.
+
+<Callout type="info">
+**Nachtrag zum HITL-Post:** `needsApproval` an `tool()` ist in AI SDK 7 deprecated, neue Freigabe-Logik kommt über `toolApproval` am Aufruf oder am Agent. Und MCP-Elicitation läuft seit der Spec 2026-07-28 in Runden: Der Server beendet den Request mit `input_required`, der Client wiederholt ihn mit den Antworten.
+</Callout>
+
+## 19:40: Was beim Klick passiert
+
+Um 19:40 sehe ich die Freigabe im Zug auf dem Handy. Was dort steht, rendert der Server aus den gespeicherten `args`: "Abstimmung Release", Do 3.12., 14:00-15:00, die vier Adressen ausgeschrieben, darunter "gilt bis Do 12:00". Den Satz, den Claude um 9:12 dazu formuliert hat ("Termin mit dem Team abstimmen"), zeigt die Ansicht nicht an. Checkmarx hat im September 2025 mit ["Lies-in-the-Loop"](https://checkmarx.com/zero-post/bypassing-ai-agent-defenses-with-lies-in-the-loop/) gezeigt, dass eine Prompt Injection den Text im Bestätigungsdialog selbst so manipulieren kann, dass er einen harmlosen Plan beschreibt. Auf dem Handy steht deshalb nur, was auch ausgeführt wird, und die App schickt beim Klick den Digest dessen mit, was sie angezeigt hat.
+
+Wie so eine Fläche für Freigaben aussehen kann, steht im Post über Oberflächen jenseits des Chats.
+
+<LinkCard url="/blog/die-bessere-ui-ist-kein-chat"/>
+
+Ich tippe auf "Freigeben". Der Server setzt `apr_7Kq2` auf `approved` und geht sie durch, bevor irgendeine Einladung rausgeht:
+
+```typescript
+// Lichtung, Klick auf "Freigeben" (Entwurf)
+const a = await approvals.approve("apr_7Kq2", { by: me, shownDigest });
+if (!a) return stop(); // abgelaufen, schon entschieden oder anderes angezeigt
+if (!sameVersions(a.versions, current())) return supersede(a);
+if (!(await slotIsFree(a.args))) return supersede(a, freshTimes(a.args));
+await db.tx(async (tx) => {
+  if (!(await tx.consume(a.approval_id))) return; // lief schon
+  await tx.outbox.add({ uid: a.event_uid, args: a.args });
+});
+// Worker: PUT mit If-None-Match: *, wiederholt bis 201 oder 412,
+// dann executed_at setzen
+```
+
+### Gilt die Freigabe noch?
+
+`approve` gelingt nur, solange die Freigabe auf `pending` steht, `expires_at` noch nicht erreicht ist und der Digest, den die App mitschickt, zum gespeicherten `action_digest` passt. Damit hängt mein Klick an der Aktion, die ich gesehen habe. Wurde die Freigabe zwischen Anzeige und Klick ausgetauscht, passt der Digest nicht, und nichts geht raus.
+
+Bleiben die `versions`. Hat einer der zwei Deploys die Policy geändert oder `create_event` auf ein neues Schema gehoben, wird der Eintrag `superseded` und mir neu vorgelegt.
+
+### Sieht die Welt noch so aus?
+
+ADR-0030 prüft beim Ausführen die Aktion und die Regeln, den Zustand draußen lässt sie aus. Der hat sich aber geändert: Seit Montag 15:30 belegt ein anderer Termin den Donnerstag um 14:00. Also liest der Server Free/Busy direkt vor dem Schreiben neu, findet den Slot belegt, setzt `superseded` und legt frische Vorschläge in die Queue. Bei Buchungslinks macht Lichtung das heute schon so, dort kommt in dem Fall ein 409 mit frischen Zeiten. In ["Mind the Gap"](https://arxiv.org/abs/2508.17155) heißt diese Lücke TOCTOU, Time of Check to Time of Use: Ein Agent prüft externen Zustand, der sich bis zur Nutzung ändert. Lilienthal und Hong haben dafür einen Benchmark mit 66 realistischen Aufgaben gebaut.
+
+### Läuft es genau einmal?
+
+Ein Kalenderserver mit Server-Scheduling ([RFC 6638](https://www.rfc-editor.org/rfc/rfc6638)) verschickt beim PUT mit Teilnehmern die Einladung selbst, `SCHEDULE-AGENT=SERVER` ist der Default. Der PUT ist dann der Versand. ADR-0030 verlangt für "irreversible or externally visible actions", dass die Freigabe "in the same transaction or idempotency boundary that starts execution" verbraucht wird. Im Entwurf greift beides ineinander: `consumed` und der Auftrag an die Outbox landen in derselben Transaktion, und die feste `event_uid` macht jeden PUT danach wiederholbar.
+
+Geht ein PUT durch und die Antwort verloren, schickt der Worker denselben Pfad mit `If-None-Match: *` noch einmal. Der Pfad leitet sich aus der UID ab, also bekommt der Retry 412 und keinen zweiten Termin ([RFC 4791](https://www.rfc-editor.org/rfc/rfc4791), §5.3.2). 201 oder 412 auf diesem Pfad heißen beide, dass der Termin dort liegt, und erst dann setzt der Worker `executed_at`. Scheitert der PUT endgültig, weil der Kalender weg ist oder die Berechtigung fehlt, bekomme ich eine Meldung und Claude beim nächsten Abruf über das Handle den Fehler.
+
+<LinkCard url="/blog/tools-sind-keine-prompts"/>
+
+### Wer führt aus?
+
+Lichtung selbst, deterministisch: In der Freigabe stehen `tool` und `args` vollständig, ein Modell braucht der Server für den PUT nicht. Ein kalter Prompt-Cache oder ein Modellwechsel während der Pause spielt damit keine Rolle. Claude erfährt das Ergebnis beim nächsten Mal über das Handle, egal aus welcher Session. In unserem Fall steht um 19:41 `superseded` in der Queue, darunter neue Zeiten für Donnerstag, und an die vier Externen ist nichts rausgegangen.
+
+## Frist und Kanal
+
+Eine Freigabe ohne Ablaufdatum wartet im Zweifel ewig, naja, oder bis jemand die Datenbank aufräumt. Bei `apr_7Kq2` stand `expires_at` auf Donnerstag 12:00. Läuft die Frist ab, setzt der Server `expired`, ein Termin entsteht nicht mehr. ADR-0030 schreibt dafür `fail_closed_on_timeout: true` vor und erklärt Auto-Approve bei Timeout für deprecated. Das [Durable-Task-Pattern](https://learn.microsoft.com/en-us/azure/durable-task/common/durable-task-human-interaction) für menschliche Interaktion baut das als Race zwischen Timer und Antwort; feuert der Timer zuerst, lehnt die Orchestrierung im Beispiel der Doku ab.
+
+Vor dem Ablauf darf die Queue erinnern. BPMN kennt dafür den non-interrupting Timer, der feuert, ohne die Aufgabe abzubrechen. Läge eine Freigabe wie `apr_7Kq2` am Mittwochabend noch offen, käme eine Erinnerung, und sie bliebe offen bis Donnerstag 12:00.
+
+Kommt die Freigabe per Mail, darf der Link selbst nichts auslösen. [RFC 8058](https://www.rfc-editor.org/rfc/rfc8058.html) hält für One-Click-Unsubscribe fest, dass "anti-spam software often fetches all resources in mail header fields automatically, without any action by the user". Ein Link, der schon per GET freigibt, kann also von einem Scanner ausgelöst werden, ohne dass irgendwer zugestimmt hat. Der Link öffnet deshalb nur eine Bestätigungsseite, freigegeben wird per POST. Dabei prüft der Server, wer klickt, und nimmt jedes Token nur einmal an. [Outlook Actionable Messages](https://learn.microsoft.com/en-us/outlook/actionable-messages/security-requirements) machen das mit einem signierten JWT vor, dessen `sub` den Klickenden nennt, plus einem Limited Purpose Token gegen Replay.
+
+[Anthropic schreibt über Claude Code](https://www.anthropic.com/engineering/claude-code-auto-mode), dass Nutzer 93% der manuellen Permission-Prompts ohnehin annehmen, und nennt die Folge approval fatigue: Irgendwann schaut niemand mehr richtig hin. Eine lange Queue verschärft das, und das Rubber-Stamping aus dem HITL-Post kommt asynchron zurück. Freigaben gehören deshalb nur an Stellen, an denen sie etwas entscheiden, etwa wenn eine Einladung an vier Externe rausgeht. Ein Blocker im eigenen Kalender kann ohne Rückfrage laufen. Messen würde ich die Prüfdauer, die Ablehnungsquote und den Anteil abgelaufener Freigaben. Eine Ablehnungsquote nahe null bei Prüfdauern von zwei Sekunden sagt ziemlich deutlich, was da passiert, und ein hoher Anteil abgelaufener Freigaben heißt, dass die Queue im Alltag liegen bleibt.
+
+## Wie viel Maschine das Warten braucht
+
+Wie viel Infrastruktur du dafür hinstellst, hängt vor allem davon ab, wie lange gewartet wird und wie oft.
+
+**Minuten, und jemand sitzt davor.** Der Dialog im Client reicht: Ich klicke, und der Tool-Call läuft weiter, solange die Verbindung steht. Reißt sie ab, fragt Claude eben nochmal.
+
+**Stunden bis Tage, ein Schritt.** Eine Tabelle mit einem Worker, der fällige Einträge auf `expired` setzt, dazu ein Handle wie `apr_7Kq2`, über das der Client später den Ausgang abfragt. So würde ich die Queue in Lichtung bauen, und für die meisten MCP-Server dürfte das reichen.
+
+**Viele Wartepunkte oder mehrere Stufen.** Hier lohnt sich Durable Execution, weil die Engine Timer, Wiederaufnahme und den Zustand zwischen den Schritten übernimmt, den du sonst selbst in Spalten nachbauen würdest.
+
+Bei Tabelle und Durable Execution bleiben die Schritte beim Klick dieselben: Digest vergleichen, Frist prüfen, die Welt neu lesen und erst dann die Freigabe einmal verbrauchen. Das Neu-Lesen gehört auch in den Fünf-Minuten-Dialog, der Slot kann inzwischen weg sein.
+
+Der Post gehört zu einer Reihe:
+
+- **Tools sind keine Prompts** hat Idempotenz, Auth und Audit für Agent-Aktionen festgelegt. Beim Resume wird Idempotenz Pflicht, weil derselbe Call nach Stunden ein zweites Mal ankommen kann.
+- **Approval ist kein UX-Bug** hat geklärt, wann ein Agent fragen muss.
+- **Chat ist die Oberfläche, die zuerst kam** hat das Approval-Panel beschrieben. Es bekommt jetzt eine Zeitachse mit ausstehenden, abgelaufenen und überholten Einträgen.
+- **Observability für AI-Features** hat die Spans geliefert, ein wartender Agent fehlt in den OTel-Konventionen noch.
+- **Revisionssicheres Logging** beantwortet, wer was freigegeben hat und was danach tatsächlich lief. Mit `action_digest` und `decided_by` lassen sich beide Seiten nebeneinanderlegen.
+
+<LinkCard url="/blog/observability-ai-features"/>
+
+<LinkCard url="/blog/revisionssicheres-logging-agent-contract"/>
+
+Spannend fände ich noch, die Entscheidungen selbst auszuwerten: `approved`, `denied` und ein künftiges `edited` als Eval-Signal dafür, welche Agent-Vorschläge Menschen umschreiben oder ablehnen. Aber das ist ein anderer Post.
+
+> Eine Freigabe, die um 19:40 noch etwas bedeuten soll, braucht ein Ablaufdatum, einen Digest, einen einmaligen Verbrauch und einen Server, der vor dem Ausführen noch einmal in den Kalender schaut.
