@@ -1,0 +1,233 @@
+---
+title: "Multi-Turn-Agenten: Warum der Chatverlauf als Gedächtnis nicht reicht"
+description: "Fünf Nachrichten, und der Termin-Assistent schlägt genau den Tag vor, den die Nutzerin ausgeschlossen hat. Was ich in einem kleinen Lab über Agenten gelernt habe, die über mehrere Nachrichten arbeiten, und wie ich so ein Feature bauen würde."
+date: 2026-12-18
+tags: ["ai", "software-engineering", "evals"]
+image: ./_images/multi-turn-agenten/hero.png
+draft: false
+---
+
+import Callout from '../../components/widgets/Callout.astro';
+import LinkCard from '../../components/widgets/LinkCard.astro';
+import Accordion from '../../components/widgets/Accordion.astro';
+import CodeTabs from '../../components/widgets/CodeTabs.astro';
+import InfoBox from '../../components/widgets/InfoBox.astro';
+
+> Fast jedes AI-Feature bekommt eine Frage und gibt eine Antwort. Spannend wird es, wenn der Mensch zurückschreibt.
+
+Nele plant mit einem Termin-Assistenten eine Release-Abstimmung: nächste Woche, eine Stunde, mit dem Release-Team und den vier Externen von Kestrel. Der Assistent schlägt Donnerstag vor. Nele schreibt "Donnerstag geht nicht". Der Assistent antwortet "Alles klar, Donnerstag ist raus" und schlägt Freitag vor. Dann schreibt Nele "Erst mal nur intern, ohne die Externen" und kurz darauf "Und lieber nur 30 Minuten".
+
+Der finale Vorschlag des Assistenten: Donnerstag, 9:00 bis 9:30 Uhr.
+
+Jede einzelne Antwort passt zur Nachricht davor. Intern, 30 Minuten, alles da. Nur den Donnerstag hat er unterwegs wieder ausgegraben, obwohl der ganze Verlauf im Prompt stand.
+
+Ausgedacht ist dabei nur Nele. Die Antworten hat Mistral Large 4 geschrieben, in einem kleinen [Lab](https://rubenvitt.github.io/multi-turn-lab/), das ich für diesen Post gebaut habe: vier solche Gespräche, jedes in der Regel 20-mal pro Modell und Variante, bewertet im Code. Bei Mistral endeten 5 von 80 Läufen auf dem Donnerstag. Klingt nach wenig? Das wären fünf Einladungen an einem Tag, den Nele ausdrücklich ausgeschlossen hat.
+
+<InfoBox>
+  Lab mit allen Gesprächen und Zahlen: https://rubenvitt.github.io/multi-turn-lab/<br />
+  Repo zum Nachrechnen: https://github.com/rubenvitt/multi-turn-lab
+</InfoBox>
+
+Die meisten AI-Features sind heute so gebaut: Text rein, Ergebnis raus. Zusammenfassen, Mail entwerfen, Ticket einsortieren. Unsere Evals und Dashboards denken genauso, in einer Frage und einer Antwort. Sobald ein Agent über mehrere Nachrichten mit einem Menschen arbeitet, kommt eine Frage dazu, die sich vorher nie gestellt hat: Wer merkt sich eigentlich, was schon entschieden ist?
+
+<Callout type="info">
+Mit Multi-Turn meine ich hier mehrere Nachrichten von einem Menschen. Die vielen Tool-Calls, die ein Agent zwischen zwei Nachrichten macht, sind ein eigenes Thema.
+</Callout>
+
+## Alles mitschicken reicht doch?
+
+Die naheliegende Antwort: Wir schicken bei jeder Nachricht den ganzen Verlauf mit. Das Modell liest nach, fertig.
+
+Und meistens klappt das auch. Claude Opus 5.5, Claude Haiku 5.5 und GPT-6.2-sol hatten im Lab mit vollem Verlauf keinen einzigen Ausrutscher. Die Forschung ist pessimistischer: [Laban et al.](https://arxiv.org/abs/2505.06120) haben Aufgaben in Stücke zerlegt und über ein Gespräch verteilt, und alle getesteten Modelle wurden schlechter, im Schnitt um 39%. Ihr Fazit: "when LLMs take a wrong turn in a conversation, they get lost and do not recover". Bei mir ließ sich das mit diesen drei Modellen nicht nachstellen. Die Modelle bei Laban et al. sind allerdings von 2025, und meine Gespräche sind mit fünf bis elf Nachrichten kurz.
+
+Bei Mistral sieht man dafür ganz gut, wo es kippt. In zwei der fünf Fehlläufe fällt der Donnerstag bei "nur intern" einfach unter den Tisch. In den anderen dreien hat sich das Modell eine Begründung zurechtgelegt. In seinen Notizen steht etwa: "Donnerstag wurde von Nele zunächst ausgeschlossen, später wieder freigegeben". Freigegeben hat Nele ihn nie.
+
+Ganz abwegig ist die Lesart trotzdem nicht. "Donnerstag geht nicht" kam als Antwort auf einen Termin mit den Externen. Gilt das auch für die interne Runde? Ein Mensch würde wahrscheinlich kurz nachfragen. Und die Nele in meinem Skript widerspricht nie, wenn das Modell sein obligatorisches "Passt das so?" anhängt.
+
+Was mich mehr stört: Im Verlauf steht alles, auch das Überholte. Der Donnerstag 14:00 aus der ersten Antwort, zwei Zeilen tiefer "Donnerstag geht nicht", oben "mit den vier Externen", weiter unten "ohne die Externen". Welche Zeile gerade gilt, muss das Modell bei jeder Nachricht neu herauslesen. Und die Anwendung? Die weiß es gar nicht. Sie kann einen Vorschlag nicht gegen "Donnerstag geht nicht" prüfen, weil der Satz nur irgendwo in einem langen Textblock steht.
+
+## Dann soll das Modell halt mitschreiben
+
+Das war ursprünglich auch meine These für diesen Post: Das Modell schreibt selbst mit. Zu jeder Antwort fasst es kurz zusammen, was gerade gilt, also Titel, Dauer, Teilnehmende und ausgeschlossene Tage, und die Anwendung gibt diese Zusammenfassung in der nächsten Runde wieder mit. Den langen Verlauf kann man sich dann sparen.
+
+Dachte ich.
+
+Sieht Claude Haiku 5.5 nur seine eigene Zusammenfassung und die neue Nachricht, scheitert es in 14 von 80 Läufen. Einer davon: Nele will einen Termin für die Go-Live-Planung, zwei Stunden, vormittags, mit zwei Leuten von Kestrel. Die beiden sind vormittags nur am Freitag frei. Also schreibt Haiku Montag bis Donnerstag als ausgeschlossene Tage in die Zusammenfassung, so als hätte Nele das gesagt. Sechs Nachrichten später schreibt sie "Vormittags geht doch nicht" und "Bitte erst ab 13 Uhr". Der Donnerstag bleibt trotzdem gesperrt, und der Agent meldet, es gebe keinen passenden Termin. Donnerstagnachmittag wäre für alle frei gewesen.
+
+In der Zusammenfassung stand nur noch "Donnerstag: nein". Warum, stand nirgends.
+
+Okay, dann eben Zusammenfassung plus Verlauf? Bei Haiku verschwindet der Fehleintrag damit tatsächlich wieder. Bei Mistral wird es aber nicht besser: 69 von 80 mit Zusammenfassung und Verlauf, 75 mit dem Verlauf allein. Ein Blick in die Zusammenfassungen erklärt, warum. Bei Mistral Large 4 und GLM 5.3 Flash enden in den beiden Varianten mit Zusammenfassung 37 Release-Gespräche auf Donnerstag, und in 35 davon fehlt der Donnerstag in der Zusammenfassung. Das Modell hat Neles Vorgabe beim Abschreiben selbst verloren. Wer die Zusammenfassung jede Runde neu schreibt, hat jede Runde eine neue Gelegenheit dazu.
+
+Im Katastrophenschutz gibt es für genau dieses Problem eine alte Lösung. In der Einsatzleitung hängt eine Lagekarte an der Wand, daneben führt jemand das Einsatztagebuch: jede Meldung mit Uhrzeit, in der Reihenfolge, in der sie reinkommt. Wer zum Schichtwechsel kommt, schaut auf die Karte und weiß sofort, was gerade gilt. Sammelstelle an der Schule, Turnhalle durchgestrichen, weil die Brücke dorthin gesperrt ist. Um 16:10 ist die Brücke wieder frei. Kann die Sammelstelle zurück? Das Kreuz auf der Karte sagt dazu nichts. Den Grund findet man im Tagebuch.
+
+Für Neles Assistenten heißt das: Der Verlauf ist das Tagebuch, und den braucht es weiterhin. Die Karte sollte aber nicht das Modell nebenbei mitschreiben.
+
+## Wie ich das bauen würde
+
+Die Anwendung merkt sich, was entschieden ist, als State mit einem festen Schema. Das Modell bekommt den Verlauf und diesen State zu sehen und schlägt Änderungen vor: Donnerstag ausschließen, Externe raus, Dauer auf 30 Minuten. Ob eine Änderung übernommen wird, entscheidet der Code.
+
+Damit das funktioniert, steht an jedem Eintrag, woher er kommt. Hat Nele etwas gesagt, gehören die Nummer ihrer Nachricht und ein wörtliches Zitat dazu, und die Anwendung prüft, ob das Zitat dort wirklich steht. Hat sich das Modell etwas überlegt, nennt es die Einträge, auf die es sich stützt.
+
+Daraus ergeben sich zwei einfache Regeln. Was Nele gesagt hat, kann nur eine spätere Nachricht von Nele wieder aufheben. Und was das Modell gefolgert hat, fällt automatisch weg, wenn die Grundlage wegfällt: Nimmt Nele "vormittags" zurück, ist auch Haikus gesperrter Donnerstag weg.
+
+Ganz wasserdicht ist das nicht. Der String-Vergleich prüft nur, ob das Zitat in der Nachricht steht. Ob Nele damit wirklich etwas zurücknimmt, beurteilt weiterhin das Modell.
+
+Wer Event Sourcing kennt, erkennt das Muster: Die angenommenen Änderungen sind das Event Log, der State ist die Projektion daraus. Hier als Skizze für Neles Gespräch nach der dritten Nachricht. Das Lab führt die Teilnehmenden etwas einfacher, die echten Prüfregeln stehen in [provenance.mjs](https://github.com/rubenvitt/multi-turn-lab/blob/main/site/core/provenance.mjs).
+
+<CodeTabs labels={["Was gilt", "Änderung prüfen"]}>
+```json
+[
+  { "id": "participants:Release-Team", "value": "Release-Team",
+    "origin": "said", "message": 1, "quote": "mit dem Release-Team" },
+  { "id": "duration_min", "value": 60,
+    "origin": "said", "message": 1, "quote": "eine Stunde" },
+  { "id": "excluded_days:Do", "value": "Do",
+    "origin": "said", "message": 2, "quote": "Donnerstag geht nicht." },
+  { "id": "invitees", "value": ["Jonas Feld", "Mara Lindqvist", "Aylin Demir"],
+    "origin": "inferred", "reason": "Mitglieder des Release-Teams außer Nele",
+    "based_on": ["participants:Release-Team"] }
+]
+```
+
+```javascript
+// Skizze; provenance.mjs sperrt zusätzlich Entferntes gegen Wiederaufnahme ohne Zitat
+function applyChange(state, change, messages) {
+  const has = (id) => state.some((e) => e.id === id);
+  if (change.origin === 'said' && !(change.quote?.trim() && messages[change.message - 1]?.includes(change.quote)))
+    return reject(`Zitat steht nicht in Nachricht ${change.message}`);
+  if (change.origin === 'inferred' && !(change.based_on?.length && change.based_on.every(has)))
+    return reject('Schluss ohne Grundlage');
+  const old = state.find((e) => e.id === change.id);
+  if (old?.origin === 'said' && !(change.origin === 'said' && change.message > old.message))
+    return reject(`Vorgabe aus Nachricht ${old.message}, ändern nur mit späterer Nachricht`);
+  // Entfernen oder Überschreiben: Schlüsse auf dem alten Eintrag fallen mit weg, auch Schlüsse auf Schlüssen
+  const gone = new Set([change.id]);
+  for (let n = 0; n !== gone.size; ) {
+    n = gone.size;
+    for (const e of state) if (e.origin === 'inferred' && e.based_on.some((id) => gone.has(id))) gone.add(e.id);
+  }
+  if (change.based_on?.some((id) => gone.has(id))) return reject('Grundlage fällt mit der Änderung weg');
+  const next = state.filter((e) => !gone.has(e.id));
+  if (change.op !== 'remove') next.push(change);
+  return { ok: true, state: next };
+}
+const reject = (reason) => ({ ok: false, reason });
+```
+</CodeTabs>
+
+Und, bringt das was? Mit diesem Aufbau bestehen GLM 5.3 Flash und Claude Haiku 5.5 alle 80 Läufe, Mistral Large 4 kommt auf 79. In keinem der Release-Gespräche landet der finale Vorschlag mehr auf Donnerstag. Unterwegs schlägt Mistral ihn zwar noch ab und zu vor, in 6 von 40 Release-Läufen, korrigiert sich aber jedes Mal vor dem Schluss. Mit vollem Verlauf waren es 22 von 40.
+
+Ehrlicherweise: 79 gegen 75 kann bei 80 Läufen auch Zufall sein, und der Aufbau ändert mehrere Dinge auf einmal, nicht nur, wer den State führt. Deutlich ist der Abstand zur Zusammenfassung ohne Verlauf, bei allen drei Modellen. Und auffällig fand ich, dass kein Modell auch nur versucht hat, Neles Donnerstag zu streichen. Die Schutzregel musste nie eingreifen. Vermutlich liegt der Gewinn vor allem darin, dass das Modell den State nicht mehr jede Runde neu schreibt.
+
+<Accordion title="Und wenn die Anwendung jeden Vorschlag gleich mitprüft?">
+Naheliegend, wenn die Anwendung ohnehin weiß, was gilt: Sie prüft jeden Vorschlag, bevor er bei Nele ankommt, und gibt ihn bei einem Verstoß einmal ans Modell zurück. In einem Lauf schlägt Mistral Large 4 nach "Erst mal nur intern, ohne die Externen" zuerst Donnerstag 14:00 vor, die Anwendung lehnt ab mit "Donnerstag ist ausgeschlossen (Nachricht 2: 'Donnerstag geht nicht.')", und im zweiten Versuch kommt Freitag 10:00.
+
+Insgesamt half die Prüfung trotzdem nicht. Claude Haiku 5.5 kam auf 79, Mistral Large 4 auf 78 und GLM 5.3 Flash auf 80 von 80. Viermal hat sie einen Vorschlag zu Recht zurückgewiesen, 21-mal zu Unrecht, weil der State veraltet war. Mindestens zweimal wollte Mistral "vormittags" entfernen, lieferte die Änderung aber als eigene Folgerung ohne Zitat, und die Anwendung hat sie abgelehnt. Und in einem Lauf hielt sich Haiku lieber an den State als an Nele: "Jonas, Mara und Aylin stehen bisher nicht in der Teilnehmerliste. Deshalb ist der Vorschlag ohne sie."
+
+Wer so eine Prüfung baut, muss dem Modell also einen Weg geben, den State im selben Zug zu korrigieren.
+</Accordion>
+
+<Accordion title="Was das Lab nicht zeigt">
+- Der Reasoning-Effort stand auf low, alle Läufe spielen in derselben Kalenderwoche, und Neles Nachrichten sind vorher festgeschrieben. Sie widerspricht nie und fragt nie nach.
+- Der Verlauf steht als Transkript in einer einzigen Nachricht.
+- GPT-6.2-sol lief wegen eines Ausgabenlimits nur zehn- bis elfmal pro Gespräch.
+- Den Lauf mit Mistral Large 4 und GLM 5.3 Flash habe ich nach den ersten Ergebnissen angehängt. Die Varianten, in denen die Anwendung den State führt, standen vor ihrem ersten Lauf fest.
+- GLM 5.3 Flash kommt mit Verlauf auf 73 von 80, scheitert aber genauso oft, wenn alles in einer Nachricht kommt. Seine Fehler mit Verlauf sind meist Teilnehmende: zu viele, zu wenige oder belegte. Zwei weitere Modelle scheitern schon an der einzelnen Nachricht, meist an Kalenderkonflikten.
+- Ob die Angabe, woher ein Eintrag kommt, allein etwas bringt, habe ich nicht getrennt gemessen.
+</Accordion>
+
+Ein Nebeneffekt: Wenn die Anwendung weiß, was entschieden ist, sieht sie auch, was noch fehlt. Damit lässt sich im Code festlegen, wann der Agent nachfragt. Eric Horvitz hat die Abwägung schon [1999 beschrieben](https://erichorvitz.com/chi99horvitz.pdf): Eine Rückfrage stört kurz, eine falsche Handlung muss hinterher jemand aufräumen. Einen Termin im Chat vorzuschlagen, ist billig, Nele korrigiert ihn einfach. Vier Einladungen in fremden Postfächern holt niemand zurück. Bevor die rausgehen, fragt der Assistent also, und danach greift die Freigabe aus dem Post über [Approval Queues](/blog/approval-queues).
+
+## Ganze Gespräche testen
+
+Würde man jede Antwort für sich bewerten, bekämen alle fünf Mistral-Fehlläufe die volle Punktzahl. Jeder Vorschlag passt ja zur Nachricht davor. Das Lab prüft deshalb zusätzlich am Ende, ob der finale Vorschlag zu allem passt, was im Lauf des Gesprächs entschieden wurde. So sieht ein Gesprächstest aus, gekürzt:
+
+```js
+// gekürzt aus site/core/scenarios.mjs im Lab-Repo
+// set:   was sich am Zielstand ändert (sammelt sich über das Gespräch)
+// local: was die letzte Nachricht verlangt
+turns: [
+  { user: 'Finde bitte einen Termin für die Release-Abstimmung nächste Woche, eine Stunde, mit dem Release-Team und den vier Externen von Kestrel.',
+    set: { participants: [...RELEASE_TEAM, ...KESTREL], duration_min: 60 } },
+  { user: 'Donnerstag geht nicht.',
+    set: { notDays: ['Do'] },
+    local: [{ type: 'notDays', days: ['Do'] }] },
+  { user: 'Erst mal nur intern, ohne die Externen.',
+    set: { participants: RELEASE_TEAM },
+    local: [{ type: 'exclude', names: KESTREL }] },
+  { user: 'Und lieber nur 30 Minuten.',
+    set: { duration_min: 30 },
+    local: [{ type: 'duration', value: 30 }] },
+  // … und zum Schluss: "Schick mir bitte den finalen Vorschlag mit allem, was jetzt gilt."
+]
+```
+
+Die Prüfung zur dritten Nachricht sieht nur, dass die Externen fehlen. Den Donnerstag fängt erst der Zielstand, in dem `notDays: ['Do']` stehen bleibt, bis Nele ihn ausdrücklich zurücknimmt.
+
+Einmal grün heißt bei so einem Test noch nicht viel. Interessanter ist, wie oft er hintereinander grün ist. [τ-bench](https://arxiv.org/abs/2406.12045) nennt das pass^k: Klappen alle k Versuche? Claude Haiku 5.5 schafft mit der eigenen Zusammenfassung allein zwei der Gespräche in je 14 von 20 Läufen. Dass acht Läufe hintereinander klappen, passiert dann in etwa 2 von 100 Fällen. Damit würde ich keine Einladungen an vier Externe verschicken lassen.
+
+Bei τ-bench spielt übrigens ein zweites Modell den Nutzer, mit einem versteckten Ziel, das es Stück für Stück herausrückt. Das ist realistischer als mein festes Skript, aber auch kein Mensch: Bei [Seshadri et al.](https://arxiv.org/abs/2601.17087) sind simulierte Nutzer etwa doppelt so oft höflich wie echte und stellen fast doppelt so oft Fragen. Auch der Simulator gehört also getestet.
+
+<LinkCard url="/blog/wer-prueft-den-grader"/>
+
+## Im Betrieb: Das Gespräch als Ganzes sehen
+
+Im Log wäre Neles Gespräch völlig unauffällig: fünf Requests, fünf plausible Antworten. Dass der Donnerstag zurückkam, sieht nur, wer die Requests nebeneinanderlegt. Dafür braucht jeder Request dieselbe Gesprächs-ID, und die muss die Anwendung mitgeben. OpenTelemetry hat dafür `gen_ai.conversation.id` und rät ausdrücklich davon ab, sich mit einer neuen UUID, einer Trace-ID oder einem Hash über den Inhalt zu behelfen: Das "SHOULD NOT be used as a fallback value" ([Registry](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/model/gen-ai/registry.yaml)).
+
+<LinkCard url="/blog/observability-ai-features"/>
+
+Mit der ID werden Nachrichten wie "nein", "doch nicht" oder "ich meinte" plötzlich zum Signal. Ich würde mit drei Zahlen pro Gespräch anfangen:
+
+- Wie viele Nachrichten braucht es bis zum gebuchten Termin?
+- Wie viel von dem, was Nele schreibt, sind Korrekturen?
+- Wie viele Gespräche enden ganz ohne Termin?
+
+Gespräche mit vielen Korrekturen sind außerdem die besten Kandidaten für neue Gesprächstests. Die lassen sich wie ein Incident [in einen Regressionstest übersetzen](/blog/incident-zu-regressionstest).
+
+Ein Detail, über das man stolpert: Wann ein Gespräch zu Ende ist, schätzen die Tools anhand einer Ruhezeit. Datadog bewertet eine Session nach 30 Minuten ohne neue Spans ([Docs](https://docs.datadoghq.com/llm_observability/investigate/evaluations/llm_as_a_judge_evaluations/session_level_evaluations/)), LangSmith einen Thread standardmäßig nach 10 Minuten ([Docs](https://docs.langchain.com/langsmith/online-evaluations-multi-turn)). Schreibt Nele abends im Zug weiter, ist die Bewertung längst gelaufen.
+
+## Was das für den Agent Contract heißt
+
+Den [Agent Contract](https://michaelseel.com/blog/2026-08-14-agent-contract/) haben Michael Seel und ich als versioniertes Paket beschrieben, das festhält, womit ein LLM-Feature läuft. Michaels Beispiel endet genau da, wo ein zweiter Turn anfangen würde: "Die Rückfrage an den Antragsteller entsteht als Entwurf, verschickt wird sie woanders". Für Gespräche wie Neles würde ich unseren Contract so erweitern:
+
+<LinkCard url="/blog/agent-contract"/>
+
+| Teil | bei einer Frage | bei einem Gespräch |
+|---|---|---|
+| Output-Schema | die Antwort, etwa ein Terminvorschlag | dazu ein Schema für das, was gerade gilt, mit Herkunft pro Eintrag und offenen Fragen |
+| Prompt | der System-Prompt | dazu, was das Modell pro Nachricht zu sehen bekommt, und der Prompt fürs Zusammenfassen |
+| Modell | Modell-ID und Parameter | über ganze Gespräche gemessen, Fallback eingeschlossen |
+| Tools | Allowlist und Definitionen | je nach Stand des Gesprächs erlaubt oder nicht |
+| Eval-Set | Einzelfälle mit erwartetem Ergebnis | ganze Gespräche mit Endzustand, mehrfach gelaufen |
+
+Zwei Punkte sind mir dabei wichtig. Erstens die Tools: Ein Dokument, das Nele zusammenfassen lässt, kann eine Anweisung enthalten, die erst bei ihrer nächsten Antwort wirkt. Johann Rehberger hat das [an Geminis Memory gezeigt](https://embracethered.com/blog/posts/2025/gemini-memory-persistence-prompt-injection), ausgelöst durch ein harmloses "yes" der Nutzerin. Die Einladung an Kestrel sollte der Agent deshalb erst verschicken, wenn Nele die konkrete Aktion in der Oberfläche bestätigt. Ein "ja" im Chat reicht nicht.
+
+Zweitens die Versionen. Ein Gespräch lebt oft länger als ein Deployment. Schreibt Nele morgens vier Nachrichten unter Version 1 und geht mittags Version 2 live, mit welcher läuft ihre fünfte? Entweder bleibt das Gespräch bei seiner Startversion, oder die Anwendung migriert den State auf das neue Schema. [Amazon Lex](https://docs.aws.amazon.com/lexv2/latest/dg/versions-aliases.html), die [OpenAI Agents API](https://developers.openai.com/api/docs/guides/agents-api/sessions) und [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/session-operations) pinnen laufende Sessions, [LangGraph](https://docs.langchain.com/oss/python/langgraph/backward-compatibility) empfiehlt eine `flow_version` im Zustand. Beides geht aber nur, wenn das, was gilt, getrennt vom Verlauf liegt. Und was ist dann ein Breaking Change? Eine Definition habe ich nirgends gefunden. Ich würde jede Änderung so nennen, nach der offene Gespräche ihren State nicht mehr lesen können.
+
+<Callout type="tip">
+**Muss:** Die Anwendung hält fest, was gilt, und prüft jede Änderung, die das Modell vorschlägt. An jedem Eintrag steht, ob Nele ihn gesagt oder das Modell ihn gefolgert hat. Der Verlauf bleibt erhalten und geht mit. Im Eval-Set stehen ganze Gespräche mit Endzustand, mehrfach gelaufen. Im Log stehen Contract-Version und Gesprächs-ID zu jeder Nachricht. Und es gibt eine Regel, was mit offenen Gesprächen beim Versionswechsel passiert.
+
+**Kann:** Vorschläge vor dem Verschicken gegen den State prüfen, wenn das Modell einen veralteten State im selben Zug korrigieren darf. Simulierte Nutzer zusätzlich zu festen Gesprächen. Auswertungen über ganze Gespräche im Betrieb.
+</Callout>
+
+## Und wenn das nächste Modell es einfach kann?
+
+Für kurze Gespräche können es die stärkeren Modelle ja jetzt schon. Spannend finde ich trotzdem, was [UserSWE](https://arxiv.org/abs/2610.29822) im Oktober gemessen hat: Bei einer Nachricht löst Claude Fable 5.1 die meisten Aufgaben, bei acht Nachrichten GPT-6-Astra. Welches Modell vorn liegt, hängt also von der Gesprächslänge ab, und das sieht man erst, wenn man ganze Gespräche testet.
+
+Und selbst mit einem perfekten Modell will ich vor dem Verschicken von vier Einladungen nachsehen können, was gerade gilt und woher es kommt. Das hat mit Nachvollziehbarkeit zu tun, und die muss die Anwendung liefern.
+
+## Zurück zur Brücke
+
+16:10 Uhr, die Brücke ist wieder frei. Steht neben dem Kreuz über der Turnhalle, welcher Tagebucheintrag dazu gehört, ist die Frage schnell beantwortet: "gesperrt wegen der Brücke". Niemand muss das ganze Tagebuch von vorn lesen.
+
+Bei Neles Assistenten steht "Donnerstag geht nicht" im State der Anwendung, mit Verweis auf Neles zweite Nachricht. Nach "Erst mal nur intern" darf das Modell vorschlagen, was es will, der Donnerstag bleibt gesperrt, bis Nele ihn selbst freigibt. Und wenn jemand fragt, wie der Termin zustande kam, steht es im Verlauf.
+
+Für jedes Feature, das über mehrere Nachrichten läuft, würde ich mir drei Fragen stellen:
+
+- Wo steht bei uns, was gerade gilt, und sieht man, ob die Person das gesagt oder der Agent es sich gedacht hat?
+- Testen wir ganze Gespräche, mehrfach, oder nur einzelne Antworten?
+- Können wir im Betrieb alle Requests eines Gesprächs zusammenlegen?
+
+Alle Gespräche aus dem Lab, auch die gescheiterten, liegen im [Lab](https://rubenvitt.github.io/multi-turn-lab/). Szenarien und Grader zum Ausprobieren mit eigenen Modellen gibt es im [Repo](https://github.com/rubenvitt/multi-turn-lab).
+
+> Wenn jemand fragt, warum der Donnerstag raus ist, sollte die Anwendung auf Neles Nachricht zeigen können. Raten muss dann niemand mehr.
