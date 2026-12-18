@@ -47,8 +47,10 @@ const rssPath = localePath(locale === 'pott' ? DEFAULT_LOCALE : locale, '/rss.xm
         html.dark { background-color: #0e1113; color-scheme: dark; }
     </style>
 
-    <!-- Dark mode: inline script runs before any stylesheet is requested to prevent flash -->
-    <script is:inline>
+    <!-- Dark mode: inline script runs before any stylesheet is requested to prevent flash.
+         data-cfasync="false" keeps Cloudflare Rocket Loader from deferring it until after
+         the first paint, which would bring the white flash back. -->
+    <script is:inline data-cfasync="false">
     (function() {
         var stored = null;
         try { stored = localStorage.getItem('theme'); } catch (e) {}
@@ -69,7 +71,7 @@ const rssPath = localePath(locale === 'pott' ? DEFAULT_LOCALE : locale, '/rss.xm
     <!-- Sprache: gespeicherte Wahl > Browser-Sprache. Läuft vor dem ersten Paint, damit nichts
          flackert. Automatisch nur beim Einstieg von außen und nie für Crawler, sonst sähe
          Googlebot (en-US) jede deutsche Seite als Weiterleitung. -->
-    <script is:inline define:vars={{alternates, currentLocale: locale}}>
+    <script is:inline data-cfasync="false" define:vars={{alternates, currentLocale: locale}}>
     (function () {
         var auto = ['de', 'en', 'fr', 'nl', 'sv', 'nb'];
         function detect() {
