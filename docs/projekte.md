@@ -113,4 +113,6 @@ Noch nicht entschieden, ob und wie sie rein sollen: `lichtung` (laut README im A
 `typo3-drk-dienstabende` (TYPO3-Extension, Name, Paket und Screenshots tragen „DRK“, das auf der Website nicht vorkommen darf),
 `drk-kalender` (Terminkalender für die Vereinsseite, Name und Inhalt tragen „DRK“, teils noch Beispieldaten),
 `freiraum` (Finanz-Cockpit für Paare, Repo seit 2026-11-17, noch im Aufbau),
-`session-journal` (Claude-Code-Mod fürs Tagesjournal; README nennt das Repo privat und hängt in Cloud-Sessions am Vault Cockpit, das selbst noch als privat geführt ist).
+`session-journal` (Claude-Code-Mod fürs Tagesjournal; README nennt das Repo privat und hängt in Cloud-Sessions am Vault Cockpit, das selbst noch als privat geführt ist),
+`phoenix-progression-site` (statische Seite, die Rubens eigenes Arbeitssystem „Phönix-Progression“ mit erfundenen Beispielen erklärt, ohne eigene Adresse; offen, ob das als Projekt gezeigt werden soll),
+`iuk-factory` (Agenten-Dienst für die IuK-Suite, startet Claude Code bei Server-Alarmen und Features, hängt an Rubens eigenem Server und Betrieb).
