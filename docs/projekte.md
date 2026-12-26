@@ -101,6 +101,7 @@ Repos, die die Routine nicht vorschlagen soll, mit kurzem Grund.
 | rubenvitt/test | Testrepo |
 | rubenvitt/piano | auf Rubens Wunsch entfernt (2026-12-26) |
 | rubenvitt/funke | von Zunder abgelöst, entfernt (2026-12-26) |
+| rubenvitt/pocketid-webfinger | kleiner Dienst ohne Oberfläche, seit 2026-02 unverändert, entfernt (2026-12-26) |
 
 ## Offen
 
