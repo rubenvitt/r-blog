@@ -6,10 +6,10 @@ kind: web
 status: aktiv
 repo: rubenvitt/iuk-suite
 screenshot: ./_images/iuk-suite/screenshot.webp
-screenshotAlt: "IuK-Suite: Portal mit den Kacheln aller Module, von QR-Codes über Lagerbuch und Funkgeräte bis Drohnentraining"
+screenshotAlt: "IuK-Suite: Portal mit „Was steht an“ und den Kacheln aller Module, gruppiert nach Einsatz und Lage, Material und Technik, Menschen und Planung sowie Austausch"
 stack: [Next.js, React, Ant Design, Drizzle, SQLite, Auth.js, Tauri, Rust, Playwright]
 posts: [drei-abende-drei-tools, ehrenamt-software-betreiben]
-lastActivity: 2026-12-19
+lastActivity: 2026-12-26
 ---
 
 Über die Zeit sind für unsere Bereitschaft viele kleine Anwendungen entstanden: QR-Codes, Feedback zu Dienstabenden, Dateifreigaben, Materialverwaltung, Funkgeräte-Ausleihe, Drohnentraining. Die IuK-Suite holt sie unter ein Dach.

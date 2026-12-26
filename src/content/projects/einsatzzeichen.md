@@ -7,12 +7,12 @@ status: aktiv
 repo: rubenvitt/einsatzzeichen
 website: https://einsatzzeichen.dev
 screenshot: ./_images/einsatzzeichen/screenshot.webp
-screenshotAlt: "Baukasten von einsatzzeichen: Grundform-Auswahl links, rechts die Vorschau des zusammengesetzten Zeichens in mehreren Größen"
+screenshotAlt: "einsatzzeichen: Baukasten mit der Auswahl „Was ist es?“ und den Organisationsfarben links, rechts die Vorschau einer Bergungsgruppe des THW in mehreren Größen"
 screenshotFocus: rechts
 stack: [TypeScript, SVG, Canvas, React, Web Components, MapLibre, QGIS]
 license: MIT
 featured: true
-lastActivity: 2026-12-21
+lastActivity: 2026-12-26
 ---
 
 Taktische Zeichen gibt es meistens als Sammlung einzelner SVG-Dateien. Das reicht, bis man eine Kombination braucht, die noch niemand gezeichnet hat. einsatzzeichen dreht das um. Die Anwendung beschreibt, **was** dargestellt werden soll, und der Generator baut daraus das Zeichen nach der BBK/BABZ-Systematik.

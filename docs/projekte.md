@@ -66,7 +66,7 @@ Nicht aufnehmen:
 - Projekte, die in einem anderen aufgegangen sind (dann im Nachfolger erwähnen)
 
 Status: `aktiv` heißt regelmäßige Commits, `alpha`/`beta` sagt das Projekt selbst über sich,
-`stabil` ist fertig und wird gepflegt, `pausiert` ruht seit mehr als sechs Monaten.
+`stabil` ist fertig und wird gepflegt, `pausiert` ruht seit mehr als sechs Monaten. `archiviert` nur für abgeschlossene Projekte, die als Referenz stehen bleiben sollen. Ein eigenes Archiv gibt es nicht: abgelöste oder eingestellte Projekte kommen ganz raus, stehen unten unter „Bewusst nicht gezeigt“ und werden beim Nachfolger erwähnt.
 
 ## Regelmäßiger Abgleich
 
@@ -99,6 +99,8 @@ Repos, die die Routine nicht vorschlagen soll, mit kurzem Grund.
 | rubenvitt/life-automations | ohne README |
 | rubenvitt/rubenvitt | GitHub-Profil |
 | rubenvitt/test | Testrepo |
+| rubenvitt/piano | auf Rubens Wunsch entfernt (2026-12-26) |
+| rubenvitt/funke | von Zunder abgelöst, entfernt (2026-12-26) |
 
 ## Offen
 
