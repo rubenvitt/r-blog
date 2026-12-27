@@ -3,15 +3,15 @@ title: Lifeline Hub
 tagline: Führungsunterstützung für Einsatzlagen als eine einzige Datei, die ohne Internet im Einsatzleitwagen läuft.
 area: bevoelkerungsschutz
 kind: desktop
-status: alpha
+status: beta
 repo: rubenvitt/lifeline-hub
 website: https://lifeline-hub.de
 stack: [Rust, axum, SQLite, React, MapLibre, Tauri]
 screenshot: ./_images/lifeline-hub/screenshot.webp
-screenshotAlt: "Lifeline Hub: Lagebild einer Übungslage mit Kennzahlen, Gefahrenmatrix, Sichtung und Meldungsstrom"
+screenshotAlt: "Lifeline Hub: Lagebild der Übungslage Starkregen Musterstadt mit Kennzahlen, Gefahrenmatrix, Sichtung und den jüngsten Einträgen im Einsatztagebuch"
 license: Alle Rechte vorbehalten
 featured: true
-lastActivity: 2026-12-21
+lastActivity: 2026-12-26
 ---
 
 Einsatztagebuch, Lagekarte, Kräfteübersicht, Betroffenen- und Schadenserfassung, Meldungen und Aufträge. Lifeline Hub bündelt in einer Anwendung, was eine Einsatzleitung im Bevölkerungsschutz braucht.
@@ -26,4 +26,4 @@ Und die Oberfläche muss unter Einsatzbedingungen bedienbar sein. Trefferfläche
 
 Die taktischen Zeichen auf der Lagekarte erzeugt [einsatzzeichen](/projekte/einsatzzeichen), mein Generator für taktische Zeichen.
 
-> Stand: frühe Alpha. Ein Release gibt es noch nicht, Datenmodell und Bedienung ändern sich laufend. Den Quelltext kann man einsehen, er steht aber unter keiner Open-Source-Lizenz.
+> Stand: Beta. Seit Dezember 2026 gibt es Beta-Releases für bekannte, eingewiesene Testerinnen und Tester. Den Quelltext kann man einsehen, er steht aber unter keiner Open-Source-Lizenz: Nutzen oder Betreiben braucht eine ausdrückliche Erlaubnis.
