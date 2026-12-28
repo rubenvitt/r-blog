@@ -1,18 +1,19 @@
 ---
-title: IuK-Suite
+title: Bereitstand
 tagline: Web-Suite für die Informations- und Kommunikationsarbeit einer ehrenamtlichen Einheit im Bevölkerungsschutz, mit einem Login für alle Module.
 area: bevoelkerungsschutz
 kind: web
 status: aktiv
 repo: rubenvitt/iuk-suite
-screenshot: ./_images/iuk-suite/screenshot.webp
-screenshotAlt: "IuK-Suite: Portal mit „Was steht an“ und den Kacheln aller Module, gruppiert nach Einsatz und Lage, Material und Technik, Menschen und Planung sowie Austausch"
+website: https://bereitstand.de
+screenshot: ./_images/bereitstand/screenshot.webp
+screenshotAlt: "Bereitstand: Portal mit „Was steht an“ und den Kacheln aller Module, gruppiert nach Einsatz und Lage, Material und Technik, Menschen und Planung sowie Austausch"
 stack: [Next.js, React, Ant Design, Drizzle, SQLite, Auth.js, Tauri, Rust, Playwright]
 posts: [drei-abende-drei-tools, ehrenamt-software-betreiben]
 lastActivity: 2026-12-26
 ---
 
-Über die Zeit sind für unsere Bereitschaft viele kleine Anwendungen entstanden: QR-Codes, Feedback zu Dienstabenden, Dateifreigaben, Materialverwaltung, Funkgeräte-Ausleihe, Drohnentraining. Die IuK-Suite holt sie unter ein Dach.
+Über die Zeit sind für unsere Bereitschaft viele kleine Anwendungen entstanden: QR-Codes, Feedback zu Dienstabenden, Dateifreigaben, Materialverwaltung, Funkgeräte-Ausleihe, Drohnentraining. Bereitstand holt sie unter ein Dach. Bis Ende 2026 hieß das Projekt IuK-Suite, das Repo trägt noch diesen Namen.
 
 Technisch heißt das ein Container, mehrere Domains und ein Login. Jedes Modul läuft unter einem eigenen Host. Alle teilen sich aber denselben Next.js-Prozess, dasselbe Single Sign-on über Pocket ID und dieselbe Oberfläche. Die Daten liegen pro Modul in einer eigenen SQLite-Datei. Wer welches Modul sehen darf, entscheidet allein eine zentrale Registry.
 

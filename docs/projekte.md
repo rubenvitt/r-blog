@@ -91,8 +91,8 @@ Repos, die die Routine nicht vorschlagen soll, mit kurzem Grund.
 | rubenvitt/bluelight-hub | Vorgänger von Lifeline Hub |
 | rubenvitt/ember-rescue | Vorgänger von Lifeline Hub |
 | rubenvitt/uav-lagebild | Vorgänger von Suchlage, archiviert |
-| rubenvitt/uav-praxis | in der IuK-Suite aufgegangen (Modul `uav`) |
-| rubenvitt/da-feedback | in der IuK-Suite aufgegangen (Modul `feedback`) |
+| rubenvitt/uav-praxis | in Bereitstand (ehemals IuK-Suite) aufgegangen (Modul `uav`) |
+| rubenvitt/da-feedback | in Bereitstand (ehemals IuK-Suite) aufgegangen (Modul `feedback`) |
 | rubenvitt/vault-mcp | in Vault Cockpit aufgegangen, archiviert |
 | rubenvitt/vault-cockpit | privat |
 | rubenvitt/material-dienstabende | Sammlung für die eigene Bereitschaft |
@@ -118,4 +118,4 @@ Noch nicht entschieden, ob und wie sie rein sollen: `lichtung` (laut README im A
 `freiraum` (Finanz-Cockpit für Paare, Repo seit 2026-11-17, noch im Aufbau),
 `session-journal` (Claude-Code-Mod fürs Tagesjournal; README nennt das Repo privat und hängt in Cloud-Sessions am Vault Cockpit, das selbst noch als privat geführt ist),
 `phoenix-progression-site` (statische Seite, die Rubens eigenes Arbeitssystem „Phönix-Progression“ mit erfundenen Beispielen erklärt, ohne eigene Adresse; offen, ob das als Projekt gezeigt werden soll),
-`iuk-factory` (Agenten-Dienst für die IuK-Suite, startet Claude Code bei Server-Alarmen und Features, hängt an Rubens eigenem Server und Betrieb).
+`iuk-factory` (Agenten-Dienst für Bereitstand (ehemals IuK-Suite), startet Claude Code bei Server-Alarmen und Features, hängt an Rubens eigenem Server und Betrieb).
