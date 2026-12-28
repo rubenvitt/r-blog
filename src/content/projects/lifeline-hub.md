@@ -11,7 +11,7 @@ screenshot: ./_images/lifeline-hub/screenshot.webp
 screenshotAlt: "Lifeline Hub: Lagebild der Übungslage Starkregen Musterstadt mit Kennzahlen, Gefahrenmatrix, Sichtung und den jüngsten Einträgen im Einsatztagebuch"
 license: Alle Rechte vorbehalten
 featured: true
-lastActivity: 2026-12-26
+lastActivity: 2026-12-28
 ---
 
 Einsatztagebuch, Lagekarte, Kräfteübersicht, Betroffenen- und Schadenserfassung, Meldungen und Aufträge. Lifeline Hub bündelt in einer Anwendung, was eine Einsatzleitung im Bevölkerungsschutz braucht.
