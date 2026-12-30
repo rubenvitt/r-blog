@@ -1,7 +1,8 @@
 ---
 title: "Progression Phénix : les sprints ont besoin de cendres"
-description: "Mon propre système de productivité, fait de 12-Week-Year, des 7 Habits et d'un framework de cycles, avec une vraie semaine de cendres au lieu d'une simple pause tampon. Et un regard honnête sur les endroits où il casse."
+description: "Mon propre système de planification, fait de 12-Week-Year, des 7 Habits et d'une vraie semaine de cendres. Remanié en décembre 2026 : sans score ni métriques, avec une direction par Tempête de feu et une preuve par semaine."
 date: 2026-05-22
+updatedDate: 2026-12-30
 tags: ["meta", "produktivitaet"]
 image: ../../blog/_images/phoenix-progression/hero.png
 draft: false
@@ -13,36 +14,38 @@ import LinkCard from '../../../components/widgets/LinkCard.astro';
 
 > Je n'ai jamais vécu l'année en 12 semaines à l'état pur. J'ai lu le livre, j'ai vite compris qu'à lui seul il ne me suffirait pas, et j'ai aussitôt construit ma propre variante. Depuis, elle s'appelle la Progression Phénix.
 
-Pas de post sur l'IA aujourd'hui. Il s'agit du système avec lequel je décide sur quoi je travaille, tout simplement. Si vous êtes plutôt là pour les Evals et l'Observability : pas de souci, ça revient bientôt. Si vous restez, un petit avertissement : au quotidien, j'utilise le même vocabulaire que dans les équipes d'ingénierie. Sprints et backlogs, postmortems, dette technique, refactorings qui n'arrivent jamais. Sauf que les tickets sont les miens.
+<Callout type="info">
+**Mis à jour en décembre 2026.** La première version de cet article, en mai, décrivait le système avec des cycles de six mois, un execution score, des métriques lead et des étincelles de 30 minutes. Après un an de pratique et une recherche sur l'état des études, je l'ai reconstruit au 28 décembre 2026. Ce texte décrit la nouvelle version. Ce qui a sauté et pourquoi se trouve plus bas.
+</Callout>
 
-La Progression Phénix n'invente rien. Le système combine quelques briques qui existent toutes déjà : le **12-Week-Year** de Brian Moran et Michael Lennington fournit la mécanique de sprint, les **7 Habits de Stephen Covey** le niveau du dessus, avec les valeurs et la vision, et un **framework de cycles** les micro-niveaux du dessous, faits de blocs de deep work et de courts intervalles. Autour, l'arc du phénix : on brûle, on passe par les cendres, on repart. Le nom ne cache pas plus d'ésotérisme que ça.
+Pas d'article sur l'IA aujourd'hui. Il s'agit du système avec lequel je décide sur quoi je travaille tout court. Si tu es plutôt là pour les evals et l'observability : pas de souci, ça revient bientôt. Si tu restes, un petit avertissement : dans mon quotidien, j'utilise le même vocabulaire que les équipes d'ingénierie. Sprints et backlogs, postmortems, dette technique, refactorings qui n'arrivent jamais. Sauf que les tickets sont les miens.
 
-Ce qui le distingue d'une année en 12 semaines classique, c'est un cadre au-dessus et un autre en dessous, plus une semaine de cendres à part entière entre deux sprints. Mais j'anticipe.
+La Progression Phénix n'a rien d'inventé. Le système combine quelques briques qui existent déjà : la **12-Week-Year** de Brian Moran et Michael Lennington fournit la durée du sprint, les **7 Habits de Stephen Covey** le niveau au-dessus avec les valeurs et la vision. Autour, l'arc du phénix, de la combustion aux cendres jusqu'au prochain élan. Il n'y a pas plus d'ésotérisme que ça dans le nom.
+
+Ce qui le distingue d'une pure année en 12 semaines, c'est le cadre au-dessus, une semaine de cendres autonome après chaque sprint et un lien quotidien très court vers le bas. Mais j'anticipe.
 
 ## Ce qui ne me suffisait pas dans l'année en 12 semaines
 
-L'idée centrale de Moran et Lennington est d'une simplicité désarmante. Au lieu d'un horizon de planification de douze mois, vous prenez douze semaines. « A year is no longer 12 months. It's 12 weeks. », écrivent les auteurs sur leur site. Les objectifs annuels flous deviennent des objectifs trimestriels avec une vraie échéance, et les bonnes résolutions deviennent des métriques lead et lag que vous regardez réellement, à un rythme hebdomadaire fixe.
+L'idée centrale de Moran et Lennington est d'une simplicité frappante. Au lieu d'un horizon de planification de douze mois, tu prends douze semaines. "A year is no longer 12 months. It's 12 weeks.", écrivent les auteurs sur leur site. Des objectifs annuels flous deviennent des objectifs trimestriels avec une vraie échéance, et les bonnes résolutions deviennent un rythme hebdomadaire fixe où l'on regarde vraiment.
 
 <LinkCard url="https://www.12weekyear.com/"/>
 
-À la lecture, c'est surtout la logique des métriques lead qui m'a convaincu. J'y reviens plus bas. Mais à quelques endroits, j'ai senti que je ne voulais pas reprendre le système tel quel.
+L'idée de base m'a convaincu et me convainc toujours. À quelques endroits, pourtant, j'ai senti que je ne voulais pas reprendre le système tel quel.
 
-**Il manque un cadre au-dessus.** Après les douze semaines vient le bloc de douze semaines suivant, et vers quoi tout cela converge-t-il ? Le livre prévoit une phase de vision, mais en pratique on la saute facilement. Ça ne me suffisait pas. J'avais besoin de quelque chose de plus stable qu'un plan trimestriel : un cadre sur 5 ans, avec des valeurs claires et des objectifs directeurs qu'on ne renégocie pas à chaque trimestre. C'est là que Covey entre en jeu pour moi.
+**Il manque le cadre au-dessus.** Après les douze semaines vient le bloc suivant de douze semaines, et vers quoi tout cela converge-t-il ? Le livre prévoit une phase de vision, qu'en pratique on saute volontiers. Ça ne me suffisait pas. J'avais besoin de quelque chose de plus stable qu'un plan trimestriel : un cadre sur cinq ans avec des valeurs claires, qu'on ne renégocie pas chaque trimestre, et un niveau annuel entre les deux. C'est là que Covey intervient pour moi.
 
-**La pause entre deux blocs est trop étroite.** Moran et Lennington prévoient déjà une courte phase de transition à la fin des douze semaines, une sorte de tampon pour la revue et la nouvelle planification. Sur le plan organisationnel, c'est sensé. Mais ce n'est pas encore une respiration. En pratique, j'y pousse les reports dans le sprint suivant et je planifie le prochain bloc, et voilà que la semaine tampon subit exactement la même pression de livrer que les onze précédentes. Pour ce que la science de l'entraînement appelle la régénération, ça ne suffit pas. J'y reviens plus bas.
+**La pause entre les deux est trop étroite.** Moran et Lennington prévoient déjà une courte phase de transition à la fin des douze semaines, une sorte de tampon pour le bilan et la nouvelle planification. C'est sensé sur le plan organisationnel. Mais ce n'est pas encore une respiration. En pratique, j'y pousse les reports dans le sprint suivant, je planifie le prochain bloc, et la semaine tampon a exactement autant de pression de production que les onze précédentes. J'y reviens plus bas.
 
-**Il manque de la granularité en dessous.** Le 12WY fonctionne à l'échelle de la semaine. Or c'est entre « cette semaine » et « dans deux heures » que se joue mon vrai quotidien de travail. Quel bloc du jeudi matin me rapproche de l'objectif trimestriel, et lequel n'est que du mouvement ? Le livre laisse cette question largement ouverte.
+**Il manque le quotidien.** La 12WY fonctionne au niveau de la semaine. Mais mon vrai quotidien de travail se joue entre "cette semaine" et "maintenant". Un plan hebdomadaire que je n'ouvre que le lundi et le dimanche est oublié dès le mercredi. Dans la première version, je comblais ce vide avec des blocs fixes de deux heures et des intervalles de 30 minutes. Aujourd'hui, un coup d'œil de deux minutes le matin me suffit.
 
-Pour ces points, j'ai cherché des briques déjà éprouvées plutôt que d'inventer moi-même. Les 7 Habits de Covey, en particulier « Begin with the End in Mind » et « Put First Things First », fournissent le cadre sur 5 ans et le socle de valeurs. Un framework de cycles fournit les micro-niveaux, avec des blocs de 2 heures et de 30 minutes. Le temps des cendres comme semaine de récupération à part entière est mon propre ajout, inspiré de la science de l'entraînement et de l'idée de « deliberate rest » d'Alex Soojung-Kim Pang. Le phénix donne son cadre à l'ensemble.
+## Cinq niveaux, de l'ère au jour
 
-## Six échelles de temps, de l'ère à l'étincelle
-
-Voici à quoi ressemble la hiérarchie complète :
+Voici à quoi ressemble la hiérarchie depuis fin décembre 2026 :
 
 <figure class="not-prose my-8">
-  <svg viewBox="0 0 800 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pp-hier-title pp-hier-desc" class="w-full max-w-full h-auto">
+  <svg viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pp-hier-title pp-hier-desc" class="w-full max-w-full h-auto">
     <title id="pp-hier-title">Hiérarchie de la Progression Phénix</title>
-    <desc id="pp-hier-desc">Six échelles de temps classées par durée. L'Ère Phénix (5 ans, fondée sur les 7 Habits) contient le Cycle Phénix (6 mois). Le cycle se divise en Tempête de feu (12 semaines, fondée sur le 12-Week Year) et Temps des cendres (1 semaine). La Tempête de feu contient le Feu d'une semaine (7 jours), la Flamme (2 heures, fondée sur Cycles) et l'Étincelle (30 minutes, également Cycles).</desc>
+    <desc id="pp-hier-desc">Cinq niveaux échelonnés par durée. L'Ère Phénix (5 ans, vision et valeurs, inspirée des 7 Habits) contient cinq Vols. Un Vol (1 an, un cap) contient quatre Tempêtes de feu (12 semaines, une direction, inspirées de la 12 Week Year), chacune suivie d'un Temps des cendres (1 semaine). La Tempête de feu se compose de Feux hebdomadaires (1 semaine, un focus), et en dessous se trouve le Jour avec un coup d'œil matinal de deux minutes. La Flamme, un travail concentré jusqu'à deux heures, est disponible à la demande.</desc>
 
     {/* Connectors */}
     <path d="M 380 80 L 380 110" stroke="var(--color-text-muted)" stroke-width="1.5" fill="none" opacity="0.5"/>
@@ -50,206 +53,219 @@ Voici à quoi ressemble la hiérarchie complète :
     <path d="M 380 195 L 580 195 L 580 220" stroke="var(--color-text-muted)" stroke-width="1.5" stroke-dasharray="4 4" fill="none" opacity="0.7"/>
     <path d="M 220 280 L 220 310" stroke="var(--color-text-muted)" stroke-width="1.5" fill="none" opacity="0.5"/>
     <path d="M 220 370 L 220 400" stroke="var(--color-text-muted)" stroke-width="1.5" fill="none" opacity="0.5"/>
-    <path d="M 220 460 L 220 490" stroke="var(--color-text-muted)" stroke-width="1.5" fill="none" opacity="0.5"/>
+    <path d="M 340 385 L 460 385" stroke="var(--color-text-muted)" stroke-width="1.5" stroke-dasharray="4 4" fill="none" opacity="0.7"/>
 
-    {/* Ère Phénix */}
+    {/* Phönix-Ära */}
     <rect x="260" y="20" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
     <text x="380" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Ère Phénix</text>
-    <text x="380" y="64" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">5 ans · vision, valeurs, objectifs</text>
+    <text x="380" y="64" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">5 ans · vision et valeurs</text>
     <text x="520" y="54" font-family="system-ui, sans-serif" font-size="11" font-weight="500" fill="var(--color-accent)">← 7 Habits</text>
 
-    {/* Cycle Phénix */}
+    {/* Flug */}
     <rect x="260" y="110" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
-    <text x="380" y="134" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Cycle Phénix</text>
-    <text x="380" y="154" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">6 mois · 2-3 projets principaux</text>
+    <text x="380" y="134" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Vol</text>
+    <text x="380" y="154" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">1 an · un cap</text>
+    <text x="520" y="144" font-family="system-ui, sans-serif" font-size="11" font-weight="500" fill="var(--color-accent)">nouveau depuis 12/2026</text>
 
-    {/* Tempête de feu */}
+    {/* Feuersturm */}
     <rect x="100" y="220" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
     <text x="220" y="244" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Tempête de feu</text>
-    <text x="220" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">12 semaines · focus, métriques lead</text>
-    <text x="360" y="254" font-family="system-ui, sans-serif" font-size="11" font-weight="500" fill="var(--color-accent)">← 12WY</text>
+    <text x="220" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">12 semaines · une direction</text>
+    <text x="40" y="254" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="500" fill="var(--color-accent)">12WY →</text>
 
-    {/* Temps des cendres */}
+    {/* Aschezeit */}
     <rect x="460" y="220" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-text-muted)" stroke-width="1" stroke-dasharray="4 4"/>
     <text x="580" y="244" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Temps des cendres</text>
-    <text x="580" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">1 semaine · repos + réflexion</text>
+    <text x="580" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">1 semaine · jours libres + bilan</text>
 
-    {/* Feu d'une semaine */}
+    {/* Feuer */}
     <rect x="100" y="310" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
-    <text x="220" y="334" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Feu d'une semaine</text>
-    <text x="220" y="354" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">7 jours · objectif + revue</text>
+    <text x="220" y="334" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Feu</text>
+    <text x="220" y="354" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">1 semaine · un focus</text>
 
-    {/* Flamme */}
-    <rect x="100" y="400" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
-    <text x="220" y="424" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Flamme</text>
-    <text x="220" y="444" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">2 heures · bloc de deep work</text>
-    <text x="360" y="434" font-family="system-ui, sans-serif" font-size="11" font-weight="500" fill="var(--color-accent)">← Cycles</text>
+    {/* Tag */}
+    <rect x="100" y="400" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-accent)" stroke-width="1.5"/>
+    <text x="220" y="424" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Jour</text>
+    <text x="220" y="444" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">2 minutes le matin</text>
 
-    {/* Étincelle */}
-    <rect x="100" y="490" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-accent)" stroke-width="1.5"/>
-    <text x="220" y="514" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Étincelle</text>
-    <text x="220" y="534" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">30 minutes · micro-sprint</text>
-    <text x="360" y="524" font-family="system-ui, sans-serif" font-size="11" font-weight="500" fill="var(--color-accent)">← Cycles</text>
+    {/* Flamme auf Abruf */}
+    <rect x="460" y="355" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-text-muted)" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="580" y="379" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Flamme</text>
+    <text x="580" y="399" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">à la demande · jusqu'à 2 h</text>
   </svg>
-  <figcaption class="mt-3 text-center text-sm text-(--color-text-muted)">Six échelles de temps, trois sources. Covey fournit le cadre de l'ère, le 12-Week-Year la mécanique de sprint dans la Tempête de feu, un framework de cycles les micro-niveaux de la Flamme et de l'Étincelle. Le Temps des cendres (en pointillés, parce que parallèle à la Tempête de feu) est l'ajout maison.</figcaption>
+  <figcaption class="mt-3 text-center text-sm text-(--color-text-muted)">Cinq niveaux : plus le niveau est grand, plus le plan est grossier. Covey fournit le cadre de l'ère, la 12 Week Year la durée de la Tempête de feu. En pointillés, ce qui se trouve à côté de la hiérarchie : le Temps des cendres après chaque Tempête de feu et la Flamme, que je n'allume que quand j'en ai besoin.</figcaption>
 </figure>
 
-Au quotidien, je travaille surtout sur trois de ces niveaux : Flamme, Feu d'une semaine, Tempête de feu. Le reste est un cadre qui porte les trois.
+Au quotidien, je travaille surtout sur deux de ces niveaux : le Feu et le Jour. Le reste est le cadre qui les porte.
 
-- **Ère Phénix (5 ans)** - Vision à long terme, valeurs fondamentales, grands objectifs directeurs. Volontairement stable, et non renégociée à chaque trimestre. C'est ici que la part de Covey joue son rôle.
-- **Cycle Phénix (6 mois)** - Deux Tempêtes de feu plus deux Temps des cendres. Trois objectifs principaux au maximum par cycle. Le niveau où je décide de ce qui mérite une priorité au cours des six prochains mois.
-- **Tempête de feu (12 semaines)** - Ici, le 12-Week-Year continue de vivre pratiquement tel quel. Trois objectifs, métriques lead et lag, revue hebdomadaire.
-- **Feu d'une semaine (7 jours)** - Qu'est-ce qui avance concrètement cette semaine ? Un sous-objectif clairement délimité, des métriques lead vérifiées chaque jour, et en fin de semaine une revue honnête.
-- **Flamme (2 heures)** - Un bloc de deep work pour une seule chose. L'objectif est fixé avant de commencer et passé en revue à la fin. Pas de mails, pas de Slack, pas de changement de contexte.
-- **Étincelle (30 minutes)** - Micro-sprint à l'intérieur d'une Flamme. Quatre Étincelles par Flamme, avec de courtes pauses entre elles. Les Étincelles n'existent que dans le contexte d'une Flamme.
+| Niveau | Étendue | Question directrice | Planification | Bilan |
+|---|---|---|---|---|
+| **Ère** | 5 ans, 5 Vols | Où est-ce que je veux aller ? | au début de l'ère | une fois par an |
+| **Vol** | 1 an, 4 Tempêtes de feu | Quelle partie de l'ère est au programme cette année ? | environ 60 minutes | regard sur l'ère au changement d'année |
+| **Tempête de feu** | 12 semaines, puis Temps des cendres | Qu'est-ce que je fais avancer sur ce cap maintenant ? | environ 45 minutes | pendant le Temps des cendres |
+| **Feu** | 1 semaine | Qu'est-ce qui se passe cette semaine quoi qu'il arrive ? | 10 minutes | 5 minutes |
+| **Jour** | | Qu'est-ce qui est au programme aujourd'hui ? | 2 minutes | facultatif |
 
-Chaque niveau a son propre rituel. Une revue hebdomadaire n'est pas un bilan intermédiaire d'ère, et ça doit rester ainsi. Si vous casez les deux dans le même dimanche soir, vous ne ferez correctement ni l'un ni l'autre. D'ailleurs, le niveau le plus intéressant n'est pas la Tempête de feu. C'est la semaine entre deux, pendant laquelle rien ne brûle, volontairement.
+- **Ère Phénix (5 ans)** - Vision à long terme et valeurs fondamentales. Volontairement stable, pas renégociée chaque trimestre. Une fois par an, au changement d'année, je la regarde avec quatre questions. C'est là que joue la part Covey.
+- **Vol (1 an)** - Un cap pour l'année : "Cette année, il s'agit de ..., parce que ...". Plus un thème approximatif par Tempête de feu, dont seul le premier est fixé. Les trois autres sont des suppositions. Le Vol remplace l'ancien cycle de six mois et coïncide avec l'année civile, dans laquelle je planifie de toute façon rendez-vous et vacances.
+- **Tempête de feu (12 semaines)** - Une direction au lieu de trois objectifs : "D'ici ..., je veux ..., parce que ...", et à quoi on le reconnaît. Sous la direction, trois à cinq **courants ascendants** : des étapes visibles avec une semaine approximative, qui portent à travers la tempête et ont le droit de glisser.
+- **Feu (1 semaine)** - Une page hebdomadaire avec un focus. Dix minutes le lundi, cinq le week-end. J'y reviens tout de suite.
+- **Jour** - Le coup d'œil du matin : voir le focus de la semaine, choisir une à trois choses, la plus importante reçoit une heure. Le mercredi s'ajoute une question : le focus est-il toujours le bon ?
+
+À la demande, et pas comme niveau, il y a la **Flamme** : un travail concentré sur une seule chose, jusqu'à deux heures. Avant, noter le plus petit premier pas ; pendant, notifications coupées ; après, noter le résultat et le pas suivant. Les Flammes plus courtes comptent pleinement, et de toute façon on ne les compte plus.
+
+Le travail se répartit sur trois endroits. Planification et bilan se font dans une petite application de planification à moi, les tâches et leur ordre dans [Zunder](/projekte/zunder), et mon vault de notes sert de mémoire.
 
 ## Feu et cendres : pourquoi le Temps des cendres n'est pas un tampon
 
-Le Temps des cendres, c'est une semaine qui suit chaque Tempête de feu de douze semaines. Pas de pression de livrer, pas de « il faut absolument que je termine ça » dans un coin de la tête. Idéalement, quelques jours où je me réveille sans réveil, où je traîne un peu trop longtemps au petit-déjeuner et où l'agenda est presque vide.
+Le Temps des cendres est une semaine, à chaque fois après une Tempête de feu de douze semaines. Pas de pression de production, pas de "il faut absolument que je finisse ça" dans un coin de la tête. Idéalement quelques jours où je me réveille sans réveil, où je prends un petit-déjeuner un peu trop long et où l'agenda est presque vide.
 
-Ce ne sont pas des vacances. En vacances, je suis absent ; dans le Temps des cendres, je suis présent sans mission. Je suis là, je suis éveillé, je continue même à travailler, dans un sens étroit. Simplement pas sur des livrables, mais sur ce qui se trouvait sous les douze dernières semaines.
+Ce ne sont pas des vacances. En vacances, je suis absent ; pendant le Temps des cendres, je suis présent sans mission. Je suis là, je suis éveillé, je travaille même encore, dans un sens étroit. Simplement pas sur des livrables, mais sur ce qui se trouvait sous les douze dernières semaines.
 
-C'est là, pour moi, la plus grande différence avec l'année en 12 semaines pure. Moran et Lennington ont prévu une courte transition à la fin des douze semaines : revue et nouvelle planification. En pratique, j'y pousse les reports dans le bloc suivant et je fixe les trois prochains objectifs. J'ai fait tout ce que le livre attend de moi, et je n'ai pas récupéré une seule heure.
+C'est pour moi la plus grande différence avec l'année en 12 semaines pure. Moran et Lennington ont prévu une courte transition à la fin des douze semaines : bilan et nouvelle planification. En pratique, j'y pousse les reports dans le bloc suivant et je fixe les objectifs suivants. J'ai fait tout ce que le livre attend, et pourtant je n'ai pas récupéré une seule heure.
 
 ### Pourquoi les cendres doivent être autonomes
 
-Longtemps, j'ai traité la récupération comme un nice-to-have. Si la phase de sprint s'était bien passée, la semaine suivante était un bonus. Si elle s'était mal passée, elle était méritée, mais aussi un peu suspecte. Absurde dans les deux cas, et pour la même raison : une hypothèse jamais formulée, selon laquelle la récupération serait le contraire du travail. Elle ne l'est pas, elle en fait partie.
+Pendant longtemps, j'ai traité la récupération elle-même comme un bonus. Si la phase de sprint s'était bien passée, la semaine suivante était un cadeau. Si elle s'était mal passée, elle était méritée, mais quelque part suspecte. Les deux sont absurdes, et viennent de la même hypothèse tacite : que la récupération serait le contraire du travail. Ce n'est pas le cas, elle en fait partie.
 
-Tudor Bompa a formalisé cela dans sa *Periodization* (1963). Depuis des décennies, la science de l'entraînement travaille avec une charge cyclique et une récupération cyclique, et l'effet décisif, la surcompensation, se produit dans la phase qui suit l'entraînement, pas pendant l'entraînement lui-même. Celui qui s'entraîne sans récupérer se fatigue, puis finit par se blesser. Plus fort, il ne le devient pas.
+Tudor Bompa l'a formalisé pour le sport dans sa *Periodization*. La science de l'entraînement travaille depuis des décennies avec une charge cyclique et une récupération cyclique, et l'effet décisif, la surcompensation, se produit dans la phase après l'entraînement, pas pendant. Qui s'entraîne sans récupérer se fatigue et finit par se blesser. Il ne devient pas plus fort.
 
-Alex Soojung-Kim Pang a transposé l'argument du monde du sport au travail intellectuel dans *Rest* (2016). Il appelle cela « deliberate rest » : un repos conscient et pratiqué, considéré comme une compétence. Dans cette logique, travail et repos sont les partenaires d'un même mouvement.
+Alex Soojung-Kim Pang a transposé l'argument du sport au travail intellectuel dans *Rest* (2016). Son terme est "deliberate rest" : un repos conscient et entraîné, comme une compétence. Dans cette logique, travail et repos sont partenaires du même mouvement.
 
 <LinkCard url="https://hbr.org/2001/01/the-making-of-a-corporate-athlete"/>
 
-Loehr et Schwartz l'avaient déjà appliqué au travail intellectuel dès 2001, dans la Harvard Business Review. La haute performance sur de longues périodes ne fonctionne qu'en oscillation, pas en tension permanente. Celui qui l'ignore ne devient pas plus productif ; il reste juste plus longtemps assis à son bureau.
+Loehr et Schwartz l'avaient déjà appliqué au travail intellectuel en 2001 dans la HBR. La haute performance sur la durée ne fonctionne que par oscillation, pas en tension permanente. Qui l'ignore ne devient pas plus productif, il reste juste plus longtemps à son bureau.
 
-À mon goût, l'année en 12 semaines pure traite cette partie trop à la légère. Une semaine tampon n'est pas encore une semaine de cendres. C'est pour cette raison que j'ai intégré au système une semaine de récupération à part entière.
+Pour être honnête, ceci en fait aussi partie : je n'ai pas trouvé d'étude qui teste exactement une semaine de récupération après douze semaines de travail. Le rythme est un choix. Les soirées, le sommeil et les week-ends sont mieux étudiés, et les effets des vacances s'estompent. J'en tire surtout une règle : dans la même semaine, récupération et bilan ne vont pas sur les mêmes jours.
 
 ### Ce qui se passe pendant la semaine de cendres
 
-Au fond, ce qui tient la semaine, ce sont quelques ancrages conceptuels, pas un planning.
+La semaine a trois parties, dans cet ordre.
 
-**Un dispositif de reconstruction.** La récupération est une reconstruction active, pas un arrêt, et elle a besoin de sa propre infrastructure : dormir sans réveil, s'exposer à la lumière le matin, faire du sport à faible intensité (marcher suffit), passer du temps dans la nature chaque jour. Rien de tout cela n'est nouveau ni secret. Ce qui est nouveau, c'est que dans le système, c'est une partie obligatoire et non une option.
+**Au moins deux jours libres.** La récupération est une reconstruction active, pas un arrêt, et elle a besoin de sa propre infrastructure : dormir sans réveil, de la lumière le matin, du mouvement à bas seuil (une promenade suffit), de la nature chaque jour. Rien de nouveau ni de secret. La nouveauté, c'est que dans le système c'est obligatoire et pas facultatif, et qu'aucun bilan n'a lieu ces jours-là.
 
 <Callout type="tip">
-Un sommeil réparateur est anabolique, le canapé ne l'est pas. Les deux ont l'air d'une pause, mais un seul reconstruit.
+Un sommeil réparateur est anabolique, le canapé non. Les deux ont l'air d'une pause, mais un seul reconstruit.
 </Callout>
 
-**Un créneau réservé pour une réflexion en profondeur.** Sous chaque sprint de douze semaines tourne un pattern structurel que je ne vois jamais clairement pendant le sprint. Trop près, trop vite, trop de production. Au chapitre suivant, je le nomme plus précisément : la *Flamme iceberg*. Pendant la semaine de cendres, je prends l'espace nécessaire pour faire remonter un seul de ces patterns. Pas de bloc rigide, plutôt : tableau blanc le mardi matin, promenade l'après-midi, quelques phrases dans le carnet le soir. Mercredi, encore un peu de tableau blanc. Si rien ne vient, rien ne vient.
+**Un bilan avec son propre créneau.** Trois questions, honnêtement : Qu'est-ce qui est différent maintenant ? Qu'est-ce que j'ai appris ? Le cap est-il toujours le bon ? Les réussites en font explicitement partie. Pas de score moyen, pas de feu tricolore, seulement ce que je peux prouver.
 
-**Un pre-mortem pour le Temps des cendres lui-même.** Avant que la semaine commence, je note ce qui va probablement la faire échouer. Y entrer épuisé et passer les premiers jours à simplement survivre. Enfermer la réflexion dans un bloc rigide et l'étouffer ainsi. Lancer trop tôt la planification du trimestre et faire du Temps des cendres un sprint déguisé. Quand les points de rupture probables sont nommés à l'avance, ils sont à moitié désamorcés. Le pre-mortem coûte dix minutes ; s'en passer coûte la semaine entière.
+**Seulement ensuite, la planification de la prochaine Tempête de feu.** Direction et courants ascendants viennent après les jours libres et après le bilan, pas avant. Avancer la planification transforme le Temps des cendres en temps de sprint déguisé.
+
+S'y ajoute un court pre-mortem pour la semaine elle-même. Avant qu'elle commence, j'écris ce qui la fera probablement échouer. Y entrer épuisé et ne faire que survivre aux premiers jours. Coincer la réflexion dans un bloc rigide et l'étouffer. Avancer la planification trop tôt. Une fois les points de rupture probables nommés à l'avance, ils sont à moitié désamorcés. Le pre-mortem coûte dix minutes ; s'en passer coûte la semaine entière.
 
 ### Les cendres font partie du sprint
 
-Le réflexe consiste à voir le Temps des cendres comme une récompense. C'est fait, j'ai le droit de me reposer. C'est la mauvaise géométrie. Le Temps des cendres fait partie du même mouvement que le sprint qui le précède : du feu aux cendres, des cendres au feu suivant. Si on supprime l'une des deux phases, on obtient une droite au lieu d'un cycle, et une droite, tôt ou tard, s'arrête quelque part.
+Le réflexe, c'est de voir le Temps des cendres comme une récompense. C'est fait, maintenant j'ai le droit de me reposer. C'est la mauvaise géométrie. Le Temps des cendres fait partie du même mouvement que le sprint qui le précède : du feu aux cendres, des cendres au feu suivant. Qui supprime l'une des deux phases obtient une droite au lieu d'un cycle, et les droites finissent par s'épuiser.
 
-Sans cendres, pas de nouveau phénix. Ce n'est pas de la poésie, c'est l'énoncé structurel du système.
+Pas de cendres, pas de nouveau phénix. Ce n'est pas poétique, c'est l'énoncé structurel du système.
 
-## Des métriques lead plutôt qu'une to-do list
+## Des preuves plutôt que des quotas
 
-Dans le feu, je n'ai pas besoin d'un plan, j'ai besoin d'un compteur de vitesse. Les to-do lists sont des compteurs de vitesse pour l'immobilité : elles montrent ce que j'ai coché, pas si je cours dans la bonne direction. Dans la Tempête de feu, ça ne suffit pas. Le vendredi, je dois savoir si la semaine a tenu, avant que le résultat ne devienne visible. C'est à cela que sert, chez Moran et Lennington, la distinction entre métriques lead et lag.
+Dans la première version, il y avait ici un éloge des métriques lead. Trois à cinq indicateurs avancés par objectif de Tempête de feu, prévu contre réalisé chaque semaine, et à la fin un execution score de 0 à 100. Un 58 voulait dire : semaine poussive, et au moins je savais où étaient les 42 points manquants. J'ai travaillé comme ça pendant un an. Mes deux Tempêtes de feu du second semestre 2026 se sont terminées avec des moyennes de 63 et 69, deux succès partiels.
 
-**Les métriques lag** sont les résultats : chiffre d'affaires, poids, posts publiés, logos de clients sur la landing page. Des chiffres honnêtes, mais tardifs.
+Je l'ai supprimé pour deux raisons.
 
-**Les métriques lead** sont les activités en amont dont je crois qu'elles mèneront à ces résultats. Nombre d'appels commerciaux par semaine, séances d'entraînement effectuées, heures d'écriture par semaine, refactorings terminés. L'hypothèse que je dois poser le dimanche soir est la suivante : *si je fais ces activités à cette fréquence, le résultat finira par venir*. Si cette hypothèse est fausse, je ne le découvre pas seulement à la fin du trimestre.
+**Le score s'est normalisé.** Qui écrit 60 % semaine après semaine s'habitue à 60 %. Le score devait m'étirer. En pratique, il m'a appris qu'un tiers d'échec est normal. S'y ajoutait un défaut de conception : une tâche qui prend plus de temps que prévu fait baisser le score, alors que j'y ai investi le temps. Le score mesurait davantage mes erreurs d'estimation que ma discipline.
 
-Dans le rythme hebdomadaire de la Progression Phénix, c'est la métrique lead qui est notée, pas la métrique lag. Si je sais dès le vendredi que la semaine a été laborieuse, ce n'est pas le résultat qui me l'a appris, ce sont les indicateurs lead.
+**L'état des études ne le soutient pas.** En décembre, j'ai fait une recherche assez longue sur ce qui porte réellement un système de planification personnel. Suivre ses progrès aide, mais surtout ce qui est suivi. Qui mesure son comportement fait davantage de ce comportement. Que le résultat s'améliore pour autant n'est pas établi (Harkin et al. 2016). Sur un taux de réalisation hebdomadaire comme mon score, je n'ai trouvé aucune étude. Douze semaines et trois objectifs au maximum relèvent aussi de la convention, pas de la preuve.
 
-<Callout type="info">
-D'après la scorecard hebdomadaire de Moran et Lennington : on mesure la part des activités planifiées effectivement réalisées, pas le résultat final. Le résultat vient avec le temps, de lui-même, si les activités sont les bonnes.
-</Callout>
+Un chiffre est resté : pour le sport, j'ai toujours un objectif hebdomadaire. Trois fois, deux fois les semaines de déplacement, et 15 minutes comptent pleinement. Là, je veux exactement le comportement lui-même, donc le mesurer a du sens.
 
-### À quoi ça ressemble dans la Progression Phénix
+### La page hebdomadaire
 
-Pour chaque objectif de Tempête de feu, je définis une poignée de métriques lead, trois à cinq environ, selon l'objectif. Chaque semaine, on compare le prévu au réalisé. Un tableau hebdomadaire fictif, disons celui d'une autrice indépendante qui prospecte des clients en parallèle de son livre :
+Au lieu d'une scorecard, il y a maintenant une page hebdomadaire. Elle s'écrit le lundi en une dizaine de minutes :
 
-| Métrique | Prévu (période) | Réalisé | Statut |
-|--------|----------------|-----|--------|
-| Revue hebdomadaire faite | 1 / semaine | 1 | OK |
-| Appels de prospection | ≥ 5 / semaine | 6 | OK |
-| Pages de manuscrit | ≥ 8 / semaine | 8 | OK |
-| Heures de marketing | 3 / semaine | 1 | Faible |
-| Flammes prévues allumées | 3 / semaine | 0 | Manqué |
+- **Focus :** Qu'est-ce qui se passe cette semaine quoi qu'il arrive ? Une phrase, avec mes propres mots. Il découle du prochain courant ascendant de la Tempête de feu.
+- **Étapes :** trois au maximum, placées sur des jours.
+- **Si ... vient s'interposer, alors ... :** un plan si-alors pour ce qui risque de déranger.
+- **Aussi cette semaine :** tout le reste qui est dû, y compris les séances de sport.
+- **Volontairement plus tard :** ce qui reste en attente, avec une date.
 
-Execution Score : 58 sur 100, autrement dit une semaine laborieuse.
+Pour planifier, je regarde deux semaines dans l'agenda. Si la semaine suivante est déjà pleine, par exemple à cause d'un déplacement professionnel, j'en avance les échéances dans la semaine en cours. Je l'ai appris à mes dépens, deux fois.
 
-Je lis ce score comme un diagnostic. Un 58 me dit qu'un bon tiers des activités prévues est passé à la trappe, et que ce sont surtout les Flammes censées avoir lieu cette semaine qui ont trinqué. Avec ça, je peux travailler le lundi ; avec « pas fait » sur une liste, non.
+Le week-end, cinq minutes et trois questions :
 
-Le cas inverse compte beaucoup pour moi : une semaine à 100 % est suspecte. Quand on remplit tout, semaine après semaine, c'est qu'on a visé trop bas. Le score doit m'étirer, pas me caresser dans le sens du poil. S'il ne fait jamais mal, c'est que la Tempête de feu était trop petite.
+- **Qu'est-ce qui est différent maintenant ?** Une preuve. Un chapitre écrit, une conversation menée, une fonctionnalité en ligne. Quelque chose que je peux montrer.
+- **Continuer, changer ou laisser tomber ?** Une décision.
+- **Quel domaine de vie est négligé ?**
 
-### Pourquoi c'est supérieur à une to-do list
+Les semaines agitées, focus et décision suffisent. Une page hebdomadaire fictive, disons d'une autrice indépendante qui prospecte en parallèle de son livre :
 
-Les métriques lead font certaines choses dont une simple liste est incapable :
+| | |
+|---|---|
+| **Focus** | Le chapitre 4 existe en premier jet. |
+| **Étapes** | mar. plan, mer. et jeu. écriture |
+| **Si ...** | ... un client appelle, alors rappel après 15 h. |
+| **Aussi** | deux appels de prospection, papiers fiscaux, sport lun./mer./sam. |
+| **Volontairement plus tard** | newsletter (avant le 15 du mois) |
+| **Preuve** | 14 pages de premier jet, il ne manque que la fin du chapitre 4 |
+| **Décision** | continuer, la semaine prochaine d'abord la fin |
 
-- Elles montrent une **direction**, pas seulement l'exécution. « Fait » me dit qu'une chose a disparu ; ça ne me dit pas assez souvent si c'était la bonne.
-- Elles arrivent **tôt**. Une métrique lag comme « articles publiés par trimestre », je la vois à la fin du trimestre. Une métrique lead comme « heures d'écriture par semaine », je la vois le vendredi et je peux réagir le lundi.
-- Elles m'obligent à décider **avant** la semaine ce qui doit compter. Une to-do list peut encore se remplir le mardi, une métrique lead non. Elle est posée ou elle ne l'est pas.
+Pas de pourcentage, pas de feu tricolore. Et pourtant, le dimanche, on sait si la semaine a tenu. Honnêtement, la ligne si-alors était la seule brique pour laquelle la recherche a trouvé un effet solide. Planifier aide, mais seulement un peu (Sheeran et al. 2024). Ce que j'en retiens surtout : un plan doit être bon marché. Dix minutes, pas deux heures.
 
-Le dernier point est le plus douloureux. Une to-do list, je peux la tenir de manière réactive ; des métriques lead, seulement de manière prospective. Le dimanche soir, je dois savoir sur quoi je serai jugé le vendredi, et ce n'est pas agréable. Mais c'est la partie qui porte le système.
+## Écrit par moi
 
-Ce que les métriques lead ne savent pas faire : sauver une voiture qui roule dans la mauvaise direction. Quand la même métrique lead n'est pas atteinte trois semaines de suite, « faire plus d'efforts » n'aide plus. C'est alors un signal. Soit la métrique ne colle pas, soit l'objectif ne colle pas, soit c'est moi qui ne colle pas au plan en ce moment. Et c'est là que la Progression Phénix montre ses limites.
+Un changement ne concerne pas le système mais la répartition du travail. Je planifie aujourd'hui presque tout avec un assistant IA, et il serait très pratique de le laisser formuler aussi le focus de la semaine. Ça sonne généralement mieux que le mien.
+
+Un preprint de cette année m'a freiné : les objectifs formulés par une IA étaient nettement moins souvent entrepris en deux semaines que ceux écrits soi-même, et le sentiment qu'ils étaient les siens était bien plus faible. Une seule étude, non relue par des pairs, sur deux semaines, donc avec prudence. Mais le risque est trop grand pour moi, et écrire moi-même ne coûte que quelques minutes.
+
+Désormais, la règle est donc : cap, direction, focus et décision, je les écris moi-même. L'assistant rassemble le matériel, pose au maximum deux questions de suivi et me dit quand une semaine est surchargée. Rien de plus.
 
 ## Là où le système casse
 
-Toutes les semaines ne sont pas des semaines à 90 sur 100. Certaines sont à 58. Et certaines, je les regarde le dimanche lors de la revue en me disant : ce n'était pas vraiment une semaine d'année en 12 semaines, c'était une réalité de 12 jours qui se faisait appeler semaine. Le système le supporte, mais il le commente. Une méthode dans laquelle une mauvaise semaine se perd simplement dans les sables, je ne l'aurais jamais adoptée.
+Toutes les semaines ne tiennent pas. Certaines, je les regarde le dimanche et je me dis : ce n'était pas vraiment une semaine avec un focus, c'était une semaine où d'autres ont décidé. Le système le supporte, mais il le commente.
 
-### La Flamme iceberg
+### La flamme iceberg
 
-J'appelle *Flamme iceberg* une tâche qui ressemble à un petit bloc rapide (une heure, peut-être deux), mais sous laquelle se cache un pattern structurel plus grand. En surface, la tâche est visible et semble faisable ; en dessous se trouve la raison pour laquelle elle n'est pas faite depuis des semaines.
+J'appelle une tâche une *flamme iceberg* quand elle ressemble à un petit bloc rapide (une heure, peut-être deux), mais que sous elle se cache un pattern structurel plus grand. En haut, la tâche est visible et semble faisable ; en dessous se trouve la raison pour laquelle elle n'est pas faite depuis des semaines.
 
-Exemple, conceptuel : un refactoring de pipeline qui figure au plan depuis cinq semaines. Chaque semaine, il recule, parce que quelque chose de plus urgent est arrivé. La première fois, c'est la malchance ; la deuxième, un mauvais plan ; la troisième fois, c'est un pattern. Et le pattern a rarement quelque chose à voir avec le refactoring. Il tient à une autre question : est-ce que je veux encore ce refactoring, ou est-ce qu'il n'est sur la liste que parce qu'il a été, un jour, une bonne idée ?
+Exemple, conceptuel : un refactoring de pipeline qui figure dans le plan depuis cinq semaines. Chaque semaine, il recule parce que quelque chose de plus urgent est arrivé. La première fois, c'est la malchance, la deuxième un mauvais plan, la troisième c'est un pattern. Et le pattern a rarement quelque chose à voir avec le refactoring. Il a à voir avec la question de savoir si je veux encore ce refactoring, ou s'il est seulement sur la liste parce qu'à un moment c'était une bonne idée.
 
-La Progression Phénix m'oblige à le nommer explicitement au troisième report. Dans la revue hebdomadaire, il n'est alors plus écrit « reporté », mais *troisième report - soupçon d'iceberg*.
+Avant, j'avais pour ça un compteur de reports à part. Aujourd'hui, la page hebdomadaire pose la même question chaque dimanche : continuer, changer ou laisser tomber ? Une tâche que j'ai marquée trois fois "continuer" sans jamais y toucher n'est pas "pas encore faite". Elle est refusée, je ne me le suis juste pas encore avoué. Restent alors trois issues : la rayer, la recadrer, ou l'emmener comme iceberg dans le Temps des cendres et y demander ce qu'elle est vraiment.
 
-### Le compteur de reports
+### Corriger le cap plutôt que rattraper
 
-Chaque tâche reportée reçoit un compteur, un chiffre à côté de l'entrée. Au troisième report, il n'y a pas de quatrième report, mais une décision avec quelques issues possibles :
+Une correction de cap s'impose quand la page hebdomadaire saute deux fois de suite ou que le cap ne convient plus. Je cherche alors le plus petit ajustement suffisant : d'abord simplifier la semaine, puis déplacer ou supprimer un courant ascendant, et seulement ensuite toucher à la direction ou au cap. Surcorriger déstabilise autant que sous-corriger.
 
-- **Supprimer.** La tâche était une idée, pas un engagement.
-- **Recadrer.** Peut-être était-elle mal découpée et a-t-elle besoin d'une autre forme pour qu'on puisse seulement la commencer.
-- **L'emmener dans le Temps des cendres.** En tant qu'iceberg, pas en tant que to-do.
-
-Ça a l'air tatillon, mais c'est le mécanisme qui transforme une procrastination silencieuse en décision visible. Tant que personne ne compte, reporter ne coûte rien. Dès que quelqu'un compte (dans mon cas, c'est le système lui-même), reporter devient une déclaration sur mes véritables priorités. Une tâche que j'ai reportée trois fois n'est pas « pas encore faite ». Elle est refusée, je ne me le suis simplement pas encore avoué.
-
-### Ce que le Temps des cendres découvre alors
-
-Pendant le Temps des cendres, je passe les icebergs en revue un par un. Pas pour les régler (ce serait de nouveau la logique du sprint), mais pour me demander ce qu'ils sont vraiment.
-
-Ce qui en ressort, ce sont rarement des pannes aiguës. Ce sont des patterns structurels :
-
-- une procrastination chronique dans une catégorie précise
-- des patterns d'énergie sans déclencheur clair
-- des conflits entre deux objectifs qui se bloquent mutuellement
-- des décisions non tranchées qui détournent en silence chaque planning hebdomadaire
-
-À la fin, il reste un document de diagnostic d'une page avec deux questions, auxquelles je réponds honnêtement : qu'est-ce qui s'est révélé, où le système casse-t-il ? Pas de to-do list. Ce document alimente le sprint suivant en tant que cadre, pas en tant que liste de tâches. Il a son mot à dire sur les Flammes qui auront le droit d'entrer dans la prochaine Tempête de feu.
+Et une règle qui m'a plus aidé que n'importe quelle métrique : après une interruption, on ne rattrape rien. Qui doit d'abord rattraper trois bilans après deux semaines de maladie ou de déplacement ne recommence jamais. La prochaine page hebdomadaire est le point de reprise, rien d'autre.
 
 <Callout type="warning">
-Le système ne protège pas du burn-out. Il peut même l'accélérer si le Temps des cendres devient de l'« optimisation de la récupération », c'est-à-dire une méthode astucieuse pour redevenir opérationnel plus vite. Le Temps des cendres, c'est le Temps des cendres. Dès qu'on commence à l'instrumentaliser, on fait de la maximisation de rendement avec un vernis de pause.
+Le système ne protège pas du burnout. Il peut même l'accélérer si le Temps des cendres devient de l'"optimisation de la récupération", c'est-à-dire une méthode astucieuse pour redevenir opérationnel plus vite. Le Temps des cendres, c'est le Temps des cendres. Qui commence à l'instrumentaliser fait de la maximisation de production avec un vernis de pause.
 </Callout>
 
-### Lisible plutôt que réussi
+## Ce qui a changé en décembre
 
-Le système ne rend pas toutes les semaines réussies. Il les rend lisibles. Une semaine à 58 isolée est une information ; trois avec le même motif sont un diagnostic. Sans diagnostic, rien ne change structurellement, et la même défaite silencieuse se répète chaque semaine. Avec un diagnostic, j'ai au moins une chance de m'attaquer au pattern, ou de l'ignorer délibérément, ce qui est aussi une réponse.
+Pour celles et ceux qui connaissent la première version, voici les changements en un coup d'œil :
+
+| Jusqu'au 27/12/2026 | À partir du 28/12/2026 |
+|---|---|
+| Cycle Phénix (6 mois), bilan intermédiaire, rétro de cycle | Vol (1 an), regard sur l'ère au changement d'année |
+| jusqu'à trois objectifs par Tempête de feu, point à mi-parcours | une direction avec trois à cinq courants ascendants |
+| execution score, métriques lead et lag | une preuve et une décision par semaine |
+| Flamme comme bloc fixe de deux heures en quatre segments de 30 minutes, comptée | Flamme à la demande, jusqu'à deux heures, non comptée |
+| planification quotidienne avec bilan du soir | coup d'œil matinal de deux minutes, bilan du soir facultatif |
+
+Sont restés : l'ère, la Tempête de feu, le Temps des cendres, la Flamme, la correction de cap et l'objectif hebdomadaire de sport. Nouveau : une petite planification à chaque niveau, d'autant plus grossière que le niveau est grand.
+
+La nouvelle version n'est pas éprouvée non plus, c'est un pari. Elle est à l'essai jusqu'au Temps des cendres de fin mars 2027. Ensuite, reste ce que j'ai utilisé et qui me manquerait. Le reste saute, comme le score cette fois-ci.
 
 ## Ce qui a changé pour moi
 
 Ce qui a bougé pour moi concerne moins le *quoi* que la manière dont je décide.
 
-**Plus de démarrage à froid le lundi.** Avant, le lundi était le jour où je décidais de ce qui comptait cette semaine. Aujourd'hui, le lundi est le jour où j'exécute ce qui a déjà été décidé lors de la revue du dimanche. La vraie planification a lieu avant le sprint et non pendant, et cela m'épargne les heures que je perdais autrefois en frictions.
+**Plus de démarrage à froid le lundi.** Avant, le lundi était le jour où je décidais ce qui comptait cette semaine. Aujourd'hui, le focus est posé en dix minutes, parce qu'il vient du prochain courant ascendant et pas de nulle part.
 
-**Les tâches se distinguent par niveau.** Quand quelqu'un m'envoie une nouvelle idée le vendredi, je ne me demande plus « est-ce que je le fais ? », mais « à quel niveau ça se range ? ». Une Flamme pour la semaine prochaine, un objectif hebdomadaire dans le sprint en cours, un candidat pour la prochaine Tempête de feu, ou un iceberg que je ne toucherai que dans le Temps des cendres. La réponse décide de l'effort et du timing, pas du oui ou du non.
+**Les tâches se distinguent par niveau.** Quand quelqu'un m'envoie une nouvelle idée le vendredi, je ne demande plus "est-ce que je le fais ?", mais "à quel niveau ça appartient ?". Une étape pour la semaine prochaine, un candidat pour le prochain courant ascendant, un thème pour la prochaine Tempête de feu, ou un iceberg que je ne toucherai que pendant le Temps des cendres. La réponse décide de l'effort et du moment, pas du oui ou du non.
 
-**La récupération est planifiée, pas coincée entre deux choses.** Le sentiment diffus d'avoir « besoin d'une semaine de congé, en fait », je ne l'ai plus. Le Temps des cendres est dans l'agenda, quatre fois par an, avec une date. Il est prévu dans le système au même titre que le sprint qui le précède.
+**La récupération est planifiée, pas coincée.** Le sentiment diffus d'avoir "en fait besoin d'une semaine de libre" a disparu. Le Temps des cendres est dans l'agenda, quatre fois par an, avec une date.
 
-**L'horizon lointain est redevenu visible.** Avant l'Ère Phénix, 2030 était une échéance abstraite quelque part derrière le trimestre suivant. Aujourd'hui, c'est le point final de la première ère, avec des objectifs directeurs et des valeurs que je reconnais dans mon planning hebdomadaire. Toutes les semaines n'y contribuent pas de façon évidente, mais je sais distinguer celles qui le font de celles qui ne le font pas. Rien que ça change ce qui m'occupe encore le mercredi soir.
+**L'horizon long est de nouveau visible.** Avant l'Ère Phénix, 2030 était une date abstraite quelque part derrière le prochain trimestre. Aujourd'hui, c'est le point final de la première ère, et avec le Vol il y a entre les deux un cap par an que je reconnais dans le focus de la semaine.
 
-**La procrastination silencieuse a désormais un prix.** Ce qui passait inaperçu coûte maintenant une décision. Ce n'est pas toujours agréable, mais c'est plus honnête que la version d'avant, où je me racontais semaine après semaine que la suivante serait meilleure.
+**Moins de système, plus de semaine.** Le plus grand changement de la nouvelle version : le système coûte moins. Deux minutes par jour, un quart d'heure par semaine. Avant, le point métriques en milieu de semaine, le score, le point à mi-parcours et la rétro de cycle venaient s'y ajouter.
 
-Ce que la Progression Phénix n'a pas fait chez moi, c'est me transformer en petite machine à productivité. Il y a toujours des semaines où j'inscris un 58 le dimanche en me demandant où est passé le temps. La différence, c'est qu'aujourd'hui je sais où se cachent les 42 points manquants : dans quelle Flamme, dans quel iceberg, dans quelle tâche de maintenance ignorée trop longtemps. C'est cette visibilité qui manquait avant.
+Ce que la Progression Phénix n'a pas fait, c'est me transformer en petite machine à productivité. Il y a toujours des semaines où, le dimanche, je ne peux écrire aucune preuve. La différence, c'est qu'alors je prends une décision au lieu de noter un chiffre et de continuer.
 
-Je ne crois pas que la Progression Phénix convienne telle quelle à d'autres. Quand on gère son temps sérieusement, on finit de toute façon par se bricoler son propre système Frankenstein. Mais ce dont je suis désormais à peu près sûr : un système de sprints sans vraies cendres finit tôt ou tard par tomber là où l'année en 12 semaines est tombée pour moi. Pas pendant le sprint, dans le creux qui suit.
+Je ne pense pas que la Progression Phénix convienne aux autres de la même façon. Qui prend son temps au sérieux finit de toute façon par se construire son propre système Frankenstein, et le reconstruit quand il ne tient plus. Ce dont je suis maintenant assez sûr, en revanche : un système de sprints sans cendres prises au sérieux tombe tôt ou tard là où l'année en 12 semaines est tombée pour moi. Pas dans le sprint, dans le vide qui suit.
 
-> Le feu a besoin de cendres pour redevenir du feu.
+> Le feu a besoin de cendres pour devenir un nouveau feu.

@@ -1,7 +1,8 @@
 ---
 title: "Føniks-progresjonen: Sprinter trenger aske"
-description: "Mitt eget produktivitetssystem, satt sammen av 12 Week Year, 7 Habits og et cycles-rammeverk - med en ekte askeuke i stedet for bare en buffer-pause. Og et ærlig blikk på hvor det knekker."
+description: "Mitt eget planleggingssystem satt sammen av 12 Week Year, 7 Habits og en ekte askeuke. Siden desember 2026 i ny versjon: uten score og metrikker, med én retning per Ildstorm og ett belegg per uke."
 date: 2026-05-22
+updatedDate: 2026-12-30
 tags: ["meta", "produktivitaet"]
 image: ../../blog/_images/phoenix-progression/hero.png
 draft: false
@@ -13,36 +14,38 @@ import LinkCard from '../../../components/widgets/LinkCard.astro';
 
 > Jeg har aldri levd 12-ukersåret i ren form. Jeg leste boka, skjønte fort at den alene ikke holdt for meg, og bygde like greit min egen variant. Siden har den hett Føniks-progresjonen.
 
-I dag blir det ikke et AI-innlegg. Det handler om systemet jeg bruker for å bestemme hva jeg i det hele tatt jobber med. Er du her mest for eval- og observability-stoffet, går det helt fint: det kommer snart tilbake. Blir du, får du en liten advarsel først: i hverdagen bruker jeg det samme vokabularet som i engineering-team. Sprinter og backlogs, postmortems, teknisk gjeld, refaktoreringer som aldri blir noe av. Bare at ticketene er mine egne.
+<Callout type="info">
+**Oppdatert i desember 2026.** Den første versjonen av dette innlegget fra mai beskrev systemet med halvårssykluser, execution score, lead-metrikker og gnister på 30 minutter. Etter et år i praksis og en gjennomgang av forskningen bygde jeg det om fra 28. desember 2026. Denne teksten beskriver den nye versjonen. Hva som røk ut og hvorfor, står lenger ned.
+</Callout>
 
-Føniks-progresjonen er ikke noe jeg har funnet på. Systemet kombinerer noen byggeklosser som allerede finnes: **12 Week Year** av Brian Moran og Michael Lennington står for sprint-mekanikken, **Stephen Coveys 7 Habits** for nivået over med verdier og visjon, og et **cycles-rammeverk** for mikronivåene under, med deep work-blokker og korte intervaller. Rundt det hele ligger Føniks-buen: fra å brenne, via asken, til neste forsøk. Mer esoterikk enn det skjuler seg ikke i navnet.
+I dag blir det ikke noe AI-innlegg. Det handler om systemet jeg bruker for å bestemme hva jeg i det hele tatt jobber med. Er du mest her for evals og observability: helt greit, det kommer snart tilbake. Blir du, en kort advarsel: i hverdagen bruker jeg det samme vokabularet som utviklingsteam. Sprinter og backlogger, postmortems, teknisk gjeld, refaktoreringer som aldri skjer. Bare at sakene er mine egne.
 
-Det som skiller det fra et rent 12-ukersår, er rammen oppover og nedover, pluss en egen askeuke imellom. Men nå går jeg for fort fram.
+Føniks-progresjonen er ikke noe jeg har funnet på. Systemet kombinerer noen byggeklosser som allerede finnes: **12 Week Year** av Brian Moran og Michael Lennington gir sprintlengden, **Stephen Coveys 7 Habits** nivået over med verdier og visjon. Rundt det hele går føniksbuen, fra å brenne via asken til neste forsøk. Mer esoterikk enn det ligger ikke i navnet.
+
+Det som skiller det fra et rent 12-ukersår, er rammen oppover, en selvstendig askeuke etter hver sprint og en veldig kort daglig forbindelse nedover. Men jeg går i forkant.
 
 ## Der 12-ukersåret ikke strakk til for meg
 
-Kjerneideen hos Moran og Lennington er bestikkende enkel. I stedet for tolv måneders planleggingshorisont tar du tolv uker. "A year is no longer 12 months. It's 12 weeks.", skriver forfatterne på nettsiden sin. Diffuse årsmål blir kvartalsmål med en ekte deadline, og forsetter blir til lead- og lag-metrikker som du faktisk ser på i en fast ukerytme.
+Kjerneideen hos Moran og Lennington er slående enkel. I stedet for tolv måneders planleggingshorisont tar du tolv uker. "A year is no longer 12 months. It's 12 weeks.", skriver forfatterne på nettsiden sin. Diffuse årsmål blir kvartalsmål med en ekte frist, og forsetter blir en fast ukerytme der du faktisk ser etter.
 
 <LinkCard url="https://www.12weekyear.com/"/>
 
-Da jeg leste boka, var det først og fremst logikken bak lead-metrikkene som overbeviste meg. Mer om det lenger ned. Noen steder merket jeg likevel at jeg ikke ville overta systemet én til én.
+Grunnideen overbeviste meg og gjør det fortsatt. Noen steder merket jeg likevel at jeg ikke ville ta over systemet én til én.
 
-**Rammen oppover mangler.** Etter de tolv ukene kommer neste tolvukersblokk, og hva leder de egentlig til, alle sammen? Boka har en visjonsfase for dette, men i praksis blir den gjerne hoppet over. Det holdt ikke for meg. Jeg trengte noe som er mer stabilt enn en kvartalsplan, en femårsramme med klare verdier og ledemål som ikke forhandles på nytt hvert kvartal. Det er der Covey kommer inn for min del.
+**Rammen oppover mangler.** Etter de tolv ukene kommer neste tolvukersblokk, og hva leder alle sammen mot? Boka har en visjonsfase for det, men i praksis blir den gjerne hoppet over. Det holdt ikke for meg. Jeg trengte noe som er mer stabilt enn en kvartalsplan: en femårsramme med klare verdier som ikke forhandles på nytt hvert kvartal, og et årsnivå imellom. Der kommer Covey inn for meg.
 
-**Pausen imellom er for smal.** Moran og Lennington har allerede en kort overgangsfase på slutten av de tolv ukene, en slags buffer for review og ny planlegging. Organisatorisk gir det mening. Men et pusterom er det ikke. I praksis skyver jeg carry-overs inn i neste sprint og planlegger neste blokk, og vips har buffer-uken akkurat like mye output-press som de elleve før den. Til det treningslæren kaller restitusjon, rekker det ikke. Mer om det lenger ned.
+**Pausen imellom er for smal.** Moran og Lennington har allerede en kort overgangsfase på slutten av de tolv ukene, en slags buffer for gjennomgang og ny planlegging. Organisatorisk gir det mening. Men et pusterom er det ikke. I praksis skyver jeg der det som ble igjen over i neste sprint, planlegger neste blokk, og bufferuka får akkurat like mye leveransepress som de elleve før. Mer om det lenger ned.
 
-**Granulariteten nedover mangler.** 12WY opererer på ukenivå. Men mellom «denne uken» og «om to timer» foregår den egentlige arbeidshverdagen min. Hvilken blokk torsdag formiddag bringer meg nærmere kvartalsmålet, og hvilken er bare bevegelse? Det lar boka i stor grad stå åpent.
+**Hverdagen mangler.** 12WY opererer på ukenivå. Men den egentlige arbeidshverdagen min skjer mellom "denne uka" og "akkurat nå". En ukeplan som jeg bare åpner på mandager og søndager, er glemt allerede på onsdag. I den første versjonen fylte jeg det hullet med faste totimersblokker og intervaller på 30 minutter. I dag holder et blikk på to minutter om morgenen.
 
-For disse hullene lette jeg etter byggeklosser som allerede er utprøvd, i stedet for å finne opp noe selv. Coveys 7 Habits, særlig "Begin with the End in Mind" og "Put First Things First", gir femårsrammen og verdifundamentet. Et cycles-rammeverk gir mikronivåene med blokker på to timer og 30 minutter. Asketiden som egen restitusjonsuke er mitt eget tillegg, inspirert av treningslære og ideen om "deliberate rest" hos Alex Soojung-Kim Pang. Føniksen gir det hele en ramme.
+## Fem nivåer - fra æraen til dagen
 
-## Seks tidsnivåer - fra æraen til gnisten
-
-Slik ser det ferdige hierarkiet ut:
+Slik ser hierarkiet ut siden slutten av desember 2026:
 
 <figure class="not-prose my-8">
-  <svg viewBox="0 0 800 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pp-hier-title pp-hier-desc" class="w-full max-w-full h-auto">
+  <svg viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pp-hier-title pp-hier-desc" class="w-full max-w-full h-auto">
     <title id="pp-hier-title">Hierarkiet i Føniks-progresjonen</title>
-    <desc id="pp-hier-desc">Seks tidsnivåer ordnet etter varighet. Føniks-æraen (5 år, basert på 7 Habits) inneholder Føniks-syklusen (6 måneder). Syklusen deles i Ildstorm (12 uker, basert på 12 Week Year) og Asketid (1 uke). Ildstormen inneholder Ukesilden (7 dager), Flammen (2 timer, basert på Cycles) og Gnisten (30 minutter, også Cycles).</desc>
+    <desc id="pp-hier-desc">Fem nivåer ordnet etter varighet. Føniks-æraen (5 år, visjon og verdier, basert på 7 Habits) inneholder fem Flukter. En Flukt (1 år, én kurs) inneholder fire Ildstormer (12 uker, én retning, basert på 12 Week Year), hver fulgt av en Asketid (1 uke). Ildstormen består av Ukesild (1 uke, ett fokus), og under den ligger Dagen med et morgenblikk på to minutter. Flammen, konsentrert arbeid i opptil to timer, finnes ved behov.</desc>
 
     {/* Connectors */}
     <path d="M 380 80 L 380 110" stroke="var(--color-text-muted)" stroke-width="1.5" fill="none" opacity="0.5"/>
@@ -50,206 +53,219 @@ Slik ser det ferdige hierarkiet ut:
     <path d="M 380 195 L 580 195 L 580 220" stroke="var(--color-text-muted)" stroke-width="1.5" stroke-dasharray="4 4" fill="none" opacity="0.7"/>
     <path d="M 220 280 L 220 310" stroke="var(--color-text-muted)" stroke-width="1.5" fill="none" opacity="0.5"/>
     <path d="M 220 370 L 220 400" stroke="var(--color-text-muted)" stroke-width="1.5" fill="none" opacity="0.5"/>
-    <path d="M 220 460 L 220 490" stroke="var(--color-text-muted)" stroke-width="1.5" fill="none" opacity="0.5"/>
+    <path d="M 340 385 L 460 385" stroke="var(--color-text-muted)" stroke-width="1.5" stroke-dasharray="4 4" fill="none" opacity="0.7"/>
 
-    {/* Føniks-æra */}
+    {/* Phönix-Ära */}
     <rect x="260" y="20" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
     <text x="380" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Føniks-æra</text>
-    <text x="380" y="64" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">5 år · visjon, verdier, ledemål</text>
+    <text x="380" y="64" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">5 år · visjon og verdier</text>
     <text x="520" y="54" font-family="system-ui, sans-serif" font-size="11" font-weight="500" fill="var(--color-accent)">← 7 Habits</text>
 
-    {/* Føniks-syklus */}
+    {/* Flug */}
     <rect x="260" y="110" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
-    <text x="380" y="134" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Føniks-syklus</text>
-    <text x="380" y="154" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">6 måneder · 2-3 hovedprosjekter</text>
+    <text x="380" y="134" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Flukt</text>
+    <text x="380" y="154" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">1 år · én kurs</text>
+    <text x="520" y="144" font-family="system-ui, sans-serif" font-size="11" font-weight="500" fill="var(--color-accent)">ny siden 12/2026</text>
 
-    {/* Ildstorm */}
+    {/* Feuersturm */}
     <rect x="100" y="220" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
     <text x="220" y="244" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Ildstorm</text>
-    <text x="220" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">12 uker · fokus, lead-metrikker</text>
-    <text x="360" y="254" font-family="system-ui, sans-serif" font-size="11" font-weight="500" fill="var(--color-accent)">← 12WY</text>
+    <text x="220" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">12 uker · én retning</text>
+    <text x="40" y="254" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="500" fill="var(--color-accent)">12WY →</text>
 
-    {/* Asketid */}
+    {/* Aschezeit */}
     <rect x="460" y="220" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-text-muted)" stroke-width="1" stroke-dasharray="4 4"/>
     <text x="580" y="244" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Asketid</text>
-    <text x="580" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">1 uke · restitusjon + refleksjon</text>
+    <text x="580" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">1 uke · fridager + tilbakeblikk</text>
 
-    {/* Ukesild */}
+    {/* Feuer */}
     <rect x="100" y="310" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
-    <text x="220" y="334" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Ukesild</text>
-    <text x="220" y="354" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">7 dager · ukesmål + review</text>
+    <text x="220" y="334" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Ild</text>
+    <text x="220" y="354" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">1 uke · ett fokus</text>
 
-    {/* Flamme */}
-    <rect x="100" y="400" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
-    <text x="220" y="424" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Flamme</text>
-    <text x="220" y="444" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">2 timer · deep work-blokk</text>
-    <text x="360" y="434" font-family="system-ui, sans-serif" font-size="11" font-weight="500" fill="var(--color-accent)">← Cycles</text>
+    {/* Tag */}
+    <rect x="100" y="400" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-accent)" stroke-width="1.5"/>
+    <text x="220" y="424" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Dag</text>
+    <text x="220" y="444" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">2 minutters morgenblikk</text>
 
-    {/* Gnist */}
-    <rect x="100" y="490" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-accent)" stroke-width="1.5"/>
-    <text x="220" y="514" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Gnist</text>
-    <text x="220" y="534" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">30 minutter · mikrosprint</text>
-    <text x="360" y="524" font-family="system-ui, sans-serif" font-size="11" font-weight="500" fill="var(--color-accent)">← Cycles</text>
+    {/* Flamme auf Abruf */}
+    <rect x="460" y="355" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-text-muted)" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="580" y="379" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Flamme</text>
+    <text x="580" y="399" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">ved behov · opptil 2 t</text>
   </svg>
-  <figcaption class="mt-3 text-center text-sm text-(--color-text-muted)">Seks tidsnivåer, tre kilder. Covey gir rammen rundt æraen, 12 Week Year sprint-mekanikken i ildstormen, et cycles-rammeverk mikronivåene med flamme og gnist. Asketiden (stiplet, fordi den ligger parallelt med ildstormen) er mitt eget tillegg.</figcaption>
+  <figcaption class="mt-3 text-center text-sm text-(--color-text-muted)">Fem nivåer: jo større nivå, desto grovere plan. Covey står for æra-rammen, 12 Week Year for lengden på Ildstormen. Stiplet er det som står ved siden av hierarkiet: Asketiden etter hver Ildstorm og Flammen, som jeg bare tenner når jeg trenger den.</figcaption>
 </figure>
 
-I hverdagen jobber jeg mest på tre av disse nivåene: flamme, ukesild og ildstorm. Resten er rammen som bærer de tre.
+I hverdagen jobber jeg mest på to av disse nivåene: Ild og Dag. Resten er rammen som bærer dem.
 
-- **Føniks-æra (5 år)** - Langsiktig visjon, kjerneverdier, store ledemål. Holdes bevisst stabil og forhandles ikke på nytt hvert kvartal. Her er det Covey-delen gjør jobben.
-- **Føniks-syklus (6 måneder)** - To ildstormer pluss to asketider. Maks tre hovedmål per syklus. Nivået der jeg bestemmer hva som i det hele tatt får prioritet det neste halvåret.
-- **Ildstorm (12 uker)** - Her lever 12 Week Year videre praktisk talt uendret. Tre mål, lead- og lag-metrikker, ukentlig review.
-- **Ukesild (7 dager)** - Hva kommer konkret videre denne uken? Ett tydelig avgrenset delmål, lead-metrikker som sjekkes daglig, og en ærlig review i helgen.
-- **Flamme (2 timer)** - En deep work-blokk for én ting. Målet settes før start og gjennomgås til slutt. Ingen e-post, ingen Slack, ingen kontekstbytter.
-- **Gnist (30 minutter)** - Mikrosprint inne i en flamme. Fire gnister per flamme, med korte pauser imellom. Gnister finnes bare i konteksten av en flamme.
+| Nivå | Omfang | Ledespørsmål | Planlegging | Tilbakeblikk |
+|---|---|---|---|---|
+| **Æra** | 5 år, 5 Flukter | Hvor vil jeg? | ved starten av æraen | én gang i året |
+| **Flukt** | 1 år, 4 Ildstormer | Hvilken del av æraen står for tur i år? | rundt 60 minutter | æra-blikk ved årsskiftet |
+| **Ildstorm** | 12 uker, deretter Asketid | Hva driver jeg fremover på denne kursen nå? | rundt 45 minutter | i Asketiden |
+| **Ild** | 1 uke | Hva skjer denne uka uansett? | 10 minutter | 5 minutter |
+| **Dag** | | Hva står på i dag? | 2 minutter | frivillig |
 
-Hvert nivå har sitt eget ritual. En ukentlig review er noe annet enn en mellombalanse for æraen, og sånn skal det forbli. Prøver du å presse begge inn i samme søndagskveld, får du ingen av dem ordentlig til. Det mest spennende nivået er forresten ikke ildstormen. Det er uken imellom, der ingenting brenner med vilje.
+- **Føniks-æra (5 år)** - Langsiktig visjon og kjerneverdier. Bevisst holdt stabil og ikke forhandlet på nytt hvert kvartal. Én gang i året, ved årsskiftet, ser jeg på den med fire spørsmål. Her kommer Covey-delen til sin rett.
+- **Flukt (1 år)** - Én kurs for året: "I år handler det om ..., fordi ...". I tillegg et grovt tema per Ildstorm, der bare det første står fast. De tre andre er antakelser. Flukten erstatter den tidligere halvårssyklusen og faller sammen med kalenderåret, der jeg uansett planlegger avtaler og ferier.
+- **Ildstorm (12 uker)** - Én retning i stedet for tre mål: "Innen ... vil jeg ..., fordi ...", og hvordan man ser det. Under retningen ligger tre til fem **oppdrifter**: synlige delmål med en omtrentlig uke, som bærer gjennom stormen og har lov til å flytte seg.
+- **Ild (1 uke)** - En ukeside med ett fokus. Ti minutter på mandag, fem i helga. Mer om det straks.
+- **Dag** - Morgenblikket: se ukas fokus, velg én til tre ting, den viktigste får et klokkeslett. På onsdager kommer et spørsmål i tillegg: stemmer fokuset fortsatt?
+
+Ved behov, ikke som nivå, finnes **Flammen**: konsentrert arbeid med én ting, opptil to timer. Før skriver jeg ned det minste første steget, underveis er varslene av, etterpå noterer jeg resultat og neste steg. Kortere Flammer teller fullt, og de telles uansett ikke lenger.
+
+Arbeidet fordeler seg på tre steder. Planlegging og tilbakeblikk skjer i en liten egen planleggingsapp, oppgaver og rekkefølgen deres i [Zunder](/projekte/zunder), og notathvelvet mitt er hukommelsen.
 
 ## Ild og aske - hvorfor asketiden ikke er en buffer
 
-Asketiden er én uke, alltid etter en ildstorm på tolv uker. Ikke noe output-press, ikke noe «men dette må jeg virkelig bli ferdig med» i bakhodet. Ideelt sett noen dager der jeg våkner uten vekkerklokke, spiser litt for lang frokost og kalenderen er mer eller mindre tom.
+Asketiden er én uke, hver gang etter en tolv uker lang Ildstorm. Ikke noe leveransepress, ikke noe "dette må jeg absolutt bli ferdig med" i bakhodet. Helst noen dager der jeg våkner uten vekkerklokke, spiser frokost litt for lenge og kalenderen er stort sett tom.
 
-Det er ikke ferie. På ferie er jeg borte, i asketiden er jeg til stede uten oppdrag. Jeg er der, jeg er våken, jeg jobber til og med videre i en snever forstand. Bare ikke med deliverables, men med det som lå under de siste tolv ukene.
+Det er ikke ferie. På ferie er jeg fraværende, i Asketiden er jeg til stede uten oppdrag. Jeg er her, jeg er våken, i snever forstand jobber jeg til og med videre. Bare ikke med leveranser, men med det som lå under de siste tolv ukene.
 
-Her ligger for meg den største forskjellen fra det rene 12-ukersåret. Moran og Lennington har lagt inn en kort overgang på slutten av de tolv ukene, med review og ny planlegging. I praksis skyver jeg carry-overs inn i neste blokk og setter opp de neste tre målene. Jeg har gjort alt boka forventer, og likevel ikke restituert en eneste time.
+Her ligger for meg den største forskjellen fra det rene 12-ukersåret. Moran og Lennington har lagt inn en kort overgang på slutten av de tolv ukene: gjennomgang og ny planlegging. I praksis skyver jeg der restene over i neste blokk og setter opp de neste målene. Jeg har gjort alt boka forventer, og likevel ikke hentet meg inn en eneste time.
 
-### Hvorfor asken må stå på egne ben
+### Hvorfor asken må stå på egne bein
 
-Lenge behandlet jeg restitusjon som en nice-to-have. Gikk sprintfasen bra, var uken etterpå en bonus. Gikk den dårlig, var den fortjent, men på en måte også mistenkelig. Begge deler tull, og begge kom fra den samme usagte antakelsen: at restitusjon er det motsatte av arbeid. Det er den ikke. Den er en del av det.
+Lenge behandlet jeg restitusjon som noe som var kjekt å ha. Gikk sprintfasen bra, var uka etter en bonus. Gikk den dårlig, var den fortjent, men på et vis også mistenkelig. Begge deler tull, begge fra den samme uuttalte antakelsen: at restitusjon skulle være det motsatte av arbeid. Det er den ikke, den er en del av det.
 
-Tudor Bompa formaliserte dette i *Periodization* (1963). Treningslæren har i flere tiår jobbet med syklisk belastning og syklisk restitusjon, og den avgjørende effekten, superkompensasjonen, skjer i fasen etter treningen, ikke under selve treningen. Trener du uten restitusjon, blir du sliten og før eller siden skadet. Sterkere blir du ikke.
+Tudor Bompa formaliserte dette for idretten i sin *Periodization*. Treningslæren har i tiår jobbet med syklisk belastning og syklisk restitusjon, og den avgjørende effekten, superkompensasjonen, skjer i fasen etter treningen, ikke under selve treningen. Den som trener uten restitusjon, blir sliten og til slutt skadet. Sterkere blir man ikke.
 
-Alex Soojung-Kim Pang oversatte argumentet fra idrettsverdenen til kunnskapsarbeid i *Rest* (2016). Begrepet hans for det er "deliberate rest", bevisst, øvd restitusjon som en ferdighet. I den logikken er arbeid og restitusjon partnere i samme bevegelse.
+Alex Soojung-Kim Pang oversatte argumentet fra idrettsverdenen til kunnskapsarbeid i *Rest* (2016). Begrepet hans for det er "deliberate rest": bevisst, øvd hvile som en ferdighet. I den logikken er arbeid og hvile partnere i samme bevegelse.
 
 <LinkCard url="https://hbr.org/2001/01/the-making-of-a-corporate-athlete"/>
 
-Loehr og Schwartz overførte dette til kunnskapsarbeid allerede i 2001, i HBR. Høy ytelse over lang tid fungerer bare i svingninger, ikke i konstant anspenthet. Ignorerer du det, blir du ikke mer produktiv, du blir bare sittende lenger ved skrivebordet.
+Loehr og Schwartz trakk det allerede i 2001 i HBR over på kunnskapsarbeid. Høy ytelse over lang tid fungerer bare i oscillasjon og ikke i konstant anspennelse. Den som ignorerer det, blir ikke mer produktiv, man sitter bare lenger ved pulten.
 
-Det rene 12-ukersåret dekker denne delen for svakt etter min smak. En buffer-uke er ennå ingen askeuke. Derfor tok jeg en egen restitusjonsuke inn i systemet.
+Ærlig talt hører også dette med: en studie som tester nøyaktig én restitusjonsuke etter tolv ukers arbeid, har jeg ikke funnet. Rytmen er et valg. Kvelder, søvn og helger er bedre undersøkt, og ferieeffekter avtar igjen. For meg følger først og fremst én regel av det: samme uke hører restitusjon og tilbakeblikk ikke hjemme på de samme dagene.
 
-### Hva som skjer i askeuken
+### Hva som skjer i askeuka
 
-I bunn og grunn holdes uken sammen av noen konseptuelle ankerpunkter, ikke av en ukeplan.
+Uka har tre deler, i denne rekkefølgen.
 
-**Oppbyggingsoppsett.** Restitusjon er aktiv oppbygging, ikke stillstand, og den trenger sin egen infrastruktur: søvn uten vekkerklokke, dagslys om morgenen, lavterskel trening (en gåtur holder), natur hver dag. Ingenting av dette er nytt eller hemmelig. Det nye er at det er en obligatorisk del av systemet og ikke en frivillig ekstraøvelse.
+**Minst to fridager.** Restitusjon er aktiv oppbygging, ikke stillstand, og den trenger sin egen infrastruktur: søvn uten vekkerklokke, lys om morgenen, lavterskel bevegelse (en tur holder), natur hver dag. Ingenting av dette er nytt eller hemmelig. Det nye er at det i systemet er obligatorisk og ikke frivillig, og at det ikke skjer noe tilbakeblikk på disse dagene.
 
 <Callout type="tip">
-God søvn er anabol, sofaen er det ikke. Begge føles som pause, men bare den ene bygger deg opp igjen.
+God søvn er anabol, sofaen er det ikke. Begge føles som pause, men bare den ene bygger opp igjen.
 </Callout>
 
-**Reservert plass til dyp refleksjon.** Under hver tolvukerssprint går det et strukturelt pattern som jeg aldri ser skikkelig mens sprinten pågår. For tett på, for fort, for mye output. I neste kapittel setter jeg et mer presist navn på det: *isfjell-flamme*. I askeuken tar jeg meg rommet til å hale opp ett enkelt sånt pattern. Ingen fast blokk, mer sånn: whiteboard tirsdag formiddag, gåtur på ettermiddagen, noen setninger i notatboka om kvelden. Onsdag whiteboard igjen. Kommer det ingenting, så kommer det ingenting.
+**Et tilbakeblikk med egen avtale.** Tre spørsmål, ærlig besvart: Hva er annerledes nå? Hva har jeg lært? Stemmer kursen fortsatt? Suksesser hører uttrykkelig med. Ingen gjennomsnittsscore, intet trafikklys, bare det som kan belegges.
 
-**Pre-mortem for selve asketiden.** Før uken starter, skriver jeg ned hva den sannsynligvis kommer til å strande på. Å gå inn i den utslitt og bare overleve de første dagene. Å presse refleksjonen inn i en fast blokk og dermed kvele den. Å dra fram kvartalsplanleggingen for tidlig og gjøre asketiden til forkledd sprinttid. Når de sannsynlige bruddpunktene er navngitt på forhånd, er de halvveis desarmert. Pre-mortemet koster ti minutter, å la være koster hele uken.
+**Først deretter planleggingen av neste Ildstorm.** Retning og oppdrifter kommer etter fridagene og etter tilbakeblikket, ikke før. Den som trekker planleggingen for tidig, gjør Asketiden til forkledd sprinttid.
+
+Til det hører en kort pre-mortem for selve uka. Før den begynner, skriver jeg ned hva den sannsynligvis kommer til å strande på. Å gå inn utslitt og bare overleve de første dagene. Å presse refleksjonen inn i en hard blokk og kvele den. Å trekke planleggingen for tidlig. Når de sannsynlige bruddpunktene er navngitt på forhånd, er de halvveis desarmert. Pre-mortem koster ti minutter; å la være koster hele uka.
 
 ### Asken hører til sprinten
 
-Refleksen er å se asketiden som en belønning. Klarte det, nå får jeg hvile. Det er feil geometri. Asketiden er en del av den samme bevegelsen som sprinten før: fra ilden til asken, fra asken til neste ild. Dropper du en av de to fasene, ender du opp med en rett linje i stedet for en syklus, og rette linjer tar slutt en gang.
+Refleksen er å se Asketiden som en belønning. Ferdig, nå får jeg hvile. Det er feil geometri. Asketiden er en del av den samme bevegelsen som sprinten før: fra ilden inn i asken, fra asken inn i neste ild. Den som dropper en av fasene, ender med en rett linje i stedet for en syklus, og rette linjer tar slutt en gang.
 
-Ingen aske, ingen ny føniks. Det er ikke ment poetisk, det er systemets strukturelle påstand.
+Ingen aske, ingen ny føniks. Det er ikke poetisk ment, det er systemets strukturelle utsagn.
 
-## Lead-metrikker i stedet for to-do-liste
+## Belegg i stedet for kvoter
 
-I ilden trenger jeg ingen plan, jeg trenger et speedometer. To-do-lister er speedometre for stillstand: de viser hva jeg har krysset av, men ikke om jeg løper i riktig retning. I ildstormen holder ikke det. Jeg må vite på fredag om uken holdt, før resultatet blir synlig. Til det har Moran og Lennington skillet mellom lead- og lag-metrikker.
+I den første versjonen stod det her en hyllest til lead-metrikker. Tre til fem ledende indikatorer per Ildstorm-mål, planlagt mot faktisk hver uke, og til slutt en execution score fra 0 til 100. En 58 betydde: seig uke, og jeg visste i det minste hvor de manglende 42 poengene var. I et år jobbet jeg slik. De to Ildstormene mine i andre halvår 2026 endte på et snitt på 63 og 69, begge delvis suksess.
 
-**Lag-metrikker** er resultatene: omsetning, vekt, publiserte innlegg, kundelogoer på landingssiden. Ærlige tall, men sene.
+Jeg avskaffet det av to grunner.
 
-**Lead-metrikker** er aktivitetene før, de jeg tror kommer til å føre til disse resultatene. Antall salgssamtaler per uke, gjennomførte treningsøkter, skrivetimer per uke, fullførte refaktoreringer. Antakelsen jeg må gjøre søndag kveld, er: *gjør jeg disse aktivitetene med denne frekvensen, kommer resultatet med tiden*. Holder ikke antakelsen, ser jeg det ikke først ved kvartalsslutt.
+**Scoren normaliserte seg.** Den som skriver 60 prosent uke etter uke, venner seg til 60 prosent. Scoren skulle strekke meg. I praksis lærte den meg at en tredjedel bortfall er normalt. I tillegg kom en konstruksjonsfeil: en oppgave som tar lengre tid enn tenkt, trekker scoren ned, selv om jeg har lagt ned tiden. Scoren målte dermed heller mine estimeringsfeil enn min disiplin.
 
-I ukerytmen i Føniks-progresjonen er det lead-metrikken som får score, ikke lag-metrikken. Vet jeg allerede på fredag at uken var seig, var det ikke resultatet som fortalte meg det, men lead-indikatorene.
+**Forskningen bærer det ikke.** I desember gjorde jeg en lengre gjennomgang av hva et personlig planleggingssystem egentlig hviler på. Å følge med på fremgang hjelper, men mest på det som følges med på. Den som måler atferden sin, gjør mer av den atferden. At resultatet blir bedre av det, er ikke sikkert (Harkin et al. 2016). Om en ukentlig oppfyllelsesgrad som scoren min fant jeg ingen studie i det hele tatt. Også tolv uker og maks tre mål er konvensjon, ikke testet.
 
-<Callout type="info">
-Fra ukens scorecard hos Moran og Lennington: Det som måles, er andelen av de planlagte aktivitetene som ble gjennomført, ikke sluttresultatet. Resultatet kommer - hvis aktivitetene stemmer - av seg selv med tiden.
-</Callout>
+Ett tall ble igjen: for trening har jeg fortsatt et ukesmål. Tre ganger, to ganger i reiseuker, og 15 minutter teller fullt. Der vil jeg ha nettopp atferden selv, så der passer det å måle.
 
-### Slik ser det ut i Føniks-progresjonen
+### Ukesida
 
-For hvert ildstorm-mål definerer jeg en håndfull lead-metrikker, omtrent tre til fem, avhengig av målet. Hver uke står mål mot faktisk. En fiktiv uketabell, la oss si fra en frilansforfatter som jakter oppdrag ved siden av boka:
+I stedet for scorecard finnes det nå en ukeside. Den skrives på mandag på rundt ti minutter:
 
-| Metrikk | Mål (periode) | Faktisk | Status |
-|--------|----------------|-----|--------|
-| Ukentlig review gjort | 1 / uke | 1 | OK |
-| Salgssamtaler | ≥ 5 / uke | 6 | OK |
-| Manussider | ≥ 8 / uke | 8 | OK |
-| Markedsføringstimer | 3 / uke | 1 | Svak |
-| Planlagte flammer tent | 3 / uke | 0 | Bommet |
+- **Fokus:** Hva skjer denne uka uansett? Én setning, med egne ord. Den utledes fra neste oppdrift i Ildstormen.
+- **Steg:** maks tre, fordelt på dager.
+- **Hvis ... kommer i veien, så ...:** en hvis-så-plan for det som sannsynligvis forstyrrer.
+- **Ellers denne uka:** alt annet som står for tur, også treningsøktene.
+- **Bevisst senere:** det som blir liggende, med dato.
 
-Execution Score: 58 av 100, altså en seig uke.
+Når jeg planlegger, ser jeg to uker fram i kalenderen. Er neste uke allerede full, for eksempel på grunn av en jobbreise, trekker jeg frister derfra inn i inneværende uke. Det har jeg lært på den harde måten, to ganger.
 
-Scoren leser jeg diagnostisk. En 58 sier meg at godt og vel en tredjedel av de planlagte aktivitetene falt bort, og at det først og fremst var flammene som skulle ha skjedd denne uken, som gikk med. Det kan jeg jobbe med på mandag. «Ikke gjort» på en liste kan jeg ikke jobbe med.
+I helga kommer fem minutter og tre spørsmål:
 
-Det motsatte tilfellet er viktig for meg: En uke med 100 prosent er mistenkelig. Oppfyller du alt uke etter uke, har du satt målene for lavt. Scoren skal strekke meg, ikke klappe meg på hodet. Gjør den aldri vondt, var ildstormen planlagt for liten.
+- **Hva er annerledes nå?** Ett belegg. Et kapittel skrevet, en samtale tatt, en funksjon i drift. Noe jeg kan peke på.
+- **Fortsette, endre eller droppe?** Én beslutning.
+- **Hvilket livsområde kommer til kort?**
 
-### Hvorfor dette slår en to-do-liste
+I urolige uker holder fokus og beslutning. En fiktiv ukeside, la oss si fra en frilansforfatter som ved siden av boka også skaffer seg oppdrag:
 
-Lead-metrikker får til noen ting som rene lister rett og slett ikke klarer:
+| | |
+|---|---|
+| **Fokus** | Kapittel 4 finnes som råutkast. |
+| **Steg** | tir disposisjon, ons og tor skriving |
+| **Hvis ...** | ... en kunde ringer, så ringer hun tilbake etter kl. 15. |
+| **Ellers** | to salgssamtaler, skattepapirer, trening man/ons/lør |
+| **Bevisst senere** | nyhetsbrev (innen den 15. i måneden) |
+| **Belegg** | 14 sider råutkast, kapittel 4 mangler bare slutten |
+| **Beslutning** | fortsette, neste uke slutten først |
 
-- De viser **retning**, ikke bare gjennomføring. «Ferdig» sier meg at noe er borte; det sier meg ikke ofte nok om det var riktig ting.
-- De er **tidlige**. En lag-metrikk som «publiserte artikler per kvartal» ser jeg ved kvartalsslutt. En lead-metrikk som «skrivetimer per uke» ser jeg på fredag og kan reagere på mandag.
-- De tvinger meg til å bestemme **før** uken hva som skal telle. En to-do-liste kan jeg fortsatt fylle på tirsdag, en lead-metrikk ikke. Den står, eller den står ikke.
+Ingen prosent, intet trafikklys. Likevel står det fast på søndag om uka holdt. Og ærlig talt var hvis-så-linja den eneste byggeklossen som forskningen i det hele tatt fant en solid effekt for. Å planlegge hjelper, men bare litt (Sheeran et al. 2024). Det jeg først og fremst tar med meg: en plan må være billig. Ti minutter, ikke to timer.
 
-Det siste punktet er det som svir. To-do-lister kan jeg føre reaktivt, lead-metrikker bare prospektivt. Jeg må vite søndag kveld hva jeg blir målt på fredag, og det er ikke behagelig. Men det er den delen som bærer systemet.
+## Skrevet selv
 
-Hva lead-metrikker ikke kan: De redder ikke en bil som kjører i feil retning. Er den samme lead-metrikken ikke oppfylt tre uker på rad, hjelper det ikke å «stå på mer». Da er det et signal. Enten passer ikke metrikken, målet passer ikke, eller så passer ikke jeg til planen akkurat nå. Og her viser Føniks-progresjonen grensene sine.
+Én endring gjelder ikke systemet, men arbeidsdelingen. Jeg planlegger nå nesten alt med en AI-assistent, og det ville vært veldig behagelig å la den formulere ukas fokus også. Det høres som regel bedre ut enn mitt.
+
+En preprint fra i år bremset meg der: mål som en AI hadde formulert, ble i løpet av to uker tatt fatt på klart sjeldnere enn mål man hadde skrevet selv, og følelsen av at det var ens egne, var mye svakere. Én enkelt, ikke fagfellevurdert studie over to uker, altså med forsiktighet. Men risikoen er for stor for meg, og å skrive selv koster bare noen minutter.
+
+Derfor gjelder nå: kurs, retning, fokus og beslutning skriver jeg selv. Assistenten samler materiale, stiller maks to oppfølgingsspørsmål og sier fra når en uke er overfylt. Mer ikke.
 
 ## Hvor systemet knekker
 
-Ikke alle uker er en 90-av-100-uke. Noen er 58. Og noen ser jeg på i reviewen søndag og tenker: Dette var egentlig ingen 12-ukersår-uke, men en 12-dagers virkelighet som kalte seg en uke. Systemet tåler det, men det kommenterer det. En metode der en dårlig uke bare renner ut i sanden, ville jeg aldri ha innført.
+Ikke hver uke holder. Noen ser jeg på på søndag og tenker: det var egentlig ingen uke med fokus, men en uke der andre bestemte. Systemet tåler det, men det kommenterer det.
 
-### Isfjell-flammen
+### Isfjellflammen
 
-Jeg kaller en oppgave en *isfjell-flamme* når den ser ut som en liten, rask blokk (en time, kanskje to), men det ligger et større strukturelt pattern under den. Over vannet er oppgaven synlig og tilsynelatende gjennomførbar; under ligger grunnen til at den ikke har blitt gjort på flere uker.
+Jeg kaller en oppgave en *isfjellflamme* når den ser ut som en liten, rask blokk (en time, kanskje to), men under den ligger et større strukturelt mønster. Øverst er oppgaven synlig og tilsynelatende gjennomførbar; under ligger grunnen til at den ikke har blitt gjort på uker.
 
-Et eksempel, konseptuelt: en pipeline-refaktorering som har stått i planen i fem uker. Hver uke flyttes den bakover, fordi noe mer presserende dukket opp. Første gang er det uflaks, andre gang en dårlig plan, tredje gang er det et pattern. Og det patternet har sjelden noe med refaktoreringen å gjøre. Det har noe å gjøre med om jeg i det hele tatt fortsatt vil ha denne refaktoreringen, eller om den bare står på lista fordi den en gang var en god idé.
+Eksempel, konseptuelt: en pipeline-refaktorering som har stått i planen i fem uker. Hver uke glir den bakover, fordi noe mer presserende kom. Første gang uflaks, andre gang en dårlig plan, tredje gang er det et mønster. Og mønsteret har sjelden noe med refaktoreringen å gjøre. Det har å gjøre med om jeg i det hele tatt fortsatt vil ha denne refaktoreringen, eller om den bare står på lista fordi den en gang var en god idé.
 
-Føniks-progresjonen tvinger meg til å si det eksplisitt ved tredje utsettelse. I den ukentlige reviewen står det da ikke «utsatt», men *tredje utsettelse - mistanke om isfjell*.
+Før hadde jeg en egen utsettelsesteller for dette. I dag stiller ukesida det samme spørsmålet hver søndag: fortsette, endre eller droppe? En oppgave der jeg har skrevet "fortsette" tre ganger og aldri rørt den, er ikke "ikke ferdig ennå". Den er avvist, jeg har bare ikke innrømmet det for meg selv ennå. Da gjenstår tre utfall: stryke den, ramme den inn på nytt, eller ta den med som isfjell inn i Asketiden og der spørre hva den egentlig er.
 
-### Utsettelsestelleren
+### Kurskorrigering i stedet for å ta igjen
 
-Hver utsatt oppgave får en teller, et tall ved siden av oppføringen. Ved tredje utsettelse blir det ingen fjerde, men en beslutning med noen mulige utfall:
+En kurskorrigering er aktuell når ukesida faller bort to ganger på rad eller kursen ikke passer lenger. Da leter jeg etter den minste justeringen som holder: først forenkle uka, så flytte eller stryke en oppdrift, først deretter røre retningen eller kursen. Overkorrigeringer destabiliserer like mye som underkorrigeringer.
 
-- **Stryke.** Oppgaven var en idé, ikke et commitment.
-- **Ramme inn på nytt.** Kanskje var den feil kuttet og trenger en annen form for i det hele tatt å kunne påbegynnes.
-- **Flytte til asketiden.** Som isfjell, ikke som to-do.
-
-Det høres smått ut, men det er mekanismen som gjør stille utsettelse til en synlig beslutning. Så lenge ingen teller, koster det ingenting å utsette. Så snart noen teller - i mitt tilfelle er det systemet selv - blir utsettelsen et utsagn om hva jeg egentlig prioriterer. En oppgave jeg har utsatt tre ganger, er ikke «ikke gjort ennå». Den er avvist, jeg har bare ikke innrømmet det for meg selv ennå.
-
-### Hva asketiden da finner
-
-I asketiden går jeg gjennom isfjellene ett for ett. Ikke for å få dem gjort (det ville vært sprintlogikk igjen), men for å spørre hva de egentlig er.
-
-Det som kommer ut av det, er sjelden akutte utfall. Det er strukturelle patterns:
-
-- kronisk utsettelse innenfor en bestemt kategori
-- energi-patterns uten tydelig trigger
-- konflikter mellom to mål som blokkerer hverandre
-- uløste beslutninger som i det stille kaprer hver eneste ukeplan
-
-Til slutt står det et diagnosedokument på én side med to spørsmål, ærlig besvart: Hva har vist seg, hvor knekker systemet? Ingen to-do-liste. Dokumentet mater neste sprint som ramme, ikke som oppgaveliste. Det er med på å avgjøre hvilke flammer som i det hele tatt slipper inn i neste ildstorm.
+Og én regel som har hjulpet meg mer enn noen metrikk: etter et opphold tas ingenting igjen. Den som etter to uker med sykdom eller jobbreise først må ta igjen tre tilbakeblikk, kommer aldri i gang igjen. Neste ukeside er gjeninngangen, ingenting annet.
 
 <Callout type="warning">
-Systemet beskytter ikke mot utbrenthet. Det kan til og med framskynde den, hvis asketiden blir til «recovery-optimalisering» - altså en smart metode for å bli operativ igjen fortere. Asketid er asketid. Begynner du å instrumentalisere den, driver du med output-maksimering med et strøk pausemaling.
+Systemet beskytter ikke mot utbrenthet. Det kan til og med fremskynde den hvis Asketiden blir til "restitusjonsoptimalisering" - en smart metode for å gjøre seg raskere klar til innsats igjen. Asketid er Asketid. Den som begynner å instrumentalisere den, driver leveransemaksimering med pause-fernisse.
 </Callout>
 
-### Lesbar i stedet for vellykket
+## Hva som endret seg i desember
 
-Systemet gjør ikke alle uker vellykkede. Det gjør dem lesbare. En enkelt 58-uke er informasjon, tre av dem med samme mønster er en diagnose. Uten diagnose endrer ingenting seg strukturelt, og da gjentar det samme stille nederlaget seg hver uke. Med en diagnose har jeg i det minste en sjanse til å ta tak i patternet - eller bevisst ignorere det, som også er et svar.
+For dere som kjenner den første versjonen, her er endringene på et øyeblikk:
+
+| Til 27.12.2026 | Fra 28.12.2026 |
+|---|---|
+| Føniks-syklus (6 måneder), delstatus, syklus-retro | Flukt (1 år), æra-blikk ved årsskiftet |
+| opptil tre mål per Ildstorm, halvveissjekk | én retning med tre til fem oppdrifter |
+| execution score, lead- og lag-metrikker | ett belegg og én beslutning per uke |
+| Flamme som fast totimersblokk i fire deler à 30 minutter, telt | Flamme ved behov, opptil to timer, ikke telt |
+| daglig planlegging med kveldsgjennomgang | morgenblikk på to minutter, kveldsgjennomgang frivillig |
+
+Igjen står æraen, Ildstormen, Asketiden, Flammen, kurskorrigeringen og ukesmålet for trening. Nytt er en liten planlegging på hvert nivå, som blir grovere jo større nivået er.
+
+Heller ikke den nye versjonen er utprøvd, den er et veddemål. Den gjelder på prøve fram til Asketiden i slutten av mars 2027. Deretter blir det stående som jeg har brukt og ville savnet. Resten ryker, akkurat som scoren denne gangen.
 
 ## Hva som har endret seg for meg
 
-Det som har flyttet seg for meg, handler mindre om *hva* og mer om hvordan jeg bestemmer.
+Det som har forskjøvet seg for meg, handler mindre om *hva* og mer om hvordan jeg bestemmer.
 
-**Ingen kaldstart på mandag lenger.** Før var mandag dagen jeg bestemte hva som var viktig denne uken. I dag er mandag dagen jeg gjennomfører det som allerede ble bestemt i ukereviewen på søndag. Den egentlige planleggingen skjer før sprinten og ikke underveis, og det sparer meg for timene jeg før mistet i friksjon.
+**Ingen kaldstart på mandag lenger.** Før var mandag dagen jeg bestemte hva som var viktig denne uka. I dag står fokuset etter ti minutter, fordi det kommer fra neste oppdrift og ikke fra ingenting.
 
-**Oppgaver kan skilles etter nivå.** Når noen sender meg en ny idé på fredag, spør jeg ikke lenger «gjør jeg dette?», men «på hvilket nivå hører dette hjemme?». En flamme for neste uke, et ukesmål i den pågående sprinten, en kandidat til neste ildstorm, eller et isfjell jeg først tar i asketiden. Svaret avgjør innsats og timing, ikke ja eller nei.
+**Oppgaver kan skilles etter nivå.** Når noen sender meg en ny idé på fredag, spør jeg ikke lenger "gjør jeg det?", men "på hvilket nivå hører det hjemme?". Et steg for neste uke, en kandidat for neste oppdrift, et tema for neste Ildstorm, eller et isfjell som jeg først tar i under Asketiden. Svaret avgjør innsats og timing, ikke ja eller nei.
 
-**Restitusjon er planlagt, ikke klemt inn.** Den diffuse følelsen av at jeg «egentlig trenger en uke fri» har jeg ikke lenger. Asketiden står i kalenderen, fire ganger i året, med dato. Den er like mye en del av systemet som sprinten før den.
+**Restitusjon er planlagt inn, ikke klemt inn.** Den diffuse følelsen av "egentlig å trenge en uke fri" har jeg ikke lenger. Asketiden står i kalenderen, fire ganger i året, med dato.
 
-**Den lange horisonten er synlig igjen.** Før Føniks-æraen var 2030 en abstrakt dato et sted bak neste kvartal. I dag er det sluttpunktet for den første æraen, med ledemål og verdier jeg kjenner igjen i ukeplanen. Ikke alle uker bidrar åpenbart til det, men jeg kan skille mellom de som gjør det og de som ikke gjør det. Det alene endrer hva jeg fortsatt holder på med onsdag kveld.
+**Den lange horisonten er synlig igjen.** Før Føniks-æraen var 2030 en abstrakt dato et sted bak neste kvartal. I dag er det sluttpunktet for den første æraen, og med Flukten finnes det imellom en kurs per år som jeg kjenner igjen i ukas fokus.
 
-**Stille utsettelse har fått en pris.** Det som før gikk ubemerket hen, koster nå en beslutning. Det føles ikke alltid bra, men det er ærligere enn varianten før, der jeg uke etter uke fortalte meg selv at neste uke blir bedre.
+**Mindre system, mer uke.** Den største endringen i den nye versjonen: systemet koster mindre. To minutter om dagen, et kvarter i uka. Før kom metrikksjekken midt i uka, scoren, halvveissjekken og syklus-retroen på toppen av det.
 
-Det Føniks-progresjonen ikke har gjort med meg, er å forvandle meg til en liten produktivitetsmaskin. Det kommer fortsatt uker der jeg skriver ned en 58 på søndag og lurer på hvor tiden ble av. Forskjellen er at jeg i dag vet hvor de manglende 42 poengene ligger: i hvilken flamme, i hvilket isfjell, i hvilken vedlikeholdsoppgave jeg har ignorert for lenge. Den synligheten er det som manglet før.
+Det Føniks-progresjonen ikke har gjort, er å gjøre meg om til en liten produktivitetsmaskin. Det finnes fortsatt uker der jeg på søndag ikke kan skrive ned noe belegg. Forskjellen er at jeg da tar en beslutning i stedet for å notere et tall og kjøre videre.
 
-Jeg tror ikke Føniks-progresjonen passer like godt for andre. Tar du tiden din på alvor, ender du uansett opp med å bygge ditt eget Frankenstein-system. Men det jeg etter hvert er ganske sikker på: Et sprintsystem uten aske på alvor går før eller siden over ende der 12-ukersåret gikk over ende for meg. Ikke i sprinten, men i hullet etterpå.
+Jeg tror ikke Føniks-progresjonen passer like godt for andre. Den som tar tiden sin på alvor, bygger seg uansett til slutt sitt eget Frankenstein-system, og bygger det om når det ikke bærer lenger. Det jeg nå er ganske sikker på, er derimot: et sprintsystem uten oppriktig ment aske faller før eller siden over der 12-ukersåret falt over for meg. Ikke i sprinten, i hullet etterpå.
 
 > Ild trenger aske for å bli ny ild.

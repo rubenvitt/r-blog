@@ -1,7 +1,8 @@
 ---
 title: "Fenixprogressionen: sprintar behöver aska"
-description: "Mitt eget produktivitetssystem byggt av 12 Week Year, 7 Habits och ett cycles-ramverk, med en riktig askvecka i stället för bara en buffertpaus. Och en ärlig blick på var det brister."
+description: "Mitt eget planeringssystem byggt av 12 Week Year, 7 Habits och en riktig askvecka. Sedan december 2026 i ny version: utan poäng och mått, med en riktning per Eldstorm och ett belägg per vecka."
 date: 2026-05-22
+updatedDate: 2026-12-30
 tags: ["meta", "produktivitaet"]
 image: ../../blog/_images/phoenix-progression/hero.png
 draft: false
@@ -13,36 +14,38 @@ import LinkCard from '../../../components/widgets/LinkCard.astro';
 
 > Jag har aldrig levt 12-veckorsåret i ren form. Jag läste boken, märkte ganska snabbt att den inte räckte för mig som den var, och byggde direkt en egen variant. Sedan dess heter den Fenixprogressionen.
 
-I dag blir det inget AI-inlägg. Det handlar om systemet jag använder för att avgöra vad jag över huvud taget jobbar med. Om du mest är här för eval- och observability-grejerna: lugnt, de kommer tillbaka snart. Om du stannar kvar, en kort varning: i vardagen använder jag samma vokabulär som engineering-team. Sprintar och backloggar, postmortems, teknisk skuld, refaktoreringar som aldrig blir av. Fast ärendena är mina egna.
+<Callout type="info">
+**Uppdaterad i december 2026.** Den första versionen av det här inlägget från maj beskrev systemet med halvårscykler, execution score, lead-mått och gnistor på 30 minuter. Efter ett år i praktiken och en genomgång av forskningsläget byggde jag om det från och med 28 december 2026. Den här texten beskriver den nya versionen. Vad som åkte ut och varför står längre ner.
+</Callout>
 
-Fenixprogressionen är inget jag har hittat på från grunden. Systemet kombinerar några byggstenar som redan finns: **12 Week Year** av Brian Moran och Michael Lennington står för sprintmekaniken, **Stephen Coveys 7 Habits** för nivån ovanför med värderingar och vision, och ett **cycles-ramverk** för mikronivåerna under, med deep work-block och korta intervall. Runt alltihop ligger fenixbågen, från att brinna via askan till nästa försök. Mer esoterik än så finns inte i namnet.
+Inget AI-inlägg i dag. Det handlar om systemet jag använder för att bestämma vad jag över huvud taget jobbar med. Om du mest är här för evals och observability: inga problem, det kommer snart tillbaka. Om du stannar, en kort varning: i vardagen använder jag samma ordförråd som utvecklingsteam. Sprintar och backloggar, postmortems, teknisk skuld, refaktoreringar som aldrig blir av. Bara att biljetterna är mina egna.
 
-Det som skiljer det från ett rent 12-veckorsår är ramen uppåt och nedåt, plus en fristående askvecka däremellan. Men nu går jag händelserna i förväg.
+Fenixprogressionen är inget påhitt. Systemet kombinerar några byggstenar som redan finns: **12 Week Year** av Brian Moran och Michael Lennington står för sprintlängden, **Stephen Coveys 7 Habits** för nivån ovanför med värderingar och vision. Runt omkring finns fenixbågen, från att brinna via askan till nästa försök. Mer esoterik än så finns inte i namnet.
+
+Det som skiljer det från ett rent 12-veckorsår är ramen uppåt, en fristående askvecka efter varje sprint och en mycket kort daglig koppling nedåt. Men jag går händelserna i förväg.
 
 ## Där 12-veckorsåret inte räckte för mig
 
-Grundidén hos Moran och Lennington är bestickande enkel. I stället för tolv månaders planeringshorisont tar du tolv veckor. ”A year is no longer 12 months. It's 12 weeks.”, skriver författarna på sin sajt. Diffusa årsmål blir kvartalsmål med en riktig deadline, och nyårslöften blir lead- och lag-mått som du faktiskt tittar på i en fast veckorytm.
+Grundidén hos Moran och Lennington är slående enkel. I stället för tolv månaders planeringshorisont tar du tolv veckor. "A year is no longer 12 months. It's 12 weeks.", skriver författarna på sin sajt. Diffusa årsmål blir kvartalsmål med en riktig deadline, och föresatser blir en fast veckorytm där du faktiskt tittar efter.
 
 <LinkCard url="https://www.12weekyear.com/"/>
 
-När jag läste var det framför allt logiken bakom lead-måtten som övertygade mig. Mer om det längre ner. På några ställen märkte jag ändå att jag inte ville ta över systemet rakt av.
+Grundidén övertygade mig och gör det fortfarande. På några ställen märkte jag dock att jag inte ville ta över systemet rakt av.
 
-**Ramen uppåt saknas.** Efter de tolv veckorna kommer nästa tolvveckorsblock, och vart leder de alla tillsammans? Boken har en visionsfas för det, men i praktiken hoppas den gärna över. Det räckte inte för mig. Jag behövde något stabilare än en kvartalsplan, en femårsram med tydliga värderingar och ledmål som inte omförhandlas varje kvartal. Där kommer Covey in för min del.
+**Ramen uppåt saknas.** Efter de tolv veckorna kommer nästa tolvveckorsblock, och vad leder de alla tillsammans fram till? Boken har en visionsfas för det, men i praktiken hoppas den gärna över. Det räckte inte för mig. Jag behövde något stabilare än en kvartalsplan: en femårsram med tydliga värderingar som inte omförhandlas varje kvartal, och en årsnivå däremellan. Där kommer Covey in för mig.
 
-**Pausen emellan är för smal.** Moran och Lennington har redan en kort övergångsfas i slutet av de tolv veckorna, en sorts buffert för review och ny planering. Organisatoriskt är det vettigt. Men ett andetag är det inte. I praktiken flyttar jag där över det som blev kvar till nästa sprint och planerar nästa block, och vips har buffertveckan exakt lika mycket outputpress som de elva före. För det som träningsläran kallar återhämtning räcker det inte. Mer om det längre ner.
+**Pausen däremellan är för smal.** Moran och Lennington har redan en kort övergångsfas i slutet av de tolv veckorna, en sorts buffert för utvärdering och ny planering. Organisatoriskt är det vettigt. Men något andrum är det inte. I praktiken skjuter jag där över det som blev kvar till nästa sprint, planerar nästa block, och buffertveckan får precis lika mycket prestationstryck som de elva före. Mer om det längre ner.
 
-**Granulariteten nedåt saknas.** 12WY arbetar på veckonivå. Men mellan ”den här veckan” och ”om två timmar” pågår min egentliga arbetsvardag. Vilket block på torsdagsförmiddagen för mig närmare kvartalsmålet, och vilket är bara rörelse? Det lämnar boken i stort sett öppet.
+**Vardagen saknas.** 12WY arbetar på veckonivå. Men min egentliga arbetsvardag händer mellan "den här veckan" och "just nu". En veckoplan som jag bara öppnar på måndagar och söndagar är bortglömd redan på onsdagen. I den första versionen fyllde jag den luckan med fasta tvåtimmarsblock och intervaller på 30 minuter. I dag räcker en blick på två minuter på morgonen.
 
-För de här luckorna letade jag efter byggstenar som redan är beprövade, i stället för att hitta på egna. Coveys 7 Habits, särskilt ”Begin with the End in Mind” och ”Put First Things First”, ger femårsramen och värdegrunden. Ett cycles-ramverk ger mikronivåerna med block på två timmar och 30 minuter. Asktiden som fristående återhämtningsvecka är mitt eget tillägg, inspirerat av träningslära och idén om ”deliberate rest” hos Alex Soojung-Kim Pang. Fenixen ger det hela dess ram.
+## Fem nivåer, från eran till dagen
 
-## Sex tidsnivåer, från eran till gnistan
-
-Så här ser den färdiga hierarkin ut:
+Så här ser hierarkin ut sedan slutet av december 2026:
 
 <figure class="not-prose my-8">
-  <svg viewBox="0 0 800 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pp-hier-title pp-hier-desc" class="w-full max-w-full h-auto">
+  <svg viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pp-hier-title pp-hier-desc" class="w-full max-w-full h-auto">
     <title id="pp-hier-title">Fenixprogressionens hierarki</title>
-    <desc id="pp-hier-desc">Sex tidsnivåer ordnade efter längd. Fenixeran (5 år, baserad på 7 Habits) innehåller fenixcykeln (6 månader). Cykeln delas upp i eldstorm (12 veckor, baserad på 12 Week Year) och asktid (1 vecka). Eldstormen innehåller veckoelden (7 dagar), lågan (2 timmar, baserad på Cycles) och gnistan (30 minuter, också Cycles).</desc>
+    <desc id="pp-hier-desc">Fem nivåer ordnade efter längd. Fenixeran (5 år, vision och värderingar, baserad på 7 Habits) innehåller fem Flygningar. En Flygning (1 år, en kurs) innehåller fyra Eldstormar (12 veckor, en riktning, baserade på 12 Week Year), var och en följd av en Asktid (1 vecka). Eldstormen består av Veckoeldar (1 vecka, ett fokus), och under den ligger Dagen med en morgonblick på två minuter. Lågan, koncentrerat arbete i upp till två timmar, finns vid behov.</desc>
 
     {/* Connectors */}
     <path d="M 380 80 L 380 110" stroke="var(--color-text-muted)" stroke-width="1.5" fill="none" opacity="0.5"/>
@@ -50,206 +53,219 @@ Så här ser den färdiga hierarkin ut:
     <path d="M 380 195 L 580 195 L 580 220" stroke="var(--color-text-muted)" stroke-width="1.5" stroke-dasharray="4 4" fill="none" opacity="0.7"/>
     <path d="M 220 280 L 220 310" stroke="var(--color-text-muted)" stroke-width="1.5" fill="none" opacity="0.5"/>
     <path d="M 220 370 L 220 400" stroke="var(--color-text-muted)" stroke-width="1.5" fill="none" opacity="0.5"/>
-    <path d="M 220 460 L 220 490" stroke="var(--color-text-muted)" stroke-width="1.5" fill="none" opacity="0.5"/>
+    <path d="M 340 385 L 460 385" stroke="var(--color-text-muted)" stroke-width="1.5" stroke-dasharray="4 4" fill="none" opacity="0.7"/>
 
-    {/* Fenixera */}
+    {/* Phönix-Ära */}
     <rect x="260" y="20" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
     <text x="380" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Fenixera</text>
-    <text x="380" y="64" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">5 år · vision, värderingar, ledmål</text>
+    <text x="380" y="64" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">5 år · vision och värderingar</text>
     <text x="520" y="54" font-family="system-ui, sans-serif" font-size="11" font-weight="500" fill="var(--color-accent)">← 7 Habits</text>
 
-    {/* Fenixcykel */}
+    {/* Flug */}
     <rect x="260" y="110" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
-    <text x="380" y="134" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Fenixcykel</text>
-    <text x="380" y="154" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">6 månader · 2-3 huvudprojekt</text>
+    <text x="380" y="134" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Flygning</text>
+    <text x="380" y="154" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">1 år · en kurs</text>
+    <text x="520" y="144" font-family="system-ui, sans-serif" font-size="11" font-weight="500" fill="var(--color-accent)">ny sedan 12/2026</text>
 
-    {/* Eldstorm */}
+    {/* Feuersturm */}
     <rect x="100" y="220" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
     <text x="220" y="244" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Eldstorm</text>
-    <text x="220" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">12 veckor · fokus, lead-mått</text>
-    <text x="360" y="254" font-family="system-ui, sans-serif" font-size="11" font-weight="500" fill="var(--color-accent)">← 12WY</text>
+    <text x="220" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">12 veckor · en riktning</text>
+    <text x="40" y="254" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="500" fill="var(--color-accent)">12WY →</text>
 
-    {/* Asktid */}
+    {/* Aschezeit */}
     <rect x="460" y="220" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-text-muted)" stroke-width="1" stroke-dasharray="4 4"/>
     <text x="580" y="244" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Asktid</text>
-    <text x="580" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">1 vecka · återhämtning + reflektion</text>
+    <text x="580" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">1 vecka · lediga dagar + tillbakablick</text>
 
-    {/* Veckoeld */}
+    {/* Feuer */}
     <rect x="100" y="310" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
-    <text x="220" y="334" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Veckoeld</text>
-    <text x="220" y="354" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">7 dagar · veckomål + review</text>
+    <text x="220" y="334" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Eld</text>
+    <text x="220" y="354" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">1 vecka · ett fokus</text>
 
-    {/* Låga */}
-    <rect x="100" y="400" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-border)" stroke-width="1"/>
-    <text x="220" y="424" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Låga</text>
-    <text x="220" y="444" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">2 timmar · deep work-block</text>
-    <text x="360" y="434" font-family="system-ui, sans-serif" font-size="11" font-weight="500" fill="var(--color-accent)">← Cycles</text>
+    {/* Tag */}
+    <rect x="100" y="400" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-accent)" stroke-width="1.5"/>
+    <text x="220" y="424" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Dag</text>
+    <text x="220" y="444" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">2 minuters morgonblick</text>
 
-    {/* Gnista */}
-    <rect x="100" y="490" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-accent)" stroke-width="1.5"/>
-    <text x="220" y="514" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Gnista</text>
-    <text x="220" y="534" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">30 minuter · mikrosprint</text>
-    <text x="360" y="524" font-family="system-ui, sans-serif" font-size="11" font-weight="500" fill="var(--color-accent)">← Cycles</text>
+    {/* Flamme auf Abruf */}
+    <rect x="460" y="355" width="240" height="60" rx="8" fill="var(--color-bg-secondary)" stroke="var(--color-text-muted)" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="580" y="379" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="16" fill="var(--color-text)">Låga</text>
+    <text x="580" y="399" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="var(--color-text-secondary)">vid behov · upp till 2 h</text>
   </svg>
-  <figcaption class="mt-3 text-center text-sm text-(--color-text-muted)">Sex tidsnivåer, tre källor. Covey står för ramen på eranivå, 12 Week Year för sprintmekaniken i eldstormen, ett cycles-ramverk för mikronivåerna låga och gnista. Asktiden (streckad, eftersom den ligger parallellt med eldstormen) är mitt eget tillägg.</figcaption>
+  <figcaption class="mt-3 text-center text-sm text-(--color-text-muted)">Fem nivåer: ju större nivå, desto grövre plan. Covey står för eran som ram, 12 Week Year för Eldstormens längd. Streckat är det som står bredvid hierarkin: Asktiden efter varje Eldstorm och Lågan, som jag bara tänder när jag behöver den.</figcaption>
 </figure>
 
-I vardagen jobbar jag framför allt på tre av de här nivåerna: låga, veckoeld, eldstorm. Resten är ramverk som bär upp de tre.
+I vardagen jobbar jag mest på två av de här nivåerna: Eld och Dag. Resten är ramen som bär upp dem.
 
-- **Fenixera (5 år)** - Långsiktig vision, kärnvärden, stora ledmål. Medvetet stabil och inte omförhandlad varje kvartal. Här gör Covey-delen nytta.
-- **Fenixcykel (6 månader)** - Två eldstormar plus två asktider. Högst tre huvudmål per cykel. Nivån där jag bestämmer vad som över huvud taget får prioritet det kommande halvåret.
-- **Eldstorm (12 veckor)** - Här lever 12 Week Year vidare i stort sett oförändrat. Tre mål, lead- och lag-mått, veckoreview.
-- **Veckoeld (7 dagar)** - Vad går konkret framåt den här veckan? Ett tydligt avgränsat delmål, lead-mått som kollas dagligen, en ärlig review i helgen.
-- **Låga (2 timmar)** - Ett deep work-block för en enda sak. Målet sätts innan, och i slutet blir det review. Inga mejl, inget Slack, inga kontextbyten.
-- **Gnista (30 minuter)** - Mikrosprint inuti en låga. Fyra gnistor per låga, med korta pauser emellan. Gnistor finns bara i en lågas kontext.
+| Nivå | Omfång | Ledfråga | Planering | Tillbakablick |
+|---|---|---|---|---|
+| **Era** | 5 år, 5 Flygningar | Vart vill jag? | i början av eran | en gång per år |
+| **Flygning** | 1 år, 4 Eldstormar | Vilken del av eran står på tur i år? | ungefär 60 minuter | erablick vid årsskiftet |
+| **Eldstorm** | 12 veckor, sedan Asktid | Vad driver jag framåt på den här kursen nu? | ungefär 45 minuter | under Asktiden |
+| **Eld** | 1 vecka | Vad händer den här veckan oavsett vad? | 10 minuter | 5 minuter |
+| **Dag** | | Vad står på tur i dag? | 2 minuter | frivillig |
 
-Varje nivå har sin egen ritual. En veckoreview är något annat än en avstämning halvvägs genom eran, och så ska det förbli. Den som klämmer in båda på samma söndagskväll får inte till någon av dem ordentligt. Den mest spännande nivån är förresten inte eldstormen. Det är veckan emellan, när ingenting brinner med flit.
+- **Fenixera (5 år)** - Långsiktig vision och kärnvärderingar. Medvetet stabil och inte omförhandlad varje kvartal. En gång per år, vid årsskiftet, tittar jag på den med fyra frågor. Här kommer Covey-delen till sin rätt.
+- **Flygning (1 år)** - En kurs för året: "I år handlar det om ..., eftersom ...". Därtill ett grovt tema per Eldstorm, där bara det första är bestämt. De andra tre är gissningar. Flygningen ersätter den tidigare halvårscykeln och sammanfaller med kalenderåret, där jag ändå planerar möten och semestrar.
+- **Eldstorm (12 veckor)** - En riktning i stället för tre mål: "Till ... vill jag ..., eftersom ...", plus hur man ser det. Under riktningen ligger tre till fem **uppvindar**: synliga delmål med en ungefärlig vecka, som bär genom stormen och får flytta sig.
+- **Eld (1 vecka)** - En veckosida med ett fokus. Tio minuter på måndagen, fem i helgen. Mer om det strax.
+- **Dag** - Morgonblicken: se veckans fokus, välj en till tre saker, den viktigaste får en tid. På onsdagar tillkommer en fråga: stämmer fokuset fortfarande?
+
+Vid behov, inte som nivå, finns **Lågan**: koncentrerat arbete med en sak, upp till två timmar. Innan skriver jag ner det minsta första steget, under arbetet är notiserna av, efteråt antecknar jag resultat och nästa steg. Kortare Lågor räknas fullt ut, och de räknas ändå inte längre.
+
+Arbetet fördelas på tre ställen. Planering och tillbakablick sker i en liten egen planeringsapp, uppgifter och deras ordning i [Zunder](/projekte/zunder), och mitt anteckningsvalv är minnet.
 
 ## Eld och aska: varför asktiden inte är en buffert
 
-Asktiden är en vecka, alltid efter en tolv veckor lång eldstorm. Ingen outputpress, inget ”men det där måste jag verkligen bli klar med” i bakhuvudet. Helst några dagar där jag vaknar utan väckarklocka, äter frukost lite för länge och kalendern är i stort sett tom.
+Asktiden är en vecka, varje gång efter en tolv veckor lång Eldstorm. Inget prestationstryck, inget "det här måste jag verkligen göra klart" i bakhuvudet. Helst några dagar där jag vaknar utan väckarklocka, äter frukost lite för länge och kalendern är i stort sett tom.
 
-Det är inte semester. På semestern är jag borta, under asktiden är jag närvarande utan uppdrag. Jag är där, jag är vaken, och i en snäv mening jobbar jag till och med vidare. Bara inte på leverabler, utan på det som låg under de senaste tolv veckorna.
+Det är ingen semester. På semester är jag frånvarande, i Asktiden är jag närvarande utan uppdrag. Jag är här, jag är vaken, i snäv mening jobbar jag till och med vidare. Bara inte på leverabler, utan på det som låg under de senaste tolv veckorna.
 
-Här ligger för mig den största skillnaden mot ett rent 12-veckorsår. Moran och Lennington har lagt in en kort övergång i slutet av de tolv veckorna, review och ny planering. I praktiken flyttar jag där över det som blev kvar till nästa block och ställer upp nästa tre mål. Jag har gjort allt boken förväntar sig, och ändå inte återhämtat mig en enda timme.
+Här ligger för mig den största skillnaden mot det rena 12-veckorsåret. Moran och Lennington har en kort övergång i slutet av de tolv veckorna: utvärdering och ny planering. I praktiken skjuter jag där över det som blev kvar till nästa block och sätter upp nästa mål. Jag har gjort allt boken förväntar sig och ändå inte återhämtat mig en enda timme.
 
 ### Varför askan måste stå på egna ben
 
-Länge behandlade jag själv återhämtning som en nice-to-have. Om sprintfasen gick bra var veckan efter en bonus. Om den gick dåligt var den förtjänt, men på något sätt också misstänkt. Båda är trams, och båda kommer ur samma outtalade antagande: att återhämtning är motsatsen till arbete. Men det är den inte, den är en del av det.
+Länge behandlade jag återhämtning som något trevligt extra. Om sprintfasen gick bra var veckan efter en bonus. Om den gick dåligt var den förtjänad, men på något sätt också misstänkt. Båda är nonsens, båda kommer ur samma outtalade antagande: att återhämtning skulle vara motsatsen till arbete. Det är den inte, den är en del av det.
 
-Tudor Bompa formaliserade det i sin *Periodization* (1963). Träningsläran har i årtionden jobbat med cyklisk belastning och cyklisk återhämtning, och den avgörande effekten, superkompensationen, sker i fasen efter träningen, inte under själva träningen. Den som tränar utan återhämtning blir trött och till slut skadad. Starkare blir man inte.
+Tudor Bompa formaliserade det för idrotten i sin *Periodization*. Träningsläran har i årtionden arbetat med cyklisk belastning och cyklisk återhämtning, och den avgörande effekten, superkompensationen, sker i fasen efter träningen, inte under själva träningen. Den som tränar utan återhämtning blir trött och till slut skadad. Starkare blir hen inte.
 
-Alex Soojung-Kim Pang översatte argumentet från idrottsvärlden till kunskapsarbete i *Rest* (2016). Hans begrepp för det är ”deliberate rest”, medveten, övad återhämtning som en förmåga. Med den logiken är arbete och återhämtning partners i samma rörelse.
+Alex Soojung-Kim Pang översatte argumentet från idrottsvärlden till kunskapsarbete i *Rest* (2016). Hans begrepp för det är "deliberate rest": medveten, övad vila som en förmåga. I den logiken är arbete och vila partner i samma rörelse.
 
 <LinkCard url="https://hbr.org/2001/01/the-making-of-a-corporate-athlete"/>
 
-Loehr och Schwartz tillämpade det på kunskapsarbete redan 2001 i HBR. Toppresultat över lång tid fungerar bara i växling mellan anspänning och vila, inte i ständig anspänning. Den som ignorerar det blir inte mer produktiv, utan sitter bara längre vid skrivbordet.
+Loehr och Schwartz drog redan 2001 i HBR över det till kunskapsarbete. Toppresultat över lång tid fungerar bara i oscillation och inte i ständig anspänning. Den som ignorerar det blir inte mer produktiv, hen sitter bara längre vid skrivbordet.
 
-Det rena 12-veckorsåret täcker den här delen för svagt för min smak. En buffertvecka är ännu ingen askvecka. Därför tog jag in en fristående återhämtningsvecka i systemet.
+Ärligt talat hör även detta hit: en studie som prövar exakt en återhämtningsvecka efter tolv veckors arbete har jag inte hittat. Rytmen är ett val. Kvällar, sömn och helger är bättre undersökta, och semestereffekter klingar av. För mig följer framför allt en regel av det: samma vecka hör återhämtning och tillbakablick inte hemma på samma dagar.
 
 ### Vad som händer under askveckan
 
-I grunden hålls veckan ihop av några konceptuella ankare, inte av ett veckoschema.
+Veckan har tre delar, i den här ordningen.
 
-**Uppbyggnad.** Återhämtning är aktiv uppbyggnad, inte stillastående, och den behöver en egen infrastruktur: sömn utan väckarklocka, ljus på morgonen, lättsam motion (promenader räcker), natur varje dag. Inget av det är nytt eller hemligt. Det nya är att det är ett obligatoriskt moment i systemet och inte en bonus.
+**Minst två lediga dagar.** Återhämtning är aktiv uppbyggnad, inte stillestånd, och den behöver en egen infrastruktur: sömn utan väckarklocka, ljus på morgonen, lågtröskelrörelse (en promenad räcker), natur varje dag. Inget av det är nytt eller hemligt. Det nya är att det i systemet är ett obligatoriskt moment och ingen fri övning, och att ingen tillbakablick sker de dagarna.
 
 <Callout type="tip">
-Vilsam sömn är anabol, soffan är det inte. Båda känns som paus, men bara den ena bygger upp igen.
+Återhämtande sömn är anabol, soffan är det inte. Båda känns som paus, men bara den ena bygger upp igen.
 </Callout>
 
-**En reserverad slot för djupreflektion.** Under varje tolvveckorssprint löper ett strukturellt mönster som jag aldrig ser ordentligt medan sprinten pågår. För nära, för snabbt, för mycket output. I nästa kapitel kallar jag det mer precist för *isbergslåga*. Under askveckan tar jag mig utrymmet att dra upp ett enda sådant mönster till ytan. Inget hårt block, snarare: whiteboard på tisdagsförmiddagen, promenad på eftermiddagen, några meningar i anteckningsboken på kvällen. Onsdag whiteboard igen. Kommer det inget, så kommer det inget.
+**En tillbakablick med en egen tid.** Tre frågor, ärligt besvarade: Vad är annorlunda nu? Vad har jag lärt mig? Stämmer kursen fortfarande? Framgångar hör uttryckligen till. Inget genomsnitt, inget trafikljus, bara det som går att belägga.
 
-**Pre-mortem för själva asktiden.** Innan veckan börjar skriver jag ner vad den sannolikt kommer att gå sönder på. Att gå in i den utmattad och bara överleva de första dagarna. Att pressa in reflektionen i ett hårt block och därmed strypa den. Att börja kvartalsplaneringen för tidigt och göra asktiden till förklädd sprinttid. När de sannolika brottpunkterna är namngivna i förväg är de redan till hälften desarmerade. Pre-mortem tar tio minuter, att strunta i det kostar hela veckan.
+**Först därefter planeringen av nästa Eldstorm.** Riktning och uppvindar kommer efter de lediga dagarna och efter tillbakablicken, inte före. Den som drar planeringen för tidigt gör Asktiden till förklädd sprinttid.
+
+Till det hör en kort pre-mortem för själva veckan. Innan den börjar skriver jag ner vad den troligen kommer att fallera på. Att gå in utmattad och bara överleva de första dagarna. Att pressa in reflektionen i ett hårt block och kväva den. Att dra planeringen för tidigt. När de troliga brottpunkterna är namngivna i förväg är de till hälften desarmerade. Pre-mortem kostar tio minuter; att låta bli kostar hela veckan.
 
 ### Askan hör till sprinten
 
-Reflexen är att se asktiden som en belöning. Klart, nu får jag vila. Det är fel geometri. Asktiden är en del av samma rörelse som sprinten före: från elden till askan, från askan till nästa eld. Den som stryker en av faserna har till slut en rak linje i stället för en cykel, och raka linjer tar slut någon gång.
+Reflexen är att se Asktiden som en belöning. Klart, nu får jag vila. Det är fel geometri. Asktiden är en del av samma rörelse som sprinten före: ur elden in i askan, ur askan in i nästa eld. Den som stryker en av faserna får till slut en rak linje i stället för en cykel, och raka linjer tar slut någon gång.
 
-Ingen aska, ingen ny fenix. Det är inte poetiskt menat, det är systemets strukturella poäng.
+Ingen aska, ingen ny fenix. Det är inte poetiskt menat, det är systemets strukturella utsaga.
 
-## Lead-mått i stället för att göra-lista
+## Belägg i stället för kvoter
 
-I elden behöver jag ingen plan, jag behöver en hastighetsmätare. Att göra-listor är hastighetsmätare för stillastående: de visar vad jag har bockat av, men inte om jag springer åt rätt håll. I eldstormen räcker det inte. Jag måste veta på fredagen om veckan höll, innan resultatet syns. Därför delar Moran och Lennington upp det i lead- och lag-mått.
+I den första versionen stod här en hyllning till lead-mått. Tre till fem ledande indikatorer per Eldstormsmål, planerat mot utfall varje vecka, och i slutet en execution score från 0 till 100. En 58 betydde: seg vecka, och jag visste åtminstone var de saknade 42 poängen fanns. I ett år jobbade jag så. Mina två Eldstormar under andra halvåret 2026 slutade på ett snitt av 63 och 69, båda delvisa framgångar.
 
-**Lag-mått** är resultaten: intäkter, vikt, publicerade inlägg, kundlogotyper på landningssidan. Ärliga siffror, men sena.
+Jag avskaffade det av två skäl.
 
-**Lead-mått** är aktiviteterna före, de jag tror kommer att leda till de resultaten. Antal säljsamtal per vecka, genomförda träningspass, skrivtimmar per vecka, avslutade refaktoreringar. Antagandet jag måste göra på söndagskvällen lyder: *om jag gör de här aktiviteterna i den här frekvensen kommer resultatet med tiden*. Stämmer inte antagandet ser jag det inte först i slutet av kvartalet.
+**Poängen normaliserades.** Den som skriver 60 procent vecka efter vecka vänjer sig vid 60 procent. Poängen skulle sträcka mig. I praktiken lärde den mig att en tredjedel bortfall är normalt. Till det kom ett konstruktionsfel: en uppgift som tar längre tid än väntat sänker poängen, fast jag har lagt ner tiden. Poängen mätte då snarare mina uppskattningsfel än min disciplin.
 
-I Fenixprogressionens veckorytm är det lead-måttet som får poäng, inte lag-måttet. Om jag redan på fredagen vet att veckan var seg, så var det inte resultatet som berättade det för mig, utan lead-indikatorerna.
+**Forskningsläget bär det inte.** I december gjorde jag en längre genomgång av vad ett personligt planeringssystem egentligen vilar på. Att följa sina framsteg hjälper, men mest det som följs. Den som mäter sitt beteende gör mer av det beteendet. Att resultatet blir bättre av det är inte säkerställt (Harkin et al. 2016). Om en veckovis uppfyllelsegrad som min poäng hittade jag ingen studie alls. Även tolv veckor och högst tre mål är konvention, inte prövat.
 
-<Callout type="info">
-Ur Moran och Lenningtons veckoscorecard: det som mäts är andelen genomförda planerade aktiviteter, inte slutresultatet. Resultatet kommer, om aktiviteterna stämmer, av sig självt med tiden.
-</Callout>
+En siffra blev kvar: för träningen har jag fortfarande ett veckomål. Tre gånger, två gånger under resveckor, och 15 minuter räknas fullt ut. Där vill jag ha just beteendet självt, så där passar mätandet.
 
-### Hur det ser ut i Fenixprogressionen
+### Veckosidan
 
-För varje eldstormsmål definierar jag en handfull lead-mått, ungefär tre till fem beroende på mål. Varje vecka står mål mot utfall. En påhittad veckotabell, säg från en frilansande författare som parallellt med boken också jagar uppdrag:
+I stället för scorecard finns nu en veckosida. Den skrivs på måndagen på ungefär tio minuter:
 
-| Mått | Mål (period) | Utfall | Status |
-|--------|----------------|-----|--------|
-| Veckoreview gjord | 1 / vecka | 1 | OK |
-| Säljsamtal | ≥ 5 / vecka | 6 | OK |
-| Manussidor | ≥ 8 / vecka | 8 | OK |
-| Marknadsföringstimmar | 3 / vecka | 1 | Svagt |
-| Planerade lågor tända | 3 / vecka | 0 | Missat |
+- **Fokus:** Vad händer den här veckan oavsett vad? En mening, med egna ord. Den härleds ur Eldstormens nästa uppvind.
+- **Steg:** högst tre, utlagda på dagar.
+- **Om ... kommer emellan, så ...:** en om-så-plan för det som troligen stör.
+- **Dessutom den här veckan:** allt annat som är aktuellt, även träningspassen.
+- **Medvetet senare:** det som får ligga, med datum.
 
-Execution score: 58 av 100, alltså en seg vecka.
+När jag planerar tittar jag två veckor framåt i kalendern. Är nästa vecka redan full, till exempel på grund av en tjänsteresa, drar jag fram deadlines därifrån till den pågående veckan. Det har jag lärt mig den hårda vägen, två gånger.
 
-Den siffran läser jag diagnostiskt. En 58:a säger mig att en god tredjedel av de planerade aktiviteterna föll bort, och att det framför allt var lågorna som skulle ha hänt den här veckan som fick stryka på foten. Det kan jag jobba med på måndagen, med ”inte gjort” på en lista kan jag inte det.
+I helgen kommer fem minuter och tre frågor:
 
-Viktigt för mig är det omvända fallet: en 100-procentsvecka är misstänkt. Den som vecka efter vecka uppfyller allt har satt målvärdena för lågt. Poängen ska utmana mig, inte dalta med mig. Om det aldrig gör ont var eldstormen för snålt planerad.
+- **Vad är annorlunda nu?** Ett belägg. Ett kapitel skrivet, ett samtal fört, en funktion i drift. Något jag kan peka på.
+- **Fortsätta, ändra eller släppa?** Ett beslut.
+- **Vilket livsområde får för lite?**
 
-### Varför det slår en att göra-lista
+Under oroliga veckor räcker fokus och beslut. En fiktiv veckosida, säg från en frilansande författare som parallellt med boken också skaffar uppdrag:
 
-Lead-mått klarar några saker som rena listor helt enkelt inte får till:
+| | |
+|---|---|
+| **Fokus** | Kapitel 4 finns som råutkast. |
+| **Steg** | tis disposition, ons och tors skrivande |
+| **Om ...** | ... en kund ringer, så ringer hon tillbaka efter kl. 15. |
+| **Dessutom** | två säljsamtal, skatteunderlag, träning mån/ons/lör |
+| **Medvetet senare** | nyhetsbrev (senast den 15:e i månaden) |
+| **Belägg** | 14 sidor råutkast, kapitel 4 saknar bara slutet |
+| **Beslut** | fortsätta, nästa vecka slutet först |
 
-- De visar **riktning**, inte bara att något är gjort. ”Klart” säger mig att något är borta; det säger mig inte tillräckligt ofta om det var rätt sak.
-- De är **tidiga**. Ett lag-mått som ”publicerade artiklar per kvartal” ser jag i slutet av kvartalet. Ett lead-mått som ”skrivtimmar per vecka” ser jag på fredagen och kan reagera på måndagen.
-- De tvingar mig att bestämma **före** veckan vad som ska räknas. En att göra-lista kan fyllas på även på tisdagen, ett lead-mått inte. Antingen står det eller så står det inte.
+Ingen procentsats, inget trafikljus. Ändå står det klart på söndagen om veckan höll. Och ärligt talat var om-så-raden den enda byggsten som forskningen över huvud taget hittade en solid effekt för. Att planera hjälper, men bara lite (Sheeran et al. 2024). Det jag framför allt tar med mig: en plan måste vara billig. Tio minuter, inte två timmar.
 
-Den sista punkten är den som gör ont. Att göra-listor kan jag föra reaktivt, lead-mått bara framåtblickande. Jag måste veta på söndagskvällen vad jag ska mätas mot på fredagen, och det är inte bekvämt. Men det är den delen som bär systemet.
+## Skrivet av mig själv
 
-Vad lead-mått inte kan: de räddar ingen bil som kör åt fel håll. Om samma lead-mått inte har uppfyllts tre veckor i rad hjälper det inte att ”anstränga sig mer”. Då är det en signal. Antingen passar måttet inte, målet passar inte, eller så passar jag inte planen just nu. Och här visar Fenixprogressionen sina gränser.
+En förändring rör inte systemet utan arbetsfördelningen. Jag planerar numera nästan allt med en AI-assistent, och det vore väldigt bekvämt att låta den formulera veckans fokus också. Det låter oftast bättre än mitt.
+
+En preprint från i år bromsade mig där: mål som en AI hade formulerat påbörjades klart mer sällan inom två veckor än egenskrivna, och känslan av att det var ens egna var mycket svagare. En enda, inte referentgranskad studie över två veckor, alltså med försiktighet. Men risken är för stor för mig, och att skriva själv kostar bara några minuter.
+
+Därför gäller nu: kurs, riktning, fokus och beslut skriver jag själv. Assistenten samlar material, ställer högst två följdfrågor och säger till när en vecka är överfull. Mer inte.
 
 ## Där systemet brister
 
-Inte varje vecka är en 90-av-100-vecka. Vissa är 58. Och vissa tittar jag på i söndagsreviewn och tänker: det där var egentligen ingen 12-veckorsårsvecka, utan en 12-dagarsverklighet som kallade sig vecka. Systemet tål det, men det kommenterar det. En metod där en dålig vecka bara rinner ut i sanden hade jag aldrig infört.
+Inte varje vecka håller. Vissa tittar jag på på söndagen och tänker: det var egentligen ingen vecka med fokus, utan en vecka där andra bestämde. Systemet tål det, men det kommenterar det.
 
-### Isbergslågan
+### Isberglågan
 
-Jag kallar en uppgift för en *isbergslåga* när den ser ut som ett litet snabbt block (en timme, kanske två), men under den ligger ett större strukturellt mönster. Ovanför ytan syns uppgiften och verkar görbar; under ytan ligger anledningen till att den inte blivit gjord på flera veckor.
+Jag kallar en uppgift en *isberglåga* när den ser ut som ett litet, snabbt block (en timme, kanske två), men under den ligger ett större strukturellt mönster. Ovanpå är uppgiften synlig och till synes genomförbar; under ligger orsaken till att den inte blivit gjord på veckor.
 
-Ett konceptuellt exempel: en pipeline-refaktorering som har stått i planen i fem veckor. Varje vecka glider den bakåt, eftersom något mer brådskande dök upp. Första gången otur, andra gången en dålig plan, tredje gången är det ett mönster. Och det mönstret har sällan något med refaktoreringen att göra. Det handlar om huruvida jag ens vill göra refaktoreringen längre, eller om den bara står på listan för att den en gång i tiden var en bra idé.
+Exempel, konceptuellt: en pipeline-refaktorering som har stått i planen i fem veckor. Varje vecka glider den bakåt, eftersom något mer brådskande kom. Första gången otur, andra gången en dålig plan, tredje gången är det ett mönster. Och mönstret har sällan med refaktoreringen att göra. Det har att göra med om jag ens vill ha den här refaktoreringen längre, eller om den bara står på listan för att den en gång var en bra idé.
 
-Fenixprogressionen tvingar mig att säga det rakt ut vid tredje uppskjutningen. I veckoreviewn står det då inte ”flyttad”, utan *tredje uppskjutningen - isbergsmisstanke*.
+Förr hade jag en egen uppskjutningsräknare för det. I dag ställer veckosidan samma fråga varje söndag: fortsätta, ändra eller släppa? En uppgift där jag har skrivit "fortsätta" tre gånger och aldrig rört den är inte "inte klar än". Den är avvisad, jag har bara inte erkänt det för mig själv än. Då återstår tre utfall: stryka den, rama in den på nytt, eller ta med den som isberg in i Asktiden och där fråga vad den egentligen är.
 
-### Uppskjutningsräknaren
+### Kurskorrigering i stället för att ta igen
 
-Varje uppskjuten uppgift får en räknare, en siffra bredvid posten. Vid tredje uppskjutningen blir det ingen fjärde flytt, utan ett beslut med några möjliga utfall:
+En kurskorrigering är aktuell när veckosidan uteblir två gånger i rad eller kursen inte längre passar. Då letar jag efter den minsta justering som räcker: först förenkla veckan, sedan flytta eller stryka en uppvind, först därefter röra riktningen eller kursen. Överkorrigeringar destabiliserar lika mycket som underkorrigeringar.
 
-- **Stryka.** Uppgiften var en idé, inget åtagande.
-- **Rama in på nytt.** Kanske var den fel tillskuren och behöver en annan form för att det ens ska gå att börja.
-- **Flytta till asktiden.** Som isberg, inte som att göra-punkt.
-
-Det låter petigt, men det är mekanismen som gör tyst prokrastinering till ett synligt beslut. Så länge ingen räknar kostar det ingenting att skjuta upp. Så fort någon räknar, i mitt fall systemet självt, blir uppskjutandet ett uttalande om mina egentliga prioriteringar. En uppgift som jag har skjutit upp tre gånger är inte ”inte klar än”. Den är avvisad, jag har bara inte erkänt det för mig själv än.
-
-### Vad asktiden sedan hittar
-
-Under asktiden går jag igenom isbergen ett och ett. Inte för att beta av dem (det vore sprintlogik igen), utan för att fråga vad de egentligen är.
-
-Det som kommer fram är sällan akuta haverier. Det är strukturella mönster:
-
-- kronisk prokrastinering inom en viss kategori
-- energimönster utan tydlig trigger
-- konflikter mellan två mål som blockerar varandra
-- olösta beslut som i tysthet kapar varje veckoplan
-
-I slutet finns ett ensidigt diagnosdokument med två frågor, ärligt besvarade: vad har visat sig, var brister systemet. Ingen att göra-lista. Dokumentet matar nästa sprint som ram, inte som uppgiftslista. Det är med och avgör vilka lågor som över huvud taget får komma in i nästa eldstorm.
+Och en regel som har hjälpt mig mer än något mått: efter ett uppehåll tas inget igen. Den som efter två veckors sjukdom eller tjänsteresa först måste ta igen tre tillbakablickar kommer aldrig igång igen. Nästa veckosida är återstarten, inget annat.
 
 <Callout type="warning">
-Systemet skyddar inte mot utbrändhet. Det kan till och med påskynda den om asktiden blir till ”recovery-optimering”, alltså en smart metod för att snabbare bli redo för insats igen. Asktid är asktid. Den som börjar instrumentalisera den sysslar med outputmaximering med en tunn fernissa av paus.
+Systemet skyddar inte mot utbrändhet. Det kan till och med påskynda den om Asktiden blir "återhämtningsoptimering", alltså en smart metod för att snabbare bli användbar igen. Asktid är Asktid. Den som börjar instrumentalisera den bedriver prestationsmaximering med pausfernissa.
 </Callout>
 
-### Läsbar snarare än lyckad
+## Vad som ändrades i december
 
-Systemet gör inte alla veckor lyckade. Det gör dem läsbara. En enstaka 58-vecka är information, tre med samma mönster är en diagnos. Utan diagnos ändras ingenting strukturellt, och varje vecka upprepar samma tysta nederlag. Med diagnos har jag åtminstone en chans att ta itu med mönstret, eller att medvetet ignorera det, vilket också är ett svar.
+För alla som känner den första versionen, här är förändringarna i korthet:
+
+| Till 2026-12-27 | Från 2026-12-28 |
+|---|---|
+| Fenixcykel (6 månader), delavstämning, cykelretro | Flygning (1 år), erablick vid årsskiftet |
+| upp till tre mål per Eldstorm, halvtidskoll | en riktning med tre till fem uppvindar |
+| execution score, lead- och lag-mått | ett belägg och ett beslut per vecka |
+| Låga som fast tvåtimmarsblock i fyra avsnitt på 30 minuter, räknad | Låga vid behov, upp till två timmar, oräknad |
+| daglig planering med kvällsgenomgång | morgonblick på två minuter, kvällsgenomgång frivillig |
+
+Kvar finns eran, Eldstormen, Asktiden, Lågan, kurskorrigeringen och veckomålet för träning. Nytt är en liten planering på varje nivå, som blir grövre ju större nivån är.
+
+Inte heller den nya versionen är beprövad, den är en satsning. Den gäller på prov till Asktiden i slutet av mars 2027. Därefter blir det kvar som jag har använt och skulle sakna. Resten åker ut, precis som poängen den här gången.
 
 ## Vad som har förändrats för mig
 
-Det som har förskjutits för mig handlar mindre om *vad* och mer om hur jag fattar beslut.
+Det som har förskjutits för mig handlar mindre om *vad* än om hur jag bestämmer.
 
-**Ingen kallstart på måndagen längre.** Förr var måndagen dagen då jag bestämde vad som var viktigt den här veckan. I dag är måndagen dagen då jag genomför det som redan bestämdes i veckoreviewn på söndagen. Själva planeringen sker före sprinten och inte under, och det sparar de timmar som jag förr förlorade i friktion.
+**Ingen kallstart på måndagen längre.** Förr var måndagen dagen då jag bestämde vad som var viktigt den här veckan. I dag står fokuset efter tio minuter, eftersom det kommer ur nästa uppvind och inte ur ingenting.
 
-**Uppgifter går att skilja åt efter nivå.** Om någon skickar mig en ny idé på fredagen frågar jag inte längre ”gör jag det här?”, utan ”på vilken nivå hör det hemma?”. En låga nästa vecka, ett veckomål i den pågående sprinten, en kandidat för nästa eldstorm, eller ett isberg som jag tar i först under asktiden. Svaret avgör insats och timing, inte ja eller nej.
+**Uppgifter går att skilja åt efter nivå.** När någon skickar mig en ny idé på fredagen frågar jag inte längre "gör jag det?", utan "på vilken nivå hör det hemma?". Ett steg för nästa vecka, en kandidat för nästa uppvind, ett tema för nästa Eldstorm, eller ett isberg som jag tar i först under Asktiden. Svaret avgör insats och tidpunkt, inte ja eller nej.
 
-**Återhämtning är inplanerad, inte inklämd.** Den diffusa känslan av att ”egentligen behöva en ledig vecka” har jag inte längre. Asktiden står i kalendern, fyra gånger om året, med datum. Den har lika självklar plats i systemet som sprinten före.
+**Återhämtning är inplanerad, inte inklämd.** Den diffusa känslan av att "egentligen behöva en ledig vecka" har jag inte längre. Asktiden står i kalendern, fyra gånger per år, med datum.
 
-**Den långa horisonten syns igen.** Innan Fenixeran var 2030 ett abstrakt datum någonstans bakom nästa kvartal. I dag är det slutpunkten för den första eran, med ledmål och värderingar som jag känner igen i veckoplanen. Inte varje vecka bidrar uppenbart till det, men jag kan skilja på vilka som gör det och vilka som inte gör det. Bara det förändrar vad jag fortfarande sysslar med en onsdagskväll.
+**Den långa horisonten syns igen.** Före Fenixeran var 2030 ett abstrakt datum någonstans bakom nästa kvartal. I dag är det slutpunkten för den första eran, och med Flygningen finns däremellan en kurs per år som jag känner igen i veckans fokus.
 
-**Tyst prokrastinering har fått ett pris.** Det som tidigare gick obemärkt förbi kostar nu ett beslut. Det känns inte alltid bra, men det är ärligare än varianten innan, där jag vecka efter vecka intalade mig själv att nästa vecka skulle bli bättre.
+**Mindre system, mer vecka.** Den största förändringen i den nya versionen: systemet kostar mindre. Två minuter om dagen, en kvart i veckan. Förr kom måttkollen mitt i veckan, poängen, halvtidskollen och cykelretron ovanpå det.
 
-Det Fenixprogressionen inte har gjort med mig är att förvandla mig till en liten produktivitetsmaskin. Det finns fortfarande veckor då jag skriver ner en 58:a på söndagen och undrar vart tiden tog vägen. Skillnaden är att jag i dag vet var de saknade 42 poängen finns: i vilken låga, i vilket isberg, i vilken underhållsuppgift som ignorerats för länge. Den synligheten är det som saknades förut.
+Det Fenixprogressionen inte har gjort är att förvandla mig till en liten produktivitetsmaskin. Det finns fortfarande veckor där jag på söndagen inte kan skriva ner något belägg. Skillnaden är att jag då fattar ett beslut i stället för att notera en siffra och köra vidare.
 
-Jag tror inte att Fenixprogressionen passar andra på exakt samma sätt. Den som tar sin tid på allvar bygger sig ändå till slut ett eget Frankensteinsystem. Men det jag i dag tror ganska säkert är att ett sprintsystem utan aska på riktigt förr eller senare faller där 12-veckorsåret föll för mig. Inte i sprinten, utan i luckan efteråt.
+Jag tror inte att Fenixprogressionen passar andra på samma sätt. Den som tar sin tid på allvar bygger till slut ändå sitt eget Frankensteinsystem, och bygger om det när det inte bär längre. Det jag numera är ganska säker på är däremot: ett sprintsystem utan allvarligt menad aska faller förr eller senare där 12-veckorsåret föll för mig. Inte i sprinten, i luckan efteråt.
 
 > Eld behöver aska för att bli ny eld.
