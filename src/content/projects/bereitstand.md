@@ -10,7 +10,7 @@ screenshot: ./_images/bereitstand/screenshot.webp
 screenshotAlt: "Bereitstand: Portal mit „Was steht an“ und den Kacheln aller Module, gruppiert nach Einsatz und Lage, Material und Technik, Menschen und Planung sowie Austausch"
 stack: [Next.js, React, Ant Design, Drizzle, SQLite, Auth.js, Tauri, Rust, Playwright]
 posts: [drei-abende-drei-tools, ehrenamt-software-betreiben]
-lastActivity: 2026-12-26
+lastActivity: 2026-12-27
 ---
 
 Über die Zeit sind für unsere Bereitschaft viele kleine Anwendungen entstanden: QR-Codes, Feedback zu Dienstabenden, Dateifreigaben, Materialverwaltung, Funkgeräte-Ausleihe, Drohnentraining. Bereitstand holt sie unter ein Dach. Bis Ende 2026 hieß das Projekt IuK-Suite, das Repo trägt noch diesen Namen.
