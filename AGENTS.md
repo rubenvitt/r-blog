@@ -41,11 +41,19 @@ Zweite Collection `projects` in `src/content/projects/`, eine Markdown-Datei pro
 
 ### Artikel an anderer Stelle
 
-Dritte Collection `extern` in `src/content/extern/` (nur Frontmatter, Link nach außen, z. B. INNOQ-Blog). Die Startseite mischt sie in „Neueste Posts“ (`PostCard` mit `external`), Projektseiten zeigen sie, wenn ihr Slug in `projects` steht. `language: en` markiert englische Originale.
+Dritte Collection `extern` in `src/content/extern/` (nur Frontmatter, Link nach außen, z. B. INNOQ-Blog). Die Blog-Seite `/blog` mischt sie unter die Posts (`PostCard` mit `external`), die Startseite zeigt die drei neuesten von INNOQ, Projektseiten zeigen sie, wenn ihr Slug in `projects` steht. `language: en` markiert englische Originale.
 
 ### Talks
 
 Vierte Collection `talks` in `src/content/talks/` (nur Frontmatter, ein Termin pro Datei). Seite `/talks` teilt zur Build-Zeit in „Demnächst“ und „Gehalten“, die Startseite zeigt kommende Termine. Der Titel verlinkt `url` (Detailseite mit Abstract), der Veranstaltungsname `eventUrl`; sobald die Konferenz eine eigene Session-Seite hat, gehört die in `eventUrl`. Beschreibung in eigenen Worten, keinen Abstract kopieren. Hilfsfunktionen in `src/lib/talks.ts`.
+
+### Startseite
+
+Die Startseite erzählt in neun Kapiteln eine Geschichte, begleitet von einer Lagekarte, die das Scrollen durchfliegt. Der Blog ist ein eigener Teil unter `/blog`.
+
+- Texte: `src/lib/landing/<locale>.ts`, Original ist `de.ts`. Die anderen Sprachen haben denselben Typ, eine Änderung gehört in alle sieben Dateien. Nur Belegtes schreiben; ändert sich der Reifegrad eines Projekts, auch hier nachziehen.
+- Karte: `src/lib/map/`. `places.ts` hält Orte und Kamera je Kapitel, `terrain.ts` rechnet das Gelände, `map.ts` zeichnet, `story.ts` verbindet das Scrollen. Die Reihenfolge von `SCENES` und den Abschnitten mit `data-scene` in `Story.astro` muss übereinstimmen. Die Karte ist Schmuck (`aria-hidden`), jeder Inhalt steht im HTML.
+- Taktische Zeichen zeichnet `src/lib/signs.ts` beim Bauen mit `@einsatzzeichen/core`; der Baukasten lädt sie fertig aus `/signs.json`.
 
 ### KI-Kennzeichnung
 

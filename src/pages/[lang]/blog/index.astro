@@ -1,0 +1,10 @@
+---
+import BlogPage from '../../../components/pages/BlogPage.astro';
+import { TRANSLATED_LOCALES } from '../../../lib/i18n';
+
+export function getStaticPaths() {
+    return TRANSLATED_LOCALES.map((lang) => ({params: {lang}}));
+}
+---
+
+<BlogPage/>

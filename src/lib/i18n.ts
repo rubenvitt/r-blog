@@ -79,19 +79,11 @@ const de = {
   'lang.missing': 'Startseite, diese Seite gibt es dort nicht',
   'footer.more': 'Weitere Links',
   'footer.transparency': 'KI-Transparenz',
-  'home.kicker': 'Software · Teams · Katastrophenschutz',
-  'home.hello': 'Hey, ich bin',
-  'home.intro':
+  'blog.intro':
     'Ich schreibe über Softwareentwicklung, Zusammenarbeit und pragmatische Lösungen in komplexen Kontexten – aus Projekten, dem Consulting bei <a href="https://www.innoq.com/de/staff/ruben-vitt/">INNOQ</a> und an der Schnittstelle zum Katastrophenschutz.',
-  'home.readLatest': 'Neueste Posts lesen',
-  'home.latest': 'Neueste Posts',
-  'home.empty': 'Noch keine Posts vorhanden.',
-  'home.upcoming': 'Demnächst unterwegs',
-  'home.allTalks': 'Alle Talks →',
-  'home.building': 'Woran ich baue',
-  'home.allProjects': 'Alle Projekte →',
-  'home.title': 'rubeen.dev — Blog',
-  'home.description':
+  'blog.empty': 'Noch keine Posts vorhanden.',
+  'blog.title': 'rubeen.dev — Blog',
+  'blog.description':
     'Ich schreibe über Softwareentwicklung, Zusammenarbeit und pragmatische Lösungen in komplexen Kontexten – aus Projekten, dem Consulting und an der Schnittstelle zum Katastrophenschutz.',
   'post.readingTime': 'min Lesezeit',
   'post.updated': 'Aktualisiert',
@@ -190,19 +182,11 @@ const en: Record<UiKey, string> = {
   'lang.missing': 'home page, this page isn’t translated',
   'footer.more': 'More links',
   'footer.transparency': 'AI transparency',
-  'home.kicker': 'Software · Teams · Civil protection',
-  'home.hello': 'Hey, I’m',
-  'home.intro':
+  'blog.intro':
     'I write about software development, collaboration and pragmatic solutions in complex settings – from client projects, my consulting work at <a href="https://www.innoq.com/en/staff/ruben-vitt/">INNOQ</a>, and the place where software meets civil protection.',
-  'home.readLatest': 'Read the latest posts',
-  'home.latest': 'Latest posts',
-  'home.empty': 'No posts yet.',
-  'home.upcoming': 'Coming up',
-  'home.allTalks': 'All talks →',
-  'home.building': 'What I’m building',
-  'home.allProjects': 'All projects →',
-  'home.title': 'rubeen.dev — Blog',
-  'home.description':
+  'blog.empty': 'No posts yet.',
+  'blog.title': 'rubeen.dev — Blog',
+  'blog.description':
     'I write about software development, collaboration and pragmatic solutions in complex settings – from projects, consulting, and the place where software meets civil protection.',
   'post.readingTime': 'min read',
   'post.updated': 'Updated',

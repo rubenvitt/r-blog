@@ -1,0 +1,192 @@
+---
+// Absprungpunkte: dieselbe Karte im Überblick, jedes Projekt an dem Ort, den die Geschichte ihm gab.
+import type { LandingCopy } from '../../lib/landing';
+import type { Locale } from '../../lib/i18n';
+import { hostname, repoUrl, type Project } from '../../lib/projects';
+import { COMMAND_VEHICLE_OFFLINE, LAUNCH_SITE, OWN_SIGN, STATION } from '../../lib/map/places';
+import LandingLink from './LandingLink.astro';
+
+interface Props {
+    copy: LandingCopy['projects'];
+    locale: Locale;
+    projects: Record<string, Project>;
+}
+const {copy, locale, projects} = Astro.props;
+const places: Record<string, readonly number[]> = {
+    'lifeline-hub': [COMMAND_VEHICLE_OFFLINE[0], COMMAND_VEHICLE_OFFLINE[1] + 60],
+    bereitstand: [STATION[0], STATION[1] + 150],
+    einsatzzeichen: [OWN_SIGN[0] + 120, OWN_SIGN[1] - 260],
+    flugmappe: [LAUNCH_SITE[0] + 110, LAUNCH_SITE[1] + 60],
+    suchlage: [560, 190],
+};
+const note: Record<string, string> = {'lifeline-hub': copy.beta, suchlage: copy.trial};
+const items = Object.entries(copy.items).map(([id, text]) => {
+    const {title, website, app, repo} = projects[id].data;
+    const href = website ?? app ?? repoUrl(repo);
+    return {id, text, title, href, label: website ? hostname(website) : 'GitHub', note: note[id], at: places[id]};
+});
+---
+
+<section class="overview" id="projects" data-overview>
+    <div class="map" aria-hidden="true">
+        <canvas></canvas>
+        {items.map((item) => <span class="pin" data-x={item.at[0]} data-y={item.at[1]} data-place={item.id}>{item.title}</span>)}
+        <div class="veil"></div>
+    </div>
+    <div class="content">
+        <h2>{copy.title}</h2>
+        <ul>
+            {items.map((item) => (
+                <li>
+                    <a href={item.href} data-project={item.id}>
+                        <span class="title">{item.title}{item.note && <small>{item.note}</small>}</span>
+                        <span class="text">{item.text}</span>
+                        <span class="host">{item.label}</span>
+                    </a>
+                </li>
+            ))}
+        </ul>
+        <LandingLink href="/projekte" hreflang={locale === 'de' ? undefined : 'de'}>{copy.all}</LandingLink>
+    </div>
+</section>
+
+<script>
+import { startOverview } from '../../lib/map/story';
+
+const overview = document.querySelector<HTMLElement>('[data-overview]');
+if (overview) startOverview(overview);
+</script>
+
+<style>
+    .overview {
+        --ground: #e7e9e3;
+        --gutter: clamp(1.25rem, 5vw, 5rem);
+        position: relative;
+        overflow: hidden;
+        background: var(--ground);
+        scroll-margin-top: 3.5rem;
+    }
+    :global(.dark) .overview {
+        --ground: rgb(10 16 19);
+    }
+    .map {
+        position: relative;
+        height: 62vw;
+        max-height: 60svh;
+    }
+    canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+    .pin {
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding: 0.25rem 0.625rem;
+        border-radius: 4px;
+        background: var(--color-text);
+        color: var(--color-bg);
+        font-size: 0.9375rem;
+        font-weight: 650;
+        white-space: nowrap;
+        opacity: 0;
+        transition: background-color 0.2s, color 0.2s;
+    }
+    .pin[data-active] {
+        z-index: 1;
+        background: var(--color-signal);
+        color: var(--color-on-signal);
+    }
+    .content {
+        position: relative;
+        padding: 2.5rem var(--gutter) 4rem;
+    }
+    h2 {
+        margin-bottom: 1.5rem;
+        font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+        font-variation-settings: 'opsz' 96;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 0.98;
+    }
+    ul {
+        margin-bottom: 2rem;
+    }
+    li {
+        border-top: 1px solid var(--color-border-strong);
+    }
+    li a {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.125rem 1.5rem;
+        padding: 1rem 0;
+        text-decoration: none;
+    }
+    .title {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0 0.75rem;
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+        font-weight: 650;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+    }
+    small {
+        font-family: var(--font-sans);
+        font-size: 1rem;
+        font-weight: 400;
+        letter-spacing: 0;
+        color: var(--color-text-secondary);
+    }
+    .text {
+        grid-column: 1;
+        line-height: 1.5;
+    }
+    .host {
+        grid-area: 1 / 2;
+        align-self: center;
+        color: var(--color-accent);
+    }
+    li a:hover .title,
+    li a:hover .host {
+        text-decoration: underline;
+        text-decoration-color: var(--color-signal);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 5px;
+    }
+    .veil {
+        display: none;
+    }
+    @media (min-width: 900px) {
+        .map {
+            position: absolute;
+            inset: 0;
+            height: auto;
+            max-height: none;
+        }
+        .content {
+            width: min(46%, 44rem);
+            padding-block: clamp(5rem, 10vw, 8rem);
+        }
+        .veil {
+            position: absolute;
+            inset: 0;
+            display: block;
+            background: linear-gradient(90deg, var(--ground) 46%, transparent 54%);
+        }
+    }
+    @media (max-width: 520px) {
+        .pin {
+            font-size: 0.75rem;
+            padding: 0.125rem 0.375rem;
+        }
+        .host {
+            grid-area: auto;
+            grid-column: 1;
+        }
+    }
+</style>

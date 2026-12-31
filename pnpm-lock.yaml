@@ -30,6 +30,9 @@ importers:
       '@astrojs/rss':
         specifier: ^4.0.19
         version: 4.0.19
+      '@einsatzzeichen/core':
+        specifier: 8.0.1
+        version: 8.0.1
       oxfmt:
         specifier: ^0.70.0
         version: 0.70.0
@@ -221,6 +224,12 @@ packages:
   '@clack/prompts@1.8.1':
     resolution: {integrity: sha512-dlT1m5e/0yUL0kRNcQn7yGLVThkgbB0Ga/1AmfDDC/8ik6AIiSf2QLQO2zPYvefsHP0aFgxO93cVLCCfDp7kzQ==}
     engines: {node: '>= 20.12.0'}
+
+  '@einsatzzeichen/core@8.0.1':
+    resolution: {integrity: sha512-WRVFgqVXrU4Dkg0UPLLuTjpJ/oXwY4A2F+N9RVr0Y+0aLL3m1t25c3kNScp9hWTyJtHTPnm+MJYwoety/7hFVQ==}
+
+  '@einsatzzeichen/schema@8.0.1':
+    resolution: {integrity: sha512-vrwbToNXHFgN6PavE/BDbeVyA6l5q6oq+vp4Dvt3xi8LdC2RyjPvoPUqR24ImL5+tRdSALHSiK6XicuZLRw1GA==}
 
   '@emnapi/core@1.11.1':
     resolution: {integrity: sha512-RSvbQmHzdKzNsLYa/wHrbc3KN4sYLKAdPZxqiM2HATqv/SBk2/ENSHpvXGaLOMcsAyz0poEGqkmmKYG3OWiJEQ==}
@@ -2153,6 +2162,12 @@ snapshots:
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.2
       sisteransi: 1.0.5
+
+  '@einsatzzeichen/core@8.0.1':
+    dependencies:
+      '@einsatzzeichen/schema': 8.0.1
+
+  '@einsatzzeichen/schema@8.0.1': {}
 
   '@emnapi/core@1.11.1':
     dependencies:

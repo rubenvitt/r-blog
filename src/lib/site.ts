@@ -4,15 +4,16 @@ export const DEFAULT_SITE_DESCRIPTION = 'Ein Blog über Web-Development und Tech
 
 export const HOME_PAGE = {
   path: '/',
-  title: 'rubeen.dev — Blog',
+  title: 'Ruben Vitt — rubeen.dev',
   description:
-    'Ich schreibe über Softwareentwicklung, Zusammenarbeit und pragmatische Lösungen in komplexen Kontexten – aus Projekten, dem Consulting und an der Schnittstelle zum Katastrophenschutz.',
+    'Verlässliche KI-Systeme im Beruf, Software fürs Ehrenamt: Lifeline Hub, Bereitstand, einsatzzeichen und der Blog dazu.',
 } as const;
 
 export const ABOUT_PAGE = {
   path: '/about',
   title: 'Über mich — rubeen.dev',
-  description: 'Über Ruben – Consultant bei INNOQ, Softwareentwickler und Engagierter im Katastrophenschutz.',
+  description:
+    'Über Ruben – Consultant bei INNOQ, Softwareentwickler und Engagierter im Katastrophenschutz.',
 } as const;
 
 /** Natürliche Person, die die redaktionelle Verantwortung i.S.d. Art. 50 Abs. 4 KI-VO trägt. */

@@ -17,19 +17,11 @@ export const fr: Dict = {
   'lang.missing': 'page d’accueil, cette page n’est pas traduite',
   'footer.more': 'Autres liens',
   'footer.transparency': 'Transparence IA',
-  'home.kicker': 'Logiciel · Équipes · Protection civile',
-  'home.hello': 'Bonjour, je suis',
-  'home.intro':
+  'blog.intro':
     'J’écris sur le développement logiciel, la collaboration et les solutions pragmatiques dans des contextes complexes – à partir de projets, de mon activité de conseil chez <a href="https://www.innoq.com/en/staff/ruben-vitt/">INNOQ</a> et de là où le logiciel rencontre la protection civile.',
-  'home.readLatest': 'Lire les derniers articles',
-  'home.latest': 'Derniers articles',
-  'home.empty': 'Aucun article pour le moment.',
-  'home.upcoming': 'Prochainement',
-  'home.allTalks': 'Toutes les conférences →',
-  'home.building': 'Ce que je construis',
-  'home.allProjects': 'Tous les projets →',
-  'home.title': 'rubeen.dev — Blog',
-  'home.description':
+  'blog.empty': 'Aucun article pour le moment.',
+  'blog.title': 'rubeen.dev — Blog',
+  'blog.description':
     'J’écris sur le développement logiciel, la collaboration et les solutions pragmatiques dans des contextes complexes – à partir de projets, du conseil et de là où le logiciel rencontre la protection civile.',
   'post.readingTime': 'min de lecture',
   'post.updated': 'Mis à jour',
@@ -125,19 +117,11 @@ export const nl: Dict = {
   'lang.missing': 'startpagina, deze pagina is niet vertaald',
   'footer.more': 'Meer links',
   'footer.transparency': 'AI-transparantie',
-  'home.kicker': 'Software · Teams · Rampenbestrijding',
-  'home.hello': 'Hoi, ik ben',
-  'home.intro':
+  'blog.intro':
     'Ik schrijf over softwareontwikkeling, samenwerking en pragmatische oplossingen in complexe situaties – vanuit projecten, mijn werk als consultant bij <a href="https://www.innoq.com/en/staff/ruben-vitt/">INNOQ</a> en het raakvlak met de rampenbestrijding.',
-  'home.readLatest': 'Lees de nieuwste posts',
-  'home.latest': 'Nieuwste posts',
-  'home.empty': 'Nog geen posts.',
-  'home.upcoming': 'Binnenkort onderweg',
-  'home.allTalks': 'Alle talks →',
-  'home.building': 'Waar ik aan bouw',
-  'home.allProjects': 'Alle projecten →',
-  'home.title': 'rubeen.dev — Blog',
-  'home.description':
+  'blog.empty': 'Nog geen posts.',
+  'blog.title': 'rubeen.dev — Blog',
+  'blog.description':
     'Ik schrijf over softwareontwikkeling, samenwerking en pragmatische oplossingen in complexe situaties – vanuit projecten, consultancy en het raakvlak met de rampenbestrijding.',
   'post.readingTime': 'min leestijd',
   'post.updated': 'Bijgewerkt',
@@ -232,19 +216,11 @@ export const sv: Dict = {
   'lang.missing': 'startsidan, den här sidan är inte översatt',
   'footer.more': 'Fler länkar',
   'footer.transparency': 'AI-transparens',
-  'home.kicker': 'Mjukvara · Team · Krisberedskap',
-  'home.hello': 'Hej, jag heter',
-  'home.intro':
+  'blog.intro':
     'Jag skriver om mjukvaruutveckling, samarbete och pragmatiska lösningar i komplexa sammanhang – utifrån projekt, mitt konsultarbete på <a href="https://www.innoq.com/en/staff/ruben-vitt/">INNOQ</a> och mötet mellan mjukvara och krisberedskap.',
-  'home.readLatest': 'Läs de senaste inläggen',
-  'home.latest': 'Senaste inläggen',
-  'home.empty': 'Inga inlägg ännu.',
-  'home.upcoming': 'Snart på gång',
-  'home.allTalks': 'Alla föredrag →',
-  'home.building': 'Det här bygger jag på',
-  'home.allProjects': 'Alla projekt →',
-  'home.title': 'rubeen.dev — Blogg',
-  'home.description':
+  'blog.empty': 'Inga inlägg ännu.',
+  'blog.title': 'rubeen.dev — Blogg',
+  'blog.description':
     'Jag skriver om mjukvaruutveckling, samarbete och pragmatiska lösningar i komplexa sammanhang – utifrån projekt, konsultuppdrag och mötet mellan mjukvara och krisberedskap.',
   'post.readingTime': 'min läsning',
   'post.updated': 'Uppdaterad',
@@ -339,19 +315,11 @@ export const nb: Dict = {
   'lang.missing': 'forsiden, denne siden er ikke oversatt',
   'footer.more': 'Flere lenker',
   'footer.transparency': 'AI-åpenhet',
-  'home.kicker': 'Programvare · Team · Beredskap',
-  'home.hello': 'Hei, jeg heter',
-  'home.intro':
+  'blog.intro':
     'Jeg skriver om programvareutvikling, samarbeid og pragmatiske løsninger i komplekse sammenhenger – fra prosjekter, rådgivningsarbeidet mitt i <a href="https://www.innoq.com/en/staff/ruben-vitt/">INNOQ</a> og der programvare møter beredskap.',
-  'home.readLatest': 'Les de nyeste innleggene',
-  'home.latest': 'Nyeste innlegg',
-  'home.empty': 'Ingen innlegg ennå.',
-  'home.upcoming': 'Snart på farten',
-  'home.allTalks': 'Alle foredrag →',
-  'home.building': 'Dette bygger jeg på',
-  'home.allProjects': 'Alle prosjekter →',
-  'home.title': 'rubeen.dev — Blogg',
-  'home.description':
+  'blog.empty': 'Ingen innlegg ennå.',
+  'blog.title': 'rubeen.dev — Blogg',
+  'blog.description':
     'Jeg skriver om programvareutvikling, samarbeid og pragmatiske løsninger i komplekse sammenhenger – fra prosjekter, rådgivning og der programvare møter beredskap.',
   'post.readingTime': 'min lesetid',
   'post.updated': 'Oppdatert',
@@ -445,19 +413,11 @@ export const pott: Dict = {
   'lang.missing': 'Startseite, die Seite gibbet da nich',
   'footer.more': 'Noch mehr Links',
   'footer.transparency': 'KI-Transparenz',
-  'home.kicker': 'Software · Kumpels · Katastrophenschutz',
-  'home.hello': 'Tach Kumpel, ich bin',
-  'home.intro':
+  'blog.intro':
     'Ich schreib hier über Softwareentwicklung, Zusammenarbeit und Lösungen, die wat taugen, auch wenn et kompliziert wird – aus Projekten, ausm Consulting bei <a href="https://www.innoq.com/de/staff/ruben-vitt/">INNOQ</a> und da, wo dat Ganze auf’n Katastrophenschutz trifft.',
-  'home.readLatest': 'Getz die neuesten Posts lesen',
-  'home.latest': 'Frisch ausse Grube',
-  'home.empty': 'Hier is noch nix.',
-  'home.upcoming': 'Wo ich demnächst auftauch',
-  'home.allTalks': 'Alle Talks →',
-  'home.building': 'Woran ich grad am Bauen bin',
-  'home.allProjects': 'Alle Baustellen →',
-  'home.title': 'rubeen.dev — Blog',
-  'home.description':
+  'blog.empty': 'Hier is noch nix.',
+  'blog.title': 'rubeen.dev — Blog',
+  'blog.description':
     'Ich schreib über Softwareentwicklung, Zusammenarbeit und Lösungen, die wat taugen, auch wenn et kompliziert wird – aus Projekten, ausm Consulting und da, wo dat Ganze auf’n Katastrophenschutz trifft.',
   'post.readingTime': 'min am Lesen',
   'post.updated': 'Nachgebessert',

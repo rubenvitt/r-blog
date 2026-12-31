@@ -11,9 +11,11 @@ interface Props {
     subject?: string;
     /** Zusätzlicher Satz, z. B. zu einer KI-generierten Illustration. */
     note?: string;
+    /** Eigener Satz statt des Standardtexts, auch statt des Übersetzungshinweises. */
+    text?: string;
 }
 
-const {level, subject, note} = Astro.props;
+const {level, subject, note, text: ownText} = Astro.props;
 const locale = getLocale(Astro.url);
 const t = useTranslations(locale);
 // Übersetzte Seiten: Übersetzung durch KI immer kennzeichnen, egal wie das Original entstand.
@@ -36,7 +38,7 @@ const config = {
 };
 
 const c = config[level];
-const text = [c?.text, translated, note].filter(Boolean).join(' ');
+const text = ownText ?? [c?.text, translated, note].filter(Boolean).join(' ');
 ---
 
 {c && (

@@ -1,0 +1,19 @@
+---
+// Links der Startseite: `primary` als Knopf, `quiet` als unterstrichener Textlink.
+interface Props {
+    href: string;
+    variant?: 'primary' | 'quiet';
+    hreflang?: string;
+}
+const {href, variant = 'primary', hreflang} = Astro.props;
+---
+
+<a
+        {href}
+        {hreflang}
+        class:list={[
+            variant === 'primary'
+                ? 'inline-flex min-h-12 items-center rounded-md bg-(--color-accent) px-5 font-bold text-(--color-on-accent) transition-colors hover:bg-(--color-accent-hover)'
+                : 'inline-flex min-h-12 items-center font-semibold text-(--color-text) underline decoration-(--color-border-strong) decoration-1 underline-offset-[6px] transition-colors hover:text-(--color-accent) hover:decoration-(--color-accent)',
+        ]}
+><slot/></a>

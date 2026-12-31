@@ -14,10 +14,12 @@ interface Props {
     imageHeight?: number;
     /** URLs dieser Seite in anderen Sprachen (inkl. der aktuellen). Fehlt = nur diese Sprache. */
     alternates?: Alternates;
+    /** Kopf beginnt dunkel, weil er über der nächtlichen Karte der Startseite liegt. */
+    nightHeader?: boolean;
 }
 
 const locale = getLocale(Astro.url);
-const {title, description = DEFAULT_SITE_DESCRIPTION, image, imageWidth, imageHeight} = Astro.props;
+const {title, description = DEFAULT_SITE_DESCRIPTION, image, imageWidth, imageHeight, nightHeader} = Astro.props;
 // Gleiche Form wie die Canonical-URL (Verzeichnis mit Slash).
 const withSlash = (path: string) => (path.endsWith('/') ? path : `${path}/`);
 const alternates: Alternates = Object.fromEntries(
@@ -141,7 +143,7 @@ const rssPath = localePath(locale === 'pott' ? DEFAULT_LOCALE : locale, '/rss.xm
     <script is:inline type="module" src="https://puls.rubeen.dev/script.js" data-entity="rubeen-dev"></script>
 </head>
 <body class="bg-(--color-bg) text-(--color-text) min-h-screen flex flex-col">
-<Header alternates={alternates}/>
+<Header alternates={alternates} night={nightHeader}/>
 <main class="flex-1">
     <slot/>
 </main>
