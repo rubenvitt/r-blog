@@ -32,7 +32,7 @@ Nur Fakten aus Repo, README und Blogposts, nichts erfinden.
 
 Eigene Artikel, die woanders erschienen sind (z. B. bei INNOQ), stehen nicht im Projekt, sondern
 als eigene Datei in `src/content/extern/<slug>.md` (nur Frontmatter: `title`, `description`, `url`,
-`publisher`, `coAuthors`, `date`, `projects`). Sie erscheinen in der Post-Liste der Startseite und
+`publisher`, `coAuthors`, `date`, `projects`). Sie erscheinen in der Post-Liste unter `/blog` und
 unter „Darüber geschrieben“ bei jedem Projekt, das in `projects` steht.
 
 Der Dateiname ist der Slug unter `/projekte/<slug>`. Nimm den Produktnamen, nicht zwingend den

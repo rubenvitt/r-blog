@@ -17,20 +17,12 @@ export const fr: Dict = {
   'lang.missing': 'page d’accueil, cette page n’est pas traduite',
   'footer.more': 'Autres liens',
   'footer.transparency': 'Transparence IA',
-  'home.kicker': 'Logiciel · Équipes · Protection civile',
-  'home.hello': 'Bonjour, je suis',
-  'home.intro':
-    'J’écris sur le développement logiciel, la collaboration et les solutions pragmatiques dans des contextes complexes – à partir de projets, de mon activité de conseil chez <a href="https://www.innoq.com/en/staff/ruben-vitt/">INNOQ</a> et de là où le logiciel rencontre la protection civile.',
-  'home.readLatest': 'Lire les derniers articles',
-  'home.latest': 'Derniers articles',
-  'home.empty': 'Aucun article pour le moment.',
-  'home.upcoming': 'Prochainement',
-  'home.allTalks': 'Toutes les conférences →',
-  'home.building': 'Ce que je construis',
-  'home.allProjects': 'Tous les projets →',
-  'home.title': 'rubeen.dev — Blog',
-  'home.description':
-    'J’écris sur le développement logiciel, la collaboration et les solutions pragmatiques dans des contextes complexes – à partir de projets, du conseil et de là où le logiciel rencontre la protection civile.',
+  'blog.intro':
+    'J’écris ici ce que j’apprends en travaillant sur des logiciels. Il s’agit surtout d’IA, souvent à partir de mon travail chez <a href="https://www.innoq.com/en/staff/ruben-vitt/">INNOQ</a>, et parfois des outils que je développe pour la protection civile.',
+  'blog.empty': 'Aucun article pour le moment.',
+  'blog.title': 'rubeen.dev — Blog',
+  'blog.description':
+    'J’écris ici ce que j’apprends en travaillant sur des logiciels. Il s’agit surtout d’IA, souvent à partir de mon travail chez INNOQ, et parfois des outils que je développe pour la protection civile.',
   'post.readingTime': 'min de lecture',
   'post.updated': 'Mis à jour',
   'post.podcastNote':
@@ -125,20 +117,12 @@ export const nl: Dict = {
   'lang.missing': 'startpagina, deze pagina is niet vertaald',
   'footer.more': 'Meer links',
   'footer.transparency': 'AI-transparantie',
-  'home.kicker': 'Software · Teams · Rampenbestrijding',
-  'home.hello': 'Hoi, ik ben',
-  'home.intro':
-    'Ik schrijf over softwareontwikkeling, samenwerking en pragmatische oplossingen in complexe situaties – vanuit projecten, mijn werk als consultant bij <a href="https://www.innoq.com/en/staff/ruben-vitt/">INNOQ</a> en het raakvlak met de rampenbestrijding.',
-  'home.readLatest': 'Lees de nieuwste posts',
-  'home.latest': 'Nieuwste posts',
-  'home.empty': 'Nog geen posts.',
-  'home.upcoming': 'Binnenkort onderweg',
-  'home.allTalks': 'Alle talks →',
-  'home.building': 'Waar ik aan bouw',
-  'home.allProjects': 'Alle projecten →',
-  'home.title': 'rubeen.dev — Blog',
-  'home.description':
-    'Ik schrijf over softwareontwikkeling, samenwerking en pragmatische oplossingen in complexe situaties – vanuit projecten, consultancy en het raakvlak met de rampenbestrijding.',
+  'blog.intro':
+    'Hier schrijf ik op wat ik leer van het werken aan software. Meestal gaat het over AI, vaak vanuit mijn werk bij <a href="https://www.innoq.com/en/staff/ruben-vitt/">INNOQ</a>, en soms over de tools die ik voor de rampenbestrijding bouw.',
+  'blog.empty': 'Nog geen posts.',
+  'blog.title': 'rubeen.dev — Blog',
+  'blog.description':
+    'Hier schrijf ik op wat ik leer van het werken aan software. Meestal gaat het over AI, vaak vanuit mijn werk bij INNOQ, en soms over de tools die ik voor de rampenbestrijding bouw.',
   'post.readingTime': 'min leestijd',
   'post.updated': 'Bijgewerkt',
   'post.podcastNote':
@@ -232,20 +216,12 @@ export const sv: Dict = {
   'lang.missing': 'startsidan, den här sidan är inte översatt',
   'footer.more': 'Fler länkar',
   'footer.transparency': 'AI-transparens',
-  'home.kicker': 'Mjukvara · Team · Krisberedskap',
-  'home.hello': 'Hej, jag heter',
-  'home.intro':
-    'Jag skriver om mjukvaruutveckling, samarbete och pragmatiska lösningar i komplexa sammanhang – utifrån projekt, mitt konsultarbete på <a href="https://www.innoq.com/en/staff/ruben-vitt/">INNOQ</a> och mötet mellan mjukvara och krisberedskap.',
-  'home.readLatest': 'Läs de senaste inläggen',
-  'home.latest': 'Senaste inläggen',
-  'home.empty': 'Inga inlägg ännu.',
-  'home.upcoming': 'Snart på gång',
-  'home.allTalks': 'Alla föredrag →',
-  'home.building': 'Det här bygger jag på',
-  'home.allProjects': 'Alla projekt →',
-  'home.title': 'rubeen.dev — Blogg',
-  'home.description':
-    'Jag skriver om mjukvaruutveckling, samarbete och pragmatiska lösningar i komplexa sammanhang – utifrån projekt, konsultuppdrag och mötet mellan mjukvara och krisberedskap.',
+  'blog.intro':
+    'Här skriver jag ner det jag lär mig av att arbeta med programvara. Mest handlar det om AI, ofta från mitt jobb på <a href="https://www.innoq.com/en/staff/ruben-vitt/">INNOQ</a>, och ibland om verktygen som jag bygger för civilskyddet.',
+  'blog.empty': 'Inga inlägg ännu.',
+  'blog.title': 'rubeen.dev — Blogg',
+  'blog.description':
+    'Här skriver jag ner det jag lär mig av att arbeta med programvara. Mest handlar det om AI, ofta från mitt jobb på INNOQ, och ibland om verktygen som jag bygger för civilskyddet.',
   'post.readingTime': 'min läsning',
   'post.updated': 'Uppdaterad',
   'post.podcastNote': 'Dialogen och rösterna i den här ljudversionen är helt AI-genererade.',
@@ -339,20 +315,12 @@ export const nb: Dict = {
   'lang.missing': 'forsiden, denne siden er ikke oversatt',
   'footer.more': 'Flere lenker',
   'footer.transparency': 'AI-åpenhet',
-  'home.kicker': 'Programvare · Team · Beredskap',
-  'home.hello': 'Hei, jeg heter',
-  'home.intro':
-    'Jeg skriver om programvareutvikling, samarbeid og pragmatiske løsninger i komplekse sammenhenger – fra prosjekter, rådgivningsarbeidet mitt i <a href="https://www.innoq.com/en/staff/ruben-vitt/">INNOQ</a> og der programvare møter beredskap.',
-  'home.readLatest': 'Les de nyeste innleggene',
-  'home.latest': 'Nyeste innlegg',
-  'home.empty': 'Ingen innlegg ennå.',
-  'home.upcoming': 'Snart på farten',
-  'home.allTalks': 'Alle foredrag →',
-  'home.building': 'Dette bygger jeg på',
-  'home.allProjects': 'Alle prosjekter →',
-  'home.title': 'rubeen.dev — Blogg',
-  'home.description':
-    'Jeg skriver om programvareutvikling, samarbeid og pragmatiske løsninger i komplekse sammenhenger – fra prosjekter, rådgivning og der programvare møter beredskap.',
+  'blog.intro':
+    'Her skriver jeg ned det jeg lærer av å jobbe med programvare. Mest handler det om KI, ofte fra jobben min i <a href="https://www.innoq.com/en/staff/ruben-vitt/">INNOQ</a>, og noen ganger om verktøyene jeg lager for beredskapen.',
+  'blog.empty': 'Ingen innlegg ennå.',
+  'blog.title': 'rubeen.dev — Blogg',
+  'blog.description':
+    'Her skriver jeg ned det jeg lærer av å jobbe med programvare. Mest handler det om KI, ofte fra jobben min i INNOQ, og noen ganger om verktøyene jeg lager for beredskapen.',
   'post.readingTime': 'min lesetid',
   'post.updated': 'Oppdatert',
   'post.podcastNote': 'Dialogen og stemmene i denne lydversjonen er helt AI-generert.',
@@ -445,20 +413,12 @@ export const pott: Dict = {
   'lang.missing': 'Startseite, die Seite gibbet da nich',
   'footer.more': 'Noch mehr Links',
   'footer.transparency': 'KI-Transparenz',
-  'home.kicker': 'Software · Kumpels · Katastrophenschutz',
-  'home.hello': 'Tach Kumpel, ich bin',
-  'home.intro':
-    'Ich schreib hier über Softwareentwicklung, Zusammenarbeit und Lösungen, die wat taugen, auch wenn et kompliziert wird – aus Projekten, ausm Consulting bei <a href="https://www.innoq.com/de/staff/ruben-vitt/">INNOQ</a> und da, wo dat Ganze auf’n Katastrophenschutz trifft.',
-  'home.readLatest': 'Getz die neuesten Posts lesen',
-  'home.latest': 'Frisch ausse Grube',
-  'home.empty': 'Hier is noch nix.',
-  'home.upcoming': 'Wo ich demnächst auftauch',
-  'home.allTalks': 'Alle Talks →',
-  'home.building': 'Woran ich grad am Bauen bin',
-  'home.allProjects': 'Alle Baustellen →',
-  'home.title': 'rubeen.dev — Blog',
-  'home.description':
-    'Ich schreib über Softwareentwicklung, Zusammenarbeit und Lösungen, die wat taugen, auch wenn et kompliziert wird – aus Projekten, ausm Consulting und da, wo dat Ganze auf’n Katastrophenschutz trifft.',
+  'blog.intro':
+    'Hier schreib ich auf, wat ich beim Arbeiten an Software so lern. Meistens geht et um KI, oft ausm Job bei <a href="https://www.innoq.com/de/staff/ruben-vitt/">INNOQ</a>, und manchma um die Werkzeuge, die ich für den Katastrophenschutz bau.',
+  'blog.empty': 'Hier is noch nix.',
+  'blog.title': 'rubeen.dev — Blog',
+  'blog.description':
+    'Hier schreib ich auf, wat ich beim Arbeiten an Software so lern. Meistens geht et um KI, oft ausm Job bei INNOQ, und manchma um die Werkzeuge, die ich für den Katastrophenschutz bau.',
   'post.readingTime': 'min am Lesen',
   'post.updated': 'Nachgebessert',
   'post.podcastNote':

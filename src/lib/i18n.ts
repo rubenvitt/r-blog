@@ -79,20 +79,12 @@ const de = {
   'lang.missing': 'Startseite, diese Seite gibt es dort nicht',
   'footer.more': 'Weitere Links',
   'footer.transparency': 'KI-Transparenz',
-  'home.kicker': 'Software · Teams · Katastrophenschutz',
-  'home.hello': 'Hey, ich bin',
-  'home.intro':
-    'Ich schreibe über Softwareentwicklung, Zusammenarbeit und pragmatische Lösungen in komplexen Kontexten – aus Projekten, dem Consulting bei <a href="https://www.innoq.com/de/staff/ruben-vitt/">INNOQ</a> und an der Schnittstelle zum Katastrophenschutz.',
-  'home.readLatest': 'Neueste Posts lesen',
-  'home.latest': 'Neueste Posts',
-  'home.empty': 'Noch keine Posts vorhanden.',
-  'home.upcoming': 'Demnächst unterwegs',
-  'home.allTalks': 'Alle Talks →',
-  'home.building': 'Woran ich baue',
-  'home.allProjects': 'Alle Projekte →',
-  'home.title': 'rubeen.dev — Blog',
-  'home.description':
-    'Ich schreibe über Softwareentwicklung, Zusammenarbeit und pragmatische Lösungen in komplexen Kontexten – aus Projekten, dem Consulting und an der Schnittstelle zum Katastrophenschutz.',
+  'blog.intro':
+    'Hier schreibe ich auf, was ich bei der Arbeit an Software lerne. Meistens geht es um KI, oft aus meinem Job bei <a href="https://www.innoq.com/de/staff/ruben-vitt/">INNOQ</a>, und manchmal um die Werkzeuge, die ich für den Katastrophenschutz baue.',
+  'blog.empty': 'Noch keine Posts vorhanden.',
+  'blog.title': 'rubeen.dev — Blog',
+  'blog.description':
+    'Hier schreibe ich auf, was ich bei der Arbeit an Software lerne. Meistens geht es um KI, oft aus meinem Job bei INNOQ, und manchmal um die Werkzeuge, die ich für den Katastrophenschutz baue.',
   'post.readingTime': 'min Lesezeit',
   'post.updated': 'Aktualisiert',
   'post.podcastNote': 'Dialog und Stimmen dieser Audio-Fassung sind vollständig KI-generiert.',
@@ -190,20 +182,12 @@ const en: Record<UiKey, string> = {
   'lang.missing': 'home page, this page isn’t translated',
   'footer.more': 'More links',
   'footer.transparency': 'AI transparency',
-  'home.kicker': 'Software · Teams · Civil protection',
-  'home.hello': 'Hey, I’m',
-  'home.intro':
-    'I write about software development, collaboration and pragmatic solutions in complex settings – from client projects, my consulting work at <a href="https://www.innoq.com/en/staff/ruben-vitt/">INNOQ</a>, and the place where software meets civil protection.',
-  'home.readLatest': 'Read the latest posts',
-  'home.latest': 'Latest posts',
-  'home.empty': 'No posts yet.',
-  'home.upcoming': 'Coming up',
-  'home.allTalks': 'All talks →',
-  'home.building': 'What I’m building',
-  'home.allProjects': 'All projects →',
-  'home.title': 'rubeen.dev — Blog',
-  'home.description':
-    'I write about software development, collaboration and pragmatic solutions in complex settings – from projects, consulting, and the place where software meets civil protection.',
+  'blog.intro':
+    'This is where I write down what I learn from working on software. Most of it is about AI, often from my job at <a href="https://www.innoq.com/en/staff/ruben-vitt/">INNOQ</a>, and sometimes about the tools I build for civil protection.',
+  'blog.empty': 'No posts yet.',
+  'blog.title': 'rubeen.dev — Blog',
+  'blog.description':
+    'This is where I write down what I learn from working on software. Most of it is about AI, often from my job at INNOQ, and sometimes about the tools I build for civil protection.',
   'post.readingTime': 'min read',
   'post.updated': 'Updated',
   'post.podcastNote': 'The dialogue and voices of this audio version are entirely AI-generated.',

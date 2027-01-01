@@ -15,8 +15,8 @@ const currentPath = stripLocale(Astro.url.pathname);
 
 // Projekte und Talks gibt es nur auf Deutsch, die Links führen in jeder Sprache dorthin.
 const navLinks = [
-    // Ganz schmal führt das Logo zur Startseite, dort reicht der Platz nicht für „Blog“.
-    {href: '/', label: t('nav.blog'), hide: 'max-[380px]:hidden'},
+    // Ganz schmal reicht der Platz nicht für „Blog“: Das Logo führt zur Startseite, dort steht der Link oben.
+    {href: '/blog', label: t('nav.blog'), hide: 'max-[380px]:hidden'},
     {href: '/projekte', label: t('nav.projects'), german: true},
     // Auf schmalen Displays fehlt der Platz für alle Links: Talks, Tags und Über mich bleiben über Startseite und Posts erreichbar.
     // Die Linkleiste bricht zusätzlich um: Was in keiner Sprache mehr in die Zeile passt, rutscht von hinten weg (siehe Skript).
@@ -26,7 +26,7 @@ const navLinks = [
 ];
 ---
 
-<header class="sticky top-0 z-50 border-b border-(--color-border) bg-(--color-bg)/85 backdrop-blur-lg">
+<header class="sticky top-0 z-50 border-b border-(--color-border) bg-(--color-bg)/85 text-(--color-text) backdrop-blur-lg">
     <nav class="mx-auto flex max-w-(--content-width-wide) items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <a href={localePath(locale, '/')} class="group flex shrink-0 items-center gap-2 font-display text-lg sm:gap-2.5 sm:text-xl font-bold tracking-[-0.03em] text-(--color-text)" style="font-variation-settings: 'opsz' 24">
             <Image src={logo} alt="" width={32} height={32} class="h-8 w-8 rounded-full object-cover ring-2 ring-(--color-signal) ring-offset-2 ring-offset-(--color-bg)"/>
@@ -36,9 +36,7 @@ const navLinks = [
         <div class="flex min-w-0 flex-1 items-center justify-end gap-0 sm:gap-2">
             <div id="nav-links" class="flex min-w-0 flex-wrap justify-end data-fit:h-9 data-fit:overflow-clip data-fit:[overflow-clip-margin:4px] sm:gap-2">
             {navLinks.map((link) => {
-                const isActive = link.href === '/'
-                    ? currentPath === '/' || currentPath.startsWith('/blog')
-                    : currentPath.startsWith(link.href);
+                const isActive = currentPath.startsWith(link.href);
                 return (
                     <a
                             href={link.german ? link.href : localePath(locale, link.href)}

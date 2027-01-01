@@ -1,0 +1,509 @@
+---
+// Die Geschichte der Startseite: eine Lagekarte, durch die das Scrollen führt. Ruben steht als Zeichen
+// „Person“ darauf und zieht von Kapitel zu Kapitel mit: tagsüber Beruf, nach Feierabend Ehrenamt. Jeder Abschnitt mit
+// `data-scene` gehört zu einem Ort in src/lib/map/places.ts, in derselben Reihenfolge wie SCENES.
+import { Image } from 'astro:assets';
+import type { LandingCopy } from '../../lib/landing';
+import type { Locale } from '../../lib/i18n';
+import { localePath } from '../../lib/i18n';
+import { isoDate, type Project } from '../../lib/projects';
+import type { Talk } from '../../lib/talks';
+import { COMMAND_VEHICLE, COMMAND_VEHICLE_OFFLINE, LAUNCH_SITE, OWN_SIGN, UNITS } from '../../lib/map/places';
+import { builderSvg, DEFAULT_SIGN, signSvg, toDataUri } from '../../lib/signs';
+import LandingLink from './LandingLink.astro';
+import SignBuilder from './SignBuilder.astro';
+
+interface Props {
+    copy: LandingCopy;
+    locale: Locale;
+    projects: Record<string, Project>;
+    talks: Talk[];
+}
+const {copy, locale, projects, talks} = Astro.props;
+const post = (slug: string) => localePath(locale, `/blog/${slug}`);
+
+const org = 'hilfsorganisation';
+// Zeichen auf der Karte: Ort, Sichtbarkeit von Kapitel bis Kapitel, Größe in Pixeln.
+const markers = [
+    {svg: signSvg({kind: 'formation', organization: org, tasks: ['biological-location']}), at: [330, 520], from: 7.7, to: 99, size: 62},
+    {svg: signSvg({kind: 'formation', organization: org, tasks: ['reconnaissance']}), at: [LAUNCH_SITE[0], LAUNCH_SITE[1] + 22], from: 7.7, to: 99, size: 62},
+    {svg: signSvg({kind: 'vehicle-land', organization: 'fuehrung-leitung'}), at: [COMMAND_VEHICLE[0] + 14, COMMAND_VEHICLE[1] + 8], from: 7.7, to: 99, size: 66},
+    {svg: signSvg({kind: 'vehicle-land', organization: 'fuehrung-leitung'}), at: COMMAND_VEHICLE_OFFLINE, from: 5.5, to: 7.4, size: 74},
+    {svg: signSvg({kind: 'formation', organization: 'feuerwehr', tasks: ['fire-fighting']}), at: UNITS[0], from: 5.5, to: 7.4, size: 62},
+    {svg: signSvg({kind: 'formation', organization: 'thw', tasks: ['recovery']}), at: UNITS[1], from: 5.5, to: 7.4, size: 62},
+    {svg: signSvg({kind: 'formation', organization: org, tasks: ['medical-service']}), at: UNITS[2], from: 5.5, to: 7.4, size: 62},
+    {svg: signSvg({kind: 'formation', organization: org, tasks: ['care']}), at: UNITS[3], from: 5.5, to: 7.4, size: 62},
+];
+const shots = {bereitstand: projects.bereitstand.data.screenshot!, 'lifeline-hub': projects['lifeline-hub'].data.screenshot!};
+---
+
+<div class="story" data-story>
+    <div class="stage" aria-hidden="true">
+        <canvas></canvas>
+        <div class="markers">
+            {markers.map((m) => <img src={toDataUri(m.svg)} width={m.size} height={m.size} alt="" data-x={m.at[0]} data-y={m.at[1]} data-from={m.from} data-to={m.to}/>)}
+            <div data-x={OWN_SIGN[0]} data-y={OWN_SIGN[1]} data-from="6.7" data-to="7.4">
+                <img src={toDataUri(builderSvg(...DEFAULT_SIGN))} width="150" height="150" alt="" data-own-sign/>
+            </div>
+            <div class="me" data-me>
+                <img src={toDataUri(signSvg({kind: 'person', organization: org}))} width="96" height="96" alt=""/>
+                <span>Ruben</span>
+            </div>
+        </div>
+        <div class="veil"></div>
+    </div>
+
+    <div class="beats">
+        <section class="beat hero" data-scene="me">
+            <div class="column">
+                <h1>{copy.me.title}</h1>
+                <p class="lead">{copy.me.lead}</p>
+            </div>
+            <nav class="jump" aria-label={copy.me.jump}>
+                {[
+                    {href: '#work', item: copy.me.work},
+                    {href: '#projects', item: copy.me.projects},
+                    {href: localePath(locale, '/blog'), item: copy.me.blog},
+                ].map(({href, item}) => (
+                    <a {href}><strong>{item[0]}</strong><span>{item[1]}</span></a>
+                ))}
+            </nav>
+        </section>
+
+        <section class="beat" data-scene="work" id="work">
+            <div class="column">
+                <h2>{copy.work.title}</h2>
+                {copy.work.text.map((p) => <p>{p}</p>)}
+                <div class="actions">
+                    <LandingLink href="https://ai-product-engineering.com/">{copy.work.link}</LandingLink>
+                    <LandingLink href="https://www.innoq.com/de/staff/ruben-vitt/" variant="quiet">{copy.work.profile}</LandingLink>
+                </div>
+                {talks.length > 0 && (
+                    <div class="talks">
+                        <h3>{copy.talks.title}</h3>
+                        <ul>
+                            {talks.map(({data}) => (
+                                <li>
+                                    <a href={data.url ?? data.eventUrl ?? '/talks'} lang="de">{data.title}</a>
+                                    <p><time datetime={isoDate(data.date)}>{isoDate(data.date)}</time> {data.event}, {data.location}{data.coSpeakers.length > 0 && `, ${copy.talks.with} ${data.coSpeakers.join(', ')}`}</p>
+                                </li>
+                            ))}
+                        </ul>
+                        <LandingLink href="/talks" variant="quiet" hreflang={locale === 'de' ? undefined : 'de'}>{copy.talks.all}</LandingLink>
+                    </div>
+                )}
+            </div>
+        </section>
+
+        <section class="beat long" data-scene="run" data-span="2">
+            <div class="column">
+                <h2>{copy.run.title}</h2>
+                {copy.run.text.map((p) => <p>{p}</p>)}
+                <ol class="steps">
+                    {copy.run.steps.map(([name, text]) => <li data-step><strong>{name}</strong><span>{text}</span></li>)}
+                </ol>
+                <div class="actions"><LandingLink href={post('agent-contract')} variant="quiet">{copy.run.read}</LandingLink></div>
+            </div>
+        </section>
+
+        <section class="beat" data-scene="volunteer">
+            <div class="column">
+                <h2>{copy.volunteer.title}</h2>
+                {copy.volunteer.text.map((p) => <p>{p}</p>)}
+                <div class="actions">
+                    <LandingLink href={post('drei-abende-drei-tools')} variant="quiet">{copy.volunteer.first}</LandingLink>
+                    <LandingLink href={post('ehrenamt-software-betreiben')} variant="quiet">{copy.volunteer.later}</LandingLink>
+                </div>
+            </div>
+        </section>
+
+        <section class="beat" data-scene="bereitstand">
+            <div class="column">
+                <h2>{copy.bereitstand.title}</h2>
+                {copy.bereitstand.text.map((p) => <p>{p}</p>)}
+                <a class="shot" href="https://bereitstand.de" tabindex="-1"><Image src={shots.bereitstand} alt={copy.bereitstand.shot} widths={[480, 800, 1200]} sizes="(min-width: 900px) 34rem, 92vw"/></a>
+                <div class="actions"><LandingLink href="https://bereitstand.de">{copy.bereitstand.link}</LandingLink></div>
+            </div>
+        </section>
+
+        <section class="beat" data-scene="offline">
+            <div class="column">
+                <h2>{copy.offline.title}</h2>
+                {copy.offline.text.map((p) => <p>{p}</p>)}
+                <a class="shot" href="https://lifeline-hub.de" tabindex="-1"><Image src={shots['lifeline-hub']} alt={copy.offline.shot} widths={[480, 800, 1200]} sizes="(min-width: 900px) 34rem, 92vw"/></a>
+                <div class="actions"><LandingLink href="https://lifeline-hub.de">{copy.offline.link}</LandingLink></div>
+            </div>
+        </section>
+
+        <section class="beat" data-scene="signs">
+            <div class="column">
+                <h2>{copy.signs.title}</h2>
+                {copy.signs.text.map((p) => <p>{p}</p>)}
+                <SignBuilder copy={copy.signs}/>
+                <div class="actions"><LandingLink href="https://einsatzzeichen.dev">{copy.signs.link}</LandingLink></div>
+            </div>
+        </section>
+
+        <section class="beat long" data-scene="drones" data-span="2">
+            <div class="column">
+                <h2>{copy.drones.title}</h2>
+                {copy.drones.text.map((p) => <p>{p}</p>)}
+                <div class="actions">
+                    <LandingLink href="https://flugmappe.de">{copy.drones.link}</LandingLink>
+                    <LandingLink href={post('papier-fliegt-nicht')} variant="quiet">{copy.drones.read}</LandingLink>
+                    <LandingLink href="https://github.com/rubenvitt/suchlage" variant="quiet">{copy.drones.suchlage}</LandingLink>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script>
+import { startSignBuilder, startStory } from '../../lib/map/story';
+
+const story = document.querySelector<HTMLElement>('[data-story]');
+if (story) startStory(story);
+const builder = document.querySelector<HTMLFormElement>('[data-sign-builder]');
+if (builder) startSignBuilder(builder);
+</script>
+
+<style>
+    .story {
+        --ground: rgb(231 233 227);
+        --gutter: clamp(1.25rem, 5vw, 5rem);
+        --header: 3.625rem;
+        position: relative;
+        /* Die Karte läuft unter dem durchscheinenden Kopf durch. */
+        margin-top: calc(-1 * var(--header));
+        background: var(--ground);
+        color: var(--color-text);
+        transition: color 0.4s;
+    }
+    :global(.dark) .story {
+        --ground: rgb(24 50 59);
+    }
+    .stage {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        height: 100svh;
+        overflow: hidden;
+        contain: strict;
+    }
+    canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+    .markers > * {
+        position: absolute;
+        top: 0;
+        left: 0;
+        opacity: 0;
+        will-change: transform;
+    }
+    /* Manche Zeichen haben Linien außerhalb der Fläche. Ein heller Saum hält sie auf der Nacht lesbar. */
+    .markers :global([data-own-sign]) {
+        filter: drop-shadow(1px 0 0 #e9ebe6) drop-shadow(-1px 0 0 #e9ebe6) drop-shadow(0 1px 0 #e9ebe6) drop-shadow(0 -1px 0 #e9ebe6);
+    }
+    .me {
+        display: grid;
+        justify-items: center;
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        text-shadow: 0 0 3px var(--ground), 0 0 3px var(--ground), 0 0 8px var(--ground);
+    }
+    .me img {
+        filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.28));
+    }
+    /* Zwei Wellen beim Laden: Hier stehe ich. */
+    .me::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        width: 6rem;
+        height: 6rem;
+        border: 3px solid var(--color-signal);
+        border-radius: 50%;
+        opacity: 0;
+        animation: here 1.6s ease-out 0.5s 2;
+    }
+    @keyframes here {
+        from { transform: scale(0.5); opacity: 1; }
+        to { transform: scale(2.2); opacity: 0; }
+    }
+    /* Der Text steht links auf ruhigem Grund, rechts bleibt die Karte frei. */
+    .veil {
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(0deg, var(--ground), transparent 24%),
+            linear-gradient(90deg, var(--ground) 0, color-mix(in srgb, var(--ground) 86%, transparent) 28%, transparent 58%);
+    }
+    .beats {
+        position: relative;
+        margin-top: -100vh;
+        margin-top: -100svh;
+    }
+    .beat {
+        display: flex;
+        align-items: center;
+        min-height: 112vh;
+        min-height: 112svh;
+        padding: 6rem var(--gutter);
+        pointer-events: none;
+    }
+    .beat > * {
+        pointer-events: auto;
+    }
+    .column {
+        width: min(100%, 34rem);
+    }
+    /* Der Text bleibt stehen, während die Karte weiterläuft. */
+    .long {
+        align-items: flex-start;
+        min-height: 190vh;
+        min-height: 190svh;
+    }
+    .long .column {
+        position: sticky;
+        top: 6rem;
+    }
+    .talks {
+        margin-top: 2.5rem;
+    }
+    .talks h3 {
+        margin-bottom: 0.5rem;
+        font-size: 1.375rem;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+    }
+    .talks li {
+        padding: 0.75rem 0;
+        border-top: 1px solid color-mix(in srgb, var(--color-text) 24%, transparent);
+        line-height: 1.45;
+    }
+    .talks li a {
+        font-weight: 650;
+        text-decoration: none;
+    }
+    .talks li a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+    .talks li p {
+        color: var(--color-text-secondary);
+    }
+    .talks time {
+        margin-right: 0.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+    }
+    .beat h2,
+    .beat h1 {
+        font-variation-settings: 'opsz' 96;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1;
+    }
+    .beat h2 {
+        margin-bottom: 1.75rem;
+        font-size: clamp(2.25rem, 4.3vw, 3.875rem);
+        text-wrap: balance;
+    }
+    .beat .column > p {
+        max-width: 32rem;
+        font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+        line-height: 1.6;
+    }
+    .beat .column > p + p {
+        margin-top: 1rem;
+    }
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1.5rem;
+        margin-top: 1.75rem;
+    }
+    .shot {
+        display: block;
+        margin-top: 1.75rem;
+        overflow: hidden;
+        border: 1px solid var(--color-border-strong);
+        border-radius: 8px;
+    }
+    .shot :global(img) {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 2;
+        object-fit: cover;
+        object-position: 0 0;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: space-between;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding-block: calc(var(--header) + clamp(2rem, 8vh, 6rem)) 1.5rem;
+    }
+    .hero .column {
+        width: min(100%, 60rem);
+    }
+    .hero h1 {
+        font-size: clamp(2.75rem, min(10.4vw, 19vh), 10.5rem);
+        line-height: 0.92;
+        letter-spacing: -0.02em;
+    }
+    .hero .lead {
+        margin-top: 1.75rem;
+        max-width: 34rem;
+    }
+    .jump {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0 2rem;
+        border-top: 1px solid color-mix(in srgb, var(--color-text) 34%, transparent);
+    }
+    .jump a {
+        display: grid;
+        align-content: start;
+        gap: 0.125rem;
+        padding: 1rem 0;
+        text-decoration: none;
+    }
+    .jump strong {
+        justify-self: start;
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+        background: linear-gradient(var(--color-signal), var(--color-signal)) 0 100% / 0 2px no-repeat;
+        transition: background-size 0.25s ease;
+    }
+    .jump a:hover strong,
+    .jump a:focus-visible strong {
+        background-size: 100% 2px;
+    }
+    .jump span {
+        font-size: 1rem;
+        color: color-mix(in srgb, var(--color-text) 78%, transparent);
+    }
+
+    .steps {
+        display: grid;
+        gap: 0.875rem;
+        margin-top: 2rem;
+        padding: 0;
+        list-style: none;
+    }
+    .steps li {
+        display: grid;
+        grid-template-columns: 1.25rem 6.5rem minmax(0, 1fr);
+        gap: 0 0.75rem;
+        line-height: 1.5;
+    }
+    .steps li::before {
+        content: '';
+        width: 0.875rem;
+        height: 0.875rem;
+        margin-top: 0.3125rem;
+        border: 2px solid var(--color-accent);
+        border-radius: 50%;
+        transition: background-color 0.3s, border-color 0.3s;
+    }
+    .steps li[data-done]::before {
+        border-color: var(--color-signal);
+        background: var(--color-signal);
+    }
+
+    /* Schmal: Die Karte bleibt oben frei, der Text zieht auf einer eigenen Fläche darüber. */
+    @media (max-width: 899px) {
+        .veil {
+            background: linear-gradient(0deg, var(--ground) 18%, transparent 58%);
+        }
+        .beat {
+            align-items: flex-end;
+            min-height: 150vh;
+            min-height: 150svh;
+            padding: 60vh 0 0;
+            padding-top: 60svh;
+        }
+        .column {
+            width: 100%;
+            padding: 1.75rem var(--gutter) 2rem;
+            background: color-mix(in srgb, var(--ground) 90%, transparent);
+        }
+        .markers > img {
+            width: 3rem;
+            height: 3rem;
+        }
+        .me img {
+            width: 4.5rem;
+            height: 4.5rem;
+        }
+        .markers :global([data-own-sign]) {
+            width: 6rem;
+            height: 6rem;
+        }
+        .hero {
+            justify-content: flex-end;
+            align-items: stretch;
+            min-height: 100vh;
+            min-height: 100svh;
+            padding: 0 0 0.5rem;
+        }
+        .hero .column {
+            width: 100%;
+            padding-block: 0 1.25rem;
+            background: linear-gradient(transparent, color-mix(in srgb, var(--ground) 80%, transparent) 3rem);
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 15vw, 6rem);
+        }
+        .hero .lead {
+            margin-top: 1rem;
+        }
+        .jump {
+            grid-template-columns: 1fr;
+            margin-inline: var(--gutter);
+        }
+        .jump a {
+            grid-template-columns: 7rem minmax(0, 1fr);
+            align-items: baseline;
+            padding: 0.625rem 0;
+        }
+        .jump a + a {
+            border-top: 1px solid color-mix(in srgb, var(--color-text) 18%, transparent);
+        }
+        .jump strong {
+            font-size: 1.1875rem;
+        }
+        .jump span {
+            font-size: 0.9375rem;
+        }
+    }
+    @media (max-width: 520px) {
+        .steps li {
+            grid-template-columns: 1.25rem minmax(0, 1fr);
+        }
+        .steps li span {
+            grid-column: 2;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .story,
+        .steps li::before {
+            transition: none;
+        }
+        .me::before {
+            animation: none;
+        }
+    }
+</style>

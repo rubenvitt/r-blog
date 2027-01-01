@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../ui/PostCard.astro';
+import { alternatesFor, getLocale, useTranslations } from '../../lib/i18n';
+import { getPosts, postSlug } from '../../lib/posts';
+
+const locale = getLocale(Astro.url);
+const t = useTranslations(locale);
+const blogPosts = await getPosts(locale);
+// Artikel an anderer Stelle: auf Deutsch alle, sonst nur die in der jeweiligen Sprache.
+const externalPosts = await getCollection('extern', ({data}) => locale === 'de' || data.language === locale);
+// Blogposts und Artikel an anderer Stelle in einer Liste, neueste zuerst.
+const posts = [...blogPosts, ...externalPosts].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout title={t('blog.title')} description={t('blog.description')} alternates={alternatesFor('/blog')}>
+    <div class="mx-auto max-w-(--content-width) px-4 pt-16 pb-12 sm:px-6 sm:pt-20">
+        <h1 class="text-[2.75rem] leading-[1.05] font-bold tracking-[-0.03em] sm:text-[4rem]" style="font-variation-settings: 'opsz' 96">{t('nav.blog')}</h1>
+        <p class="blog-intro mt-6 mb-12 max-w-[56ch] text-xl leading-relaxed text-(--color-text-secondary)"><Fragment set:html={t('blog.intro')}/></p>
+        <div class="border-b border-(--color-border)">
+            {posts.map((post) => post.collection === 'extern' ? (
+                <PostCard
+                        title={post.data.title}
+                        description={post.data.description}
+                        date={post.data.date}
+                        tags={[]}
+                        slug={post.id}
+                        external={post.data}
+                />
+            ) : (
+                <PostCard
+                        title={post.data.title}
+                        description={post.data.description}
+                        date={post.data.date}
+                        tags={post.data.tags}
+                        slug={postSlug(post)}
+                        image={post.data.image}
+                        podcastDuration={post.data.podcast?.duration}
+                />
+            ))}
+        </div>
+        {posts.length === 0 && <p class="py-8 text-(--color-text-muted)">{t('blog.empty')}</p>}
+    </div>
+</BaseLayout>
+
+<style>
+    .blog-intro :global(a) {
+        color: var(--color-text);
+        text-decoration: underline;
+        text-decoration-color: var(--color-border-strong);
+        text-underline-offset: 3px;
+    }
+    .blog-intro :global(a:hover) {
+        color: var(--color-accent);
+        text-decoration-color: var(--color-accent);
+    }
+</style>

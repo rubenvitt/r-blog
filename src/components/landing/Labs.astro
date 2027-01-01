@@ -1,0 +1,120 @@
+---
+// Labs: kleine Experimente aus dem Beruf. Steht im normalen Seitenlicht unter der Geschichte.
+import { Image } from 'astro:assets';
+import type { LandingCopy } from '../../lib/landing';
+import type { Locale } from '../../lib/i18n';
+import { repoUrl, type Project } from '../../lib/projects';
+
+interface Props {
+    copy: LandingCopy;
+    locale: Locale;
+    projects: Record<string, Project>;
+}
+const {copy, locale, projects} = Astro.props;
+const isGerman = locale === 'de';
+const labs = Object.entries(copy.labs.items).map(([id, question]) => {
+    const {data} = projects[id];
+    return {
+        id,
+        question,
+        title: data.title,
+        screenshot: data.screenshot!,
+        // Projektseiten gibt es nur auf Deutsch, sonst führt der Link direkt zum Lab.
+        href: isGerman ? `/projekte/${id}` : (data.app ?? repoUrl(data.repo)),
+    };
+});
+---
+
+<section class="labs">
+    <header>
+        <h2>{copy.labs.title}</h2>
+        <p>{copy.labs.text}</p>
+    </header>
+    <ul class="strip" tabindex="0" aria-label={copy.labs.title}>
+        {labs.map((lab) => (
+            <li>
+                <a href={lab.href}>
+                    <Image src={lab.screenshot} alt="" widths={[480, 800]} sizes="(min-width: 640px) 28rem, 80vw"/>
+                    <span class="question">{lab.question}</span>
+                    <span class="name">{lab.title}</span>
+                </a>
+            </li>
+        ))}
+    </ul>
+</section>
+
+<style>
+    .labs {
+        --gutter: clamp(1.25rem, 5vw, 5rem);
+        padding-block: clamp(5rem, 12vw, 9rem);
+    }
+    h2 {
+        font-variation-settings: 'opsz' 96;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1;
+    }
+    header {
+        display: grid;
+        gap: 1.25rem;
+        padding-inline: var(--gutter);
+    }
+    header h2 {
+        font-size: clamp(2.5rem, 7vw, 6rem);
+        letter-spacing: -0.025em;
+        line-height: 0.95;
+    }
+    header p {
+        max-width: 36rem;
+        font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+        line-height: 1.6;
+        color: var(--color-text-secondary);
+    }
+    .strip {
+        display: flex;
+        gap: clamp(1rem, 2vw, 2rem);
+        margin-top: clamp(2rem, 4vw, 3.5rem);
+        padding: 0.25rem var(--gutter) 1.25rem;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: var(--gutter);
+        scrollbar-color: var(--color-border-strong) transparent;
+        scrollbar-width: thin;
+    }
+    .strip li {
+        flex: none;
+        width: min(28rem, 80vw);
+        scroll-snap-align: start;
+    }
+    .strip a {
+        display: grid;
+        text-decoration: none;
+    }
+    .strip :global(img) {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        border: 1px solid var(--color-border);
+        border-radius: 6px;
+        object-fit: cover;
+        object-position: 0 0;
+    }
+    .question {
+        justify-self: start;
+        margin-top: 1rem;
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        text-wrap: balance;
+    }
+    .strip a:hover .question {
+        text-decoration: underline;
+        text-decoration-color: var(--color-signal);
+        text-underline-offset: 5px;
+    }
+    .name {
+        margin-top: 0.375rem;
+        color: var(--color-text-secondary);
+    }
+</style>
