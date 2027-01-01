@@ -104,7 +104,7 @@ export const de = {
     title: 'Und dann sind da noch die Drohnen.',
     text: [
       'Vor jedem Drohnenflug ist Papierkram fällig: Wetter, Risiko, Checklisten. Die Unterlagen lagen bei uns im Fahrzeug, der Pilot stand oft ein ganzes Stück weiter weg. Mit der Flugmappe geht das am Handy, auch ohne Netz.',
-      'An Suchlage baue ich gerade noch. Bei einer Personensuche soll damit auch der Einsatzleitwagen sehen, was die Drohne sieht.',
+      'Suchlage ist auch schon im Einsatz. Damit sieht bei einer Personensuche auch der Einsatzleitwagen, was die Drohne sieht.',
     ],
     link: 'Zur Flugmappe',
     read: 'Warum Papier nicht fliegt',
@@ -132,7 +132,6 @@ export const de = {
       suchlage: 'Das Drohnenbild im Einsatzleitwagen.',
     },
     beta: 'Beta',
-    trial: 'in Erprobung',
     all: 'Alle Projekte',
   },
   blog: {

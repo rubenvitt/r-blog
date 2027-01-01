@@ -99,7 +99,7 @@ export const fr: LandingCopy = {
     title: 'Et puis il y a les drones.',
     text: [
       'Avant chaque vol, il y a de la paperasse : météo, risques, listes de contrôle. Nos documents étaient dans le véhicule, et le pilote se trouvait souvent bien plus loin. Avec Flugmappe, ça se fait sur le téléphone, même sans réseau.',
-      'Je travaille encore sur Suchlage. Lors de la recherche d’une personne disparue, le véhicule de commandement doit pouvoir voir ce que voit le drone.',
+      'Suchlage est déjà utilisé sur le terrain, lui aussi. Lors de la recherche d’une personne disparue, le véhicule de commandement voit ce que voit le drone.',
     ],
     link: 'Vers Flugmappe',
     read: 'Pourquoi le papier ne vole pas',
@@ -127,7 +127,6 @@ export const fr: LandingCopy = {
       suchlage: 'L’image du drone dans le véhicule de commandement.',
     },
     beta: 'Bêta',
-    trial: 'à l’essai',
     all: 'Tous les projets',
   },
   blog: {

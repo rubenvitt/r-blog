@@ -99,7 +99,7 @@ export const sv: LandingCopy = {
     title: 'Och så har vi drönarna.',
     text: [
       'Före varje drönarflygning väntar pappersarbete: väder, risk, checklistor. Våra papper låg i fordonet och piloten stod ofta en bra bit därifrån. Med Flugmappe gör man det i mobilen, även utan nät.',
-      'Suchlage håller jag fortfarande på med. När vi söker efter en försvunnen person ska även ledningsfordonet kunna se det som drönaren ser.',
+      'Suchlage används också redan. När vi söker efter en försvunnen person ser även ledningsfordonet det som drönaren ser.',
     ],
     link: 'Till Flugmappe',
     read: 'Varför papper inte flyger',
@@ -127,7 +127,6 @@ export const sv: LandingCopy = {
       suchlage: 'Drönarbilden i ledningsfordonet.',
     },
     beta: 'Beta',
-    trial: 'testas',
     all: 'Alla projekt',
   },
   blog: {

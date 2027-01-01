@@ -99,7 +99,7 @@ export const en: LandingCopy = {
     title: 'And then there are the drones.',
     text: [
       'Every drone flight starts with paperwork: weather, risk, checklists. Our folder was in the vehicle, and the pilot was often standing quite a way off. With Flugmappe you do it on your phone, even without a network.',
-      'I’m still working on Suchlage. When we search for a missing person, it should let the command vehicle see what the drone sees.',
+      'Suchlage is already in use as well. When we search for a missing person, it lets the command vehicle see what the drone sees.',
     ],
     link: 'Go to Flugmappe',
     read: 'Why paper doesn’t fly',
@@ -128,7 +128,6 @@ export const en: LandingCopy = {
       suchlage: 'The drone’s view in the command vehicle.',
     },
     beta: 'Beta',
-    trial: 'being tested',
     all: 'All projects',
   },
   blog: {

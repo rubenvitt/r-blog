@@ -26,7 +26,7 @@ Eine Lagekarte begleitet das Scrollen. Es ist eine einzige Karte, die Kamera fli
 - Beruf, Projekte und Blog sind ganz oben direkt erreichbar.
 - Der Blog bekommt `/blog` in allen Sprachen, Artikeladressen bleiben.
 - Alle sieben Sprachen. Talks und Projektseiten gibt es weiter nur auf Deutsch.
-- Reife steht dabei: Lifeline Hub ist Beta, Suchlage in Erprobung.
+- Reife steht dabei: Lifeline Hub ist Beta. Suchlage ist im Einsatz und braucht keinen Hinweis.
 
 ## bereitstand.de und lifeline-hub.de
 

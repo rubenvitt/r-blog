@@ -99,7 +99,7 @@ export const nl: LandingCopy = {
     title: 'En dan zijn er nog de drones.',
     text: [
       'Voor elke dronevlucht is er papierwerk: weer, risico, checklists. Onze papieren lagen in het voertuig en de piloot stond vaak een heel eind verderop. Met Flugmappe doe je het op je telefoon, ook zonder netwerk.',
-      'Aan Suchlage werk ik nog. Bij een zoekactie moet ook het commandovoertuig daarmee kunnen zien wat de drone ziet.',
+      'Ook Suchlage is al in gebruik. Bij een zoekactie ziet het commandovoertuig daarmee ook wat de drone ziet.',
     ],
     link: 'Naar Flugmappe',
     read: 'Waarom papier niet vliegt',
@@ -127,7 +127,6 @@ export const nl: LandingCopy = {
       suchlage: 'Het dronebeeld in het commandovoertuig.',
     },
     beta: 'Bèta',
-    trial: 'in test',
     all: 'Alle projecten',
   },
   blog: {

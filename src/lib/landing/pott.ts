@@ -99,7 +99,7 @@ export const pott: LandingCopy = {
     title: 'Und dann sind da noch die Drohnen.',
     text: [
       'Vor jedem Drohnenflug is Papierkram fällig: Wetter, Risiko, Checklisten. Die Unterlagen lagen bei uns im Fahrzeug, und der Pilot stand oft ’n ganzes Stück weiter wech. Mit der Flugmappe geht dat am Handy, auch ohne Netz.',
-      'An Suchlage bau ich grad noch. Bei ’ner Personensuche soll damit auch der Einsatzleitwagen sehen, wat die Drohne sieht.',
+      'Suchlage is auch schon im Einsatz. Damit sieht bei ’ner Personensuche auch der Einsatzleitwagen, wat die Drohne sieht.',
     ],
     link: 'Ab zur Flugmappe',
     read: 'Warum Papier nich fliegt',
@@ -127,7 +127,6 @@ export const pott: LandingCopy = {
       suchlage: 'Dat Drohnenbild im Einsatzleitwagen.',
     },
     beta: 'Beta',
-    trial: 'am Ausprobieren',
     all: 'Alle Baustellen',
   },
   blog: {

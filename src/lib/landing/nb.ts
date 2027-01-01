@@ -98,7 +98,7 @@ export const nb: LandingCopy = {
     title: 'Og så er det dronene.',
     text: [
       'Før hver droneflyging venter papirarbeidet: vær, risiko, sjekklister. Papirene våre lå i bilen, og piloten sto ofte et godt stykke unna. Med Flugmappe gjør man det på mobilen, også uten nett.',
-      'Suchlage holder jeg fortsatt på med. Når vi leter etter en savnet person, skal også kommandobilen kunne se det dronen ser.',
+      'Suchlage er også allerede i bruk. Når vi leter etter en savnet person, ser også kommandobilen det dronen ser.',
     ],
     link: 'Til Flugmappe',
     read: 'Hvorfor papir ikke flyr',
@@ -126,7 +126,6 @@ export const nb: LandingCopy = {
       suchlage: 'Dronebildet i kommandobilen.',
     },
     beta: 'Beta',
-    trial: 'under utprøving',
     all: 'Alle prosjekter',
   },
   blog: {

@@ -19,7 +19,7 @@ const places: Record<string, readonly number[]> = {
     flugmappe: [LAUNCH_SITE[0] + 110, LAUNCH_SITE[1] + 60],
     suchlage: [560, 190],
 };
-const note: Record<string, string> = {'lifeline-hub': copy.beta, suchlage: copy.trial};
+const note: Record<string, string> = {'lifeline-hub': copy.beta};
 const items = Object.entries(copy.items).map(([id, text]) => {
     const {title, website, app, repo} = projects[id].data;
     const href = website ?? app ?? repoUrl(repo);
