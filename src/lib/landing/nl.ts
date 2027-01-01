@@ -19,7 +19,7 @@ export const nl: LandingCopy = {
     text: [
       'Voordat ik iets aanraad, kijk ik wat er al is en waar het vastloopt. Daarna zoeken we samen uit waar AI echt helpt en wat dat voor de architectuur betekent. Als gewone software genoeg is, zeg ik dat ook.',
       'Bij het bouwen help ik om van de demo iets te maken dat in de praktijk werkt. Met Michael Seel heb ik daarvoor bij INNOQ het thema AI Product Engineering opgezet. We geven er ook workshops over.',
-      'Intern houd ik me er ook mee bezig hoe we onze kennis beter kunnen ontsluiten.',
+      'Intern houd ik me bezig met hoe AI ons helpt om onze kennis bij te houden en terug te vinden.',
     ],
     link: 'AI Product Engineering',
     profile: 'Mijn profiel bij INNOQ',

@@ -19,7 +19,7 @@ export const de = {
     text: [
       'Bevor ich etwas empfehle, schaue ich mir an, was schon da ist und wo es hakt. Dann klären wir zusammen, wo KI wirklich hilft und was das für die Architektur heißt. Wenn normale Software reicht, sage ich das auch.',
       'Beim Bauen helfe ich, aus der Demo etwas zu machen, das im Alltag funktioniert. Mit Michael Seel habe ich dafür bei INNOQ das Thema AI Product Engineering aufgebaut. Wir geben dazu auch Workshops.',
-      'Intern kümmere ich mich außerdem darum, wie wir unser Wissen besser aufbereiten können.',
+      'Intern beschäftige ich mich damit, wie KI uns hilft, unser Wissen zu pflegen und wiederzufinden.',
     ],
     link: 'AI Product Engineering',
     profile: 'Mein Profil bei INNOQ',

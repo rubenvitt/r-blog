@@ -19,7 +19,7 @@ export const fr: LandingCopy = {
     text: [
       'Avant de recommander quoi que ce soit, je regarde ce qui existe déjà et ce qui coince. Ensuite, on voit ensemble où l’IA aide vraiment et ce que cela change pour l’architecture. Si un logiciel classique suffit, je le dis aussi.',
       'Quand on passe à la réalisation, j’aide à faire de la démo quelque chose qui fonctionne au quotidien. Avec Michael Seel, j’ai développé pour cela le sujet AI Product Engineering chez INNOQ. Nous animons aussi des ateliers.',
-      'En interne, je cherche aussi comment mieux mettre en forme nos connaissances.',
+      'En interne, je cherche comment l’IA peut nous aider à entretenir nos connaissances et à les retrouver.',
     ],
     link: 'AI Product Engineering',
     profile: 'Mon profil chez INNOQ',

@@ -19,7 +19,7 @@ export const pott: LandingCopy = {
     text: [
       'Bevor ich wat empfehl, guck ich mir an, wat schon da is und wo et hakt. Dann klären wir zusammen, wo KI echt hilft und wat dat für die Architektur heißt. Wenn normale Software reicht, sach ich dat auch.',
       'Beim Bauen helf ich, aus der Demo wat zu machen, dat im Alltach läuft. Mit Michael Seel hab ich dafür bei INNOQ dat Thema AI Product Engineering aufgebaut. Wir geben da auch Workshops zu.',
-      'Intern kümmer ich mich auch noch drum, wie wir unser Wissen besser aufbereiten können.',
+      'Intern guck ich, wie KI uns hilft, unser Wissen zu pflegen und wiederzufinden.',
     ],
     link: 'AI Product Engineering',
     profile: 'Mein Profil bei INNOQ',

@@ -19,7 +19,7 @@ export const en: LandingCopy = {
     text: [
       'Before I recommend anything, I look at what’s already there and where it gets stuck. Then we work out together where AI really helps and what that means for the architecture. If ordinary software will do, I say so.',
       'When it comes to building, I help turn the demo into something that works day to day. Michael Seel and I set up the topic of AI Product Engineering at INNOQ for this. We run workshops on it too.',
-      'Internally, I also look into how we can make our own knowledge easier to use.',
+      'Internally, I look into how AI can help us maintain our own knowledge and find it again.',
     ],
     link: 'AI Product Engineering',
     profile: 'My INNOQ profile',

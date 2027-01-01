@@ -18,7 +18,7 @@ export const nb: LandingCopy = {
     text: [
       'Før jeg anbefaler noe, ser jeg på hva som allerede finnes og hvor det stopper opp. Så finner vi sammen ut hvor KI virkelig hjelper, og hva det betyr for arkitekturen. Holder det med vanlig programvare, sier jeg det også.',
       'Når det skal bygges, hjelper jeg med å gjøre demoen til noe som fungerer i hverdagen. Sammen med Michael Seel har jeg bygget opp temaet AI Product Engineering i INNOQ for nettopp det. Vi holder også workshoper om det.',
-      'Internt jobber jeg også med hvordan vi kan gjøre vår egen kunnskap lettere å bruke.',
+      'Internt jobber jeg med hvordan KI kan hjelpe oss å holde kunnskapen vår ved like og finne den igjen.',
     ],
     link: 'AI Product Engineering',
     profile: 'Min profil hos INNOQ',
