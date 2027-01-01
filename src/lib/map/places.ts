@@ -3,17 +3,19 @@
 
 export type Point = readonly [number, number];
 
-/** Kapitel in Scrollreihenfolge. Die Position `pos` läuft stufenlos durch diese Liste. */
+/** Stationen in Scrollreihenfolge. Die Position `pos` läuft stufenlos durch diese Liste. Ein Kapitel mit
+ *  `data-span="2"` belegt zwei Stationen: Der Text bleibt stehen, während die Karte weiterläuft. */
 export const SCENES = [
-  'search',
-  'intro',
-  'paper',
-  'evenings',
-  'building',
+  'me',
+  'work',
+  'run',
+  'approval',
+  'volunteer',
   'bereitstand',
   'offline',
   'signs',
-  'work',
+  'drones',
+  'dawn',
 ] as const;
 export type Scene = (typeof SCENES)[number];
 
@@ -25,16 +27,36 @@ export interface Camera {
 }
 
 export const CAMERAS: Record<Scene, Camera> = {
-  search: { x: 560, y: 470, width: 760 },
-  intro: { x: 740, y: 590, width: 860 },
-  paper: { x: 930, y: 720, width: 420 },
-  evenings: { x: 1330, y: 1000, width: 900 },
-  building: { x: 1450, y: 1040, width: 800 },
-  bereitstand: { x: 1480, y: 1060, width: 360 },
+  me: { x: 2470, y: 1010, width: 1150 },
+  work: { x: 2490, y: 1040, width: 720 },
+  run: { x: 2500, y: 1050, width: 700 },
+  approval: { x: 2540, y: 1040, width: 680 },
+  volunteer: { x: 1450, y: 1040, width: 820 },
+  bereitstand: { x: 1490, y: 1060, width: 380 },
   offline: { x: 1940, y: 620, width: 860 },
-  signs: { x: 1900, y: 760, width: 460 },
-  work: { x: 2520, y: 1050, width: 760 },
+  signs: { x: 1860, y: 760, width: 460 },
+  drones: { x: 900, y: 700, width: 560 },
+  dawn: { x: 700, y: 560, width: 900 },
 };
+
+/** Rubens Weg über die Karte, als [Position, x, y]: aus der Stadt zur Unterkunft, in den Einsatz, an den Wald. */
+export const WAY: readonly (readonly [number, number, number])[] = [
+  [1.2, 2420, 1020],
+  [1.9, 2760, 1190],
+  [3.15, 2760, 1190],
+  [3.4, 2240, 1040],
+  [3.52, 2110, 960],
+  [3.66, 1900, 800],
+  [3.78, 1760, 930],
+  [3.9, 1620, 985],
+  [5.15, 1620, 985],
+  [5.5, 1760, 900],
+  [5.85, 1810, 745],
+  [7.15, 1810, 745],
+  [7.45, 1480, 1000],
+  [7.65, 1250, 960],
+  [7.9, 940, 840],
+];
 
 export const OVERVIEW: Camera = { x: 1540, y: 830, width: 2900 };
 

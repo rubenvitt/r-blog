@@ -80,11 +80,11 @@ const de = {
   'footer.more': 'Weitere Links',
   'footer.transparency': 'KI-Transparenz',
   'blog.intro':
-    'Ich schreibe über Softwareentwicklung, Zusammenarbeit und pragmatische Lösungen in komplexen Kontexten – aus Projekten, dem Consulting bei <a href="https://www.innoq.com/de/staff/ruben-vitt/">INNOQ</a> und an der Schnittstelle zum Katastrophenschutz.',
+    'Hier schreibe ich auf, was ich bei der Arbeit an Software lerne. Meistens geht es um KI, oft aus meinem Job bei <a href="https://www.innoq.com/de/staff/ruben-vitt/">INNOQ</a>, und manchmal um die Werkzeuge, die ich für den Katastrophenschutz baue.',
   'blog.empty': 'Noch keine Posts vorhanden.',
   'blog.title': 'rubeen.dev — Blog',
   'blog.description':
-    'Ich schreibe über Softwareentwicklung, Zusammenarbeit und pragmatische Lösungen in komplexen Kontexten – aus Projekten, dem Consulting und an der Schnittstelle zum Katastrophenschutz.',
+    'Hier schreibe ich auf, was ich bei der Arbeit an Software lerne. Meistens geht es um KI, oft aus meinem Job bei INNOQ, und manchmal um die Werkzeuge, die ich für den Katastrophenschutz baue.',
   'post.readingTime': 'min Lesezeit',
   'post.updated': 'Aktualisiert',
   'post.podcastNote': 'Dialog und Stimmen dieser Audio-Fassung sind vollständig KI-generiert.',
@@ -183,11 +183,11 @@ const en: Record<UiKey, string> = {
   'footer.more': 'More links',
   'footer.transparency': 'AI transparency',
   'blog.intro':
-    'I write about software development, collaboration and pragmatic solutions in complex settings – from client projects, my consulting work at <a href="https://www.innoq.com/en/staff/ruben-vitt/">INNOQ</a>, and the place where software meets civil protection.',
+    'This is where I write down what I learn from working on software. Most of it is about AI, often from my job at <a href="https://www.innoq.com/en/staff/ruben-vitt/">INNOQ</a>, and sometimes about the tools I build for civil protection.',
   'blog.empty': 'No posts yet.',
   'blog.title': 'rubeen.dev — Blog',
   'blog.description':
-    'I write about software development, collaboration and pragmatic solutions in complex settings – from projects, consulting, and the place where software meets civil protection.',
+    'This is where I write down what I learn from working on software. Most of it is about AI, often from my job at INNOQ, and sometimes about the tools I build for civil protection.',
   'post.readingTime': 'min read',
   'post.updated': 'Updated',
   'post.podcastNote': 'The dialogue and voices of this audio version are entirely AI-generated.',

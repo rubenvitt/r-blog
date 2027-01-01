@@ -1,7 +1,7 @@
 // Verbindet das Scrollen durch die Geschichte mit der Lagekarte. Der Text steht vollständig im HTML;
 // ohne dieses Skript bleibt die Bühne eine ruhige Fläche.
 import { TacticalMap, css, ramp, type State } from './map';
-import { CAMERAS, OVERVIEW, SCENES, type Camera, type Point } from './places';
+import { CAMERAS, OVERVIEW, SCENES, WAY, type Camera, type Point } from './places';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const isLight = () => !document.documentElement.classList.contains('dark');
@@ -51,18 +51,31 @@ function cameraAt(pos: number): Camera {
   };
 }
 
+/** Wo Ruben gerade auf der Karte steht. */
+function wayAt(pos: number): Point {
+  const next = WAY.findIndex(([at]) => at > pos);
+  if (next === 0) return [WAY[0][1], WAY[0][2]];
+  const [p1, x1, y1] = WAY.at(next)!;
+  if (next === -1) return [x1, y1];
+  const [p0, x0, y0] = WAY[next - 1];
+  const t = (pos - p0) / (p1 - p0);
+  return [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t];
+}
+
 /** Kapitel ohne eigene Bewegung: Dort ruht die Zeichenschleife, bis wieder gescrollt wird. */
-const isStill = (pos: number) => (pos > 2.8 && pos < 5.3) || pos > 5.88;
+const isStill = (pos: number) => pos < 5.3 || (pos > 5.88 && pos < 7.3);
 
 export function startStory(root: HTMLElement) {
   const canvas = root.querySelector('canvas');
   const beats = [...root.querySelectorAll<HTMLElement>('[data-scene]')];
-  if (!canvas || beats.length !== SCENES.length) return;
+  const spans = beats.map((beat) => Number(beat.dataset.span ?? 1));
+  if (!canvas || spans.reduce((a, b) => a + b, 0) !== SCENES.length) return;
 
   const map = new TacticalMap(canvas);
   const header = document.querySelector<HTMLElement>('body > header');
   const markers = readMarkers(root);
   const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')];
+  const me = root.querySelector<HTMLElement>('[data-me]');
   const heading = root.querySelector('h1');
   let headingTop = 0;
   let skip = false;
@@ -77,13 +90,16 @@ export function startStory(root: HTMLElement) {
     map.resize();
     const vh = innerHeight;
     headingTop = heading ? heading.getBoundingClientRect().top + scrollY : vh / 2;
+    let scene = 0;
     knots = beats.flatMap((beat, i): [number, number][] => {
       const top = beat.getBoundingClientRect().top + scrollY;
       const start = i === 0 ? 0 : top;
       const end = Math.max(start, top + beat.offsetHeight - vh);
+      const first = scene;
+      scene += spans[i];
       return [
-        [start, i],
-        [end, i === beats.length - 1 ? i + 1 : i],
+        [start, first],
+        [end, scene - 1],
       ];
     });
   };
@@ -91,7 +107,7 @@ export function startStory(root: HTMLElement) {
   const target = () => {
     const y = scrollY;
     const k = knots.findIndex(([at]) => at > y);
-    if (k === -1) return SCENES.length;
+    if (k === -1) return SCENES.length - 1;
     if (k === 0) return 0;
     const [y0, p0] = knots[k - 1];
     const [y1, p1] = knots[k];
@@ -101,7 +117,7 @@ export function startStory(root: HTMLElement) {
   const render = () => {
     const pos = shown;
     const { width, height } = canvas.getBoundingClientRect();
-    const day = isLight() ? ramp(pos, 7.3, 7.8) : 0;
+    const day = isLight() ? 1 - ramp(pos, 3.25, 3.8) + ramp(pos, 8.55, 8.95) : 0;
     // Schmal steht die Überschrift des Einstiegs unter der Karte. Wie viel Platz darüber bleibt,
     // hängt von Sprache und Gerät ab.
     const opening = 1 - ramp(pos, 0, 0.6);
@@ -118,6 +134,11 @@ export function startStory(root: HTMLElement) {
     };
     map.draw(state);
     placeMarkers(map, state, markers);
+    if (me) {
+      const [x, y] = map.project(state, wayAt(pos));
+      me.style.opacity = '1';
+      me.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${wide.matches ? 1 + opening * 0.4 : 1})`;
+    }
     root.style.setProperty('--ground', css(map.palette(state).ground));
     const night = day < 0.5;
     root.classList.toggle('dark', night);
@@ -131,9 +152,8 @@ export function startStory(root: HTMLElement) {
     last = now;
     const goal = target();
     if (reducedMotion.matches) {
-      // Ohne Bewegung: keine Kamerafahrt, die Karte wechselt mit dem Kapitel. Der letzte
-      // Abschnitt zeigt den fertigen Agentenlauf.
-      const still = goal > SCENES.length - 1.5 ? SCENES.length : Math.round(goal);
+      // Ohne Bewegung: keine Kamerafahrt, die Karte wechselt mit dem Kapitel.
+      const still = Math.round(goal);
       time = 34;
       if (still !== shown) {
         shown = still;

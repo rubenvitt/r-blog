@@ -242,9 +242,9 @@ export class TacticalMap {
     return [z.centerX + (x - z.camera.x) * s, z.centerY + (y - z.camera.y) * s];
   }
 
-  /** Farben für Nacht und Tag; der Einstieg beginnt in der Dämmerung. */
+  /** Farben für Tag und Nacht; der Feierabend beginnt in der Dämmerung. */
   palette(z: State): Palette {
-    const evening = z.overview ? NIGHT : lerpPalette(DUSK, NIGHT, ramp(z.pos, 0.15, 0.95));
+    const evening = z.overview ? NIGHT : lerpPalette(DUSK, NIGHT, ramp(z.pos, 4.3, 5.6));
     return lerpPalette(evening, DAY, z.day);
   }
 
@@ -322,7 +322,7 @@ export class TacticalMap {
 
   /** Drohne im Suchgebiet. Im Lichtkegel ist das Gelände heller als ringsum. */
   private drawSearch(z: State, p: Palette, s: number, px: number) {
-    const alpha = 1 - ramp(z.pos, 1.9, 2.6);
+    const alpha = ramp(z.pos, 7.3, 7.9);
     if (alpha <= 0) return;
     const { ctx } = this;
     const progress = 0.24 + ((z.time / 70) % 1) * 0.76;
@@ -364,7 +364,7 @@ export class TacticalMap {
     this.drawFlight(z, p, px, alpha, progress);
 
     // Das Bild soll in den Einsatzleitwagen.
-    const link = ramp(z.pos, 0.45, 0.95) * alpha;
+    const link = ramp(z.pos, 8.2, 8.6);
     if (link > 0) {
       const target: Point = [
         lerp(dx, COMMAND_VEHICLE[0], link),
@@ -410,7 +410,7 @@ export class TacticalMap {
 
   /** Höhenwind über dem Startplatz und der Weg zwischen Fluggerät und Fahrzeug. */
   private drawWind(z: State, p: Palette, px: number) {
-    const alpha = ramp(z.pos, 1.4, 1.9) * (1 - ramp(z.pos, 2.35, 2.8));
+    const alpha = ramp(z.pos, 7.5, 8) * (1 - ramp(z.pos, 8.15, 8.5));
     if (alpha <= 0) return;
     const { ctx } = this;
     ctx.save();
@@ -457,10 +457,9 @@ export class TacticalMap {
   }
 
   private drawNineApps(z: State, p: Palette, px: number) {
-    const alpha = ramp(z.pos, 2.3, 2.6) * (1 - ramp(z.pos, 5.5, 5.9));
+    const alpha = ramp(z.pos, 3.4, 3.7) * (1 - ramp(z.pos, 5.5, 5.9));
     if (alpha <= 0) return;
-    const count =
-      z.pos < 3.3 ? 3 * clamp((z.pos - 2.35) / 0.6) : 3 + 6 * clamp((z.pos - 3.3) / 0.6);
+    const count = 9 * clamp((z.pos - 3.5) / 0.48);
     this.drawApps(p, px, ramp(z.pos, 4.25, 4.95), count, alpha);
   }
 
@@ -583,8 +582,8 @@ export class TacticalMap {
   }
 }
 
-/** Der Lauf beginnt mit der Ankunft in der Stadt und endet mit dem letzten Kapitel. */
-const runProgress = (pos: number) => clamp((pos - 7.75) / 1.05);
+/** Der Lauf gehört zum Kapitel `run` und ist an dessen Ende durch. */
+const runProgress = (pos: number) => clamp(pos - 1.9);
 
 /** Anteil des Laufs, ab dem Station i erreicht ist. */
 const CHECKPOINT_PROGRESS = (() => {

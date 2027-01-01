@@ -1,72 +1,77 @@
 import type { LandingCopy } from './de';
 
 export const sv: LandingCopy = {
-  title: 'Ruben Vitt: pålitliga AI-system och programvara för ideella',
+  title: 'Ruben Vitt: AI i produkter och programvara för ideella',
   description:
-    'Jag är Ruben, konsult på INNOQ och frivillig i civilskyddet. Här handlar det om AI i produkter, om Lifeline Hub, Bereitstand och einsatzzeichen, och om när man kan lita på programvara.',
+    'Jag är Ruben, konsult på INNOQ och frivillig i civilskyddet. Här hittar du mitt arbete med AI i produkter, mina projekt och min blogg.',
   aiNote:
     'Texten på den här sidan är skapad med generativ AI och översatt från det tyska originalet.',
-  search: {
-    title: 'Någon är försvunnen. Det börjar mörkna.',
-    lead: 'Tänk dig ett sök efter en försvunnen person. En drönare hovrar över skogen. I ledningsfordonet vill insatsledningen se det som drönaren ser.',
+  me: {
+    title: 'Hej, jag heter Ruben.',
+    lead: 'Jag är konsult på INNOQ och hjälper team att bygga in AI i sin programvara så att det går att lita på den. På fritiden är jag frivillig i civilskyddet och bygger den programvara som vi saknade där.',
     jump: 'Direkt till',
-    work: ['Jobbet', 'AI som går att lita på'],
-    projects: ['Projekt', 'Lifeline Hub, Bereitstand, einsatzzeichen'],
-    blog: ['Blogg', 'Vad som gick bra och vad som inte gjorde det'],
+    work: ['Jobbet', 'AI i produkter, workshoppar, föredrag'],
+    projects: ['Projekt', 'Lifeline Hub, Bereitstand, einsatzzeichen med flera'],
+    blog: ['Blogg', 'Det jag lär mig av båda'],
   },
-  intro: {
-    title: 'Jag är Ruben.',
+  work: {
+    title: 'På jobbet handlar det om AI som håller i vardagen.',
     text: [
-      'Jag är programvaruutvecklare och frivillig i civilskyddet. För att drönarens bild ska nå ledningsfordonet bygger jag Suchlage på fritiden. Det testas fortfarande.',
-      'På INNOQ ger jag råd till team som tar in AI i sina produkter. Det låter långt från skogen. Frågan bakom är densamma: går det att lita på?',
+      'En demo med en språkmodell går snabbt att bygga. Det jobbiga kommer sedan, när riktiga människor använder den och svaren ska stämma varje gång. Det är den delen jag hjälper till med.',
+      'På INNOQ har jag tillsammans med Michael Seel byggt upp ämnet AI Product Engineering för just det. Vi håller också workshoppar.',
     ],
-    link: 'Se Suchlage',
+    link: 'AI Product Engineering',
+    profile: 'Min profil på INNOQ',
   },
-  paper: {
-    title: 'Papper flyger inte.',
-    text: [
-      'Inför varje drönarflygning ska det dokumenteras: väder, risk, checklistor. Pappren låg i fordonet, medan flygningen ofta skedde tiotals meter bort. Och papper räknar inte ut hur hårt det blåser på 120 meters höjd.',
-      'Det blev Flugmappe. Den ryms i mobilen, räknar åt dig och fungerar även utan nät.',
-    ],
-    link: 'Öppna Flugmappe',
-    read: 'Historien bakom',
+  talks: {
+    title: 'Här kan du träffa mig',
+    all: 'Alla föredrag',
+    with: 'med',
   },
-  evenings: {
-    title: 'Tre kvällar, tre verktyg.',
+  run: {
+    title: 'Så här bygger jag det.',
     text: [
-      'Flugmappe, anonym återkoppling efter övningskvällen, fildelning. AI skrev koden, jag beskrev vad som skulle komma ut. Alla tre togs i drift.',
+      'Modellen får föreslå vad som ska hända härnäst. Om det verkligen händer avgör koden runt omkring, och en människa när det är känsligt. För mig hör de här fem sakerna dit:',
     ],
-    read: 'Läs Tre kvällar, tre verktyg',
+    steps: [
+      ['Kontrakt', 'Prompt, schema, modell, verktyg och evals får en gemensam version.'],
+      ['Modell', 'Den kommer med förslag. Koden styr flödet.'],
+      ['Verktyg', 'Vad ett verktyg får göra står i koden, inte i prompten.'],
+      ['Evals', 'De körs i CI vid varje ändring.'],
+      ['Godkännande', 'Vid känsliga åtgärder väntar systemet på en människa.'],
+    ],
+    read: 'Vad som står i ett sådant kontrakt',
   },
-  building: {
-    title: 'Att bygga var den lätta delen.',
+  volunteer: {
+    title: 'Efter jobbet är jag med i civilskyddet.',
     text: [
-      'Ett halvår senare snurrade nio små appar. Var och en med egen databas, egen pipeline och egen säkerhetskopia. Eller ingen alls.',
-      'Sedan hängde sig nedladdningarna, och hälsokontrollen lyste grönt hela tiden. Den kollade om appen svarade. Ingen hade frågat om den kunde göra det man öppnar den för.',
+      'Där är jag frivillig i gruppen för information och kommunikation. För mycket av det vi behövde fanns inget som passade, eller så var det för dyrt. Så jag började bygga det själv på kvällarna, med AI.',
+      'Till slut var nio små appar i drift, och jag fick ta hand om alla nio. I en av dem avbröts nedladdningarna medan övervakningen glatt visade grönt. Då förstod jag att jag måste göra på ett annat sätt.',
     ],
-    read: 'Vad driften lärde mig',
+    first: 'Tre kvällar, tre verktyg',
+    later: 'Vad driften har lärt mig',
   },
   bereitstand: {
-    title: 'Nio blev en.',
+    title: 'De nio apparna blev Bereitstand.',
     text: [
-      'Bereitstand är en webbsvit för vardagen i en frivilligenhet: material, fordon, utrustning, övningskvällar. En inloggning och ett gränssnitt för tiden före och efter insatsen.',
+      'Materiel, fordon, utrustning och övningskvällar finns nu i en och samma applikation, och man loggar bara in en gång. Bereitstand är till för allt som en frivilligenhet har att göra före och efter en insats.',
     ],
     link: 'Till Bereitstand',
-    shot: 'Gränssnittet i Bereitstand',
+    shot: 'Bereitstands gränssnitt',
   },
   offline: {
-    title: 'Och när nätet försvinner?',
+    title: 'Under insatsen finns Lifeline Hub.',
     text: [
-      'Under en insats får inget hänga på om det finns täckning. Lifeline Hub är ledningsstöd i en enda fil. Läge, resurser och insatsdagbok körs i ledningsfordonet, utan internet.',
-      'Sedan december 2026 finns en första beta för instruerade testare.',
+      'I ledningsfordonet kan jag inte räkna med internet. Därför är Lifeline Hub en enda fil som man kopierar till datorn och startar. Lägeskartan, översikten över enheter och insatsdagboken fungerar då även utan nät.',
+      'Sedan december 2026 finns en beta för testare som har fått en genomgång.',
     ],
     link: 'Till Lifeline Hub',
-    shot: 'Gränssnittet i Lifeline Hub',
+    shot: 'Lifeline Hubs gränssnitt',
   },
   signs: {
-    title: 'Tecken som alla läser likadant.',
+    title: 'Här kan du bygga egna taktiska tecken.',
     text: [
-      'På en lägeskarta betyder varje tecken något: vem som är där, med vad och varför. einsatzzeichen sätter ihop de tyska taktiska tecknen efter regler i stället för att samla bilder. Bygg ett eget, så hamnar det på kartan.',
+      'Tysk räddningstjänst använder dem på sina lägeskartor. Oftast finns de som samlingar av färdiga bilder, och då saknas just den kombination man behöver. einsatzzeichen sätter ihop dem utifrån en beskrivning. Prova, ditt tecken hamnar på kartan.',
     ],
     link: 'Till einsatzzeichen',
     who: 'Vem',
@@ -90,55 +95,48 @@ export const sv: LandingCopy = {
       recovery: 'Räddning',
     },
   },
-  work: {
-    title: 'Samma fråga på jobbet.',
+  drones: {
+    title: 'Och så har vi drönarna.',
     text: [
-      'Även en AI-funktion kan visa grönt överallt och ändå göra fel. På INNOQ har jag tillsammans med Michael Seel byggt upp ämnet AI Product Engineering: AI lämnar chattfönstret och blir en del av produktlogiken.',
+      'Före varje drönarflygning väntar pappersarbete: väder, risk, checklistor. Våra papper låg i fordonet och piloten stod ofta en bra bit därifrån. Med Flugmappe gör man det i mobilen, även utan nät.',
+      'Suchlage håller jag fortfarande på med. När vi söker efter en försvunnen person ska även ledningsfordonet kunna se det som drönaren ser.',
     ],
-    steps: [
-      [
-        'Kontrakt',
-        'Prompt, schema, modell, verktyg och evalset hör ihop och får en gemensam version.',
-      ],
-      ['Modell', 'Den föreslår. Koden behåller kontrollen över flödet.'],
-      ['Verktyg', 'De får bara göra det koden tillåter.'],
-      ['Evals', 'De körs i CI, vid varje ändring.'],
-      ['Godkännande', 'Där det blir känsligt bestämmer en människa.'],
-    ],
-    link: 'AI Product Engineering',
-    profile: 'Min profil på INNOQ',
+    link: 'Till Flugmappe',
+    read: 'Varför papper inte flyger',
+    suchlage: 'Suchlage på GitHub',
   },
   labs: {
-    title: 'Mät i stället för att tro.',
-    text: 'Små experiment och demor kring frågor jag möter i projekt. Källkoden är öppen varje gång.',
+    title: 'Att prova på',
+    text: 'När en fråga från ett projekt inte släpper taget om mig bygger jag något litet kring den. Koden till alla går att titta på.',
     items: {
       'grader-lab': 'Vilken eval-grader hittar vilket fel?',
-      'refund-agent': 'Skedde rätt verktygsanrop på riktigt?',
+      'refund-agent': 'Anropade agenten verkligen rätt verktyg?',
       'memory-lab': 'Vad blir kvar när någon raderar chatten?',
-      'multi-turn-lab': 'Plockar en agent fram inaktuella önskemål?',
+      'multi-turn-lab': 'Gräver en agent fram gamla önskemål igen?',
       'cefr-loop': 'När är en text enkel nog?',
       'plan-from-issue': 'Hur blir ett issue till en plan?',
     },
   },
-  stage: { title: 'På scen', all: 'Alla föredrag', with: 'med' },
-  written: 'Skrivet på INNOQ',
   projects: {
-    title: 'En karta, fem projekt.',
+    title: 'Mina projekt',
     items: {
-      'lifeline-hub': 'Leder den pågående insatsen, även utan internet.',
-      bereitstand: 'Bär enhetens vardag, före och efter insatsen.',
-      einsatzzeichen: 'Taktiska tecken efter regler, som bibliotek och byggsats.',
-      flugmappe: 'Checklistor, väder och risk för drönarflygningar.',
-      suchlage: 'Tar drönarens bild till ledningsfordonet.',
+      'lifeline-hub': 'För insatsledningen medan insatsen pågår. Även utan internet.',
+      bereitstand: 'För allt som en enhet har att göra före och efter insatsen.',
+      einsatzzeichen: 'Taktiska tecken att sätta ihop själv, även som bibliotek.',
+      flugmappe: 'Checklistor, väder och riskbedömning för drönarflygningar.',
+      suchlage: 'Drönarbilden i ledningsfordonet.',
     },
     beta: 'Beta',
     trial: 'testas',
     all: 'Alla projekt',
   },
-  blog: { title: 'Senast skrivet', all: 'Till bloggen' },
+  blog: {
+    title: 'Senast skrivet',
+    all: 'Till bloggen',
+  },
   contact: {
-    title: 'Skriv till mig.',
-    text: 'Om AI i produkter, om programvara för ideella eller om du vill prova något av det här.',
+    title: 'Skriv gärna till mig.',
+    text: 'Oavsett om du vill bygga in AI i din produkt, behöver programvara för ideella eller bara har en fråga.',
     about: 'Mer om mig',
   },
 };

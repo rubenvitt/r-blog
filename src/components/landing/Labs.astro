@@ -1,21 +1,16 @@
 ---
-// Beruf, zweiter Teil: Labs, Bühne und Artikel. Steht im normalen Seitenlicht unter der Geschichte.
+// Labs: kleine Experimente aus dem Beruf. Steht im normalen Seitenlicht unter der Geschichte.
 import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
 import type { LandingCopy } from '../../lib/landing';
 import type { Locale } from '../../lib/i18n';
-import { isoDate, repoUrl, type Project } from '../../lib/projects';
-import type { Talk } from '../../lib/talks';
-import LandingLink from './LandingLink.astro';
+import { repoUrl, type Project } from '../../lib/projects';
 
 interface Props {
     copy: LandingCopy;
     locale: Locale;
     projects: Record<string, Project>;
-    talks: Talk[];
-    articles: CollectionEntry<'extern'>[];
 }
-const {copy, locale, projects, talks, articles} = Astro.props;
+const {copy, locale, projects} = Astro.props;
 const isGerman = locale === 'de';
 const labs = Object.entries(copy.labs.items).map(([id, question]) => {
     const {data} = projects[id];
@@ -46,35 +41,6 @@ const labs = Object.entries(copy.labs.items).map(([id, question]) => {
             </li>
         ))}
     </ul>
-
-    <div class="lists">
-        {talks.length > 0 && (
-            <div>
-                <h2>{copy.stage.title}</h2>
-                <ul>
-                    {talks.map(({data}) => (
-                        <li>
-                            <time datetime={isoDate(data.date)}>{isoDate(data.date)}</time>
-                            <a href={data.url ?? data.eventUrl ?? '/talks'} lang="de">{data.title}</a>
-                            <p>{data.event}, {data.location}{data.coSpeakers.length > 0 && `, ${copy.stage.with} ${data.coSpeakers.join(', ')}`}</p>
-                        </li>
-                    ))}
-                </ul>
-                <LandingLink href="/talks" variant="quiet" hreflang={isGerman ? undefined : 'de'}>{copy.stage.all}</LandingLink>
-            </div>
-        )}
-        <div>
-            <h2>{copy.written}</h2>
-            <ul>
-                {articles.map(({data}) => (
-                    <li>
-                        <time datetime={isoDate(data.date)}>{isoDate(data.date)}</time>
-                        <a href={data.url} lang={data.language}>{data.title}</a>
-                    </li>
-                ))}
-            </ul>
-        </div>
-    </div>
 </section>
 
 <style>
@@ -149,49 +115,6 @@ const labs = Object.entries(copy.labs.items).map(([id, question]) => {
     }
     .name {
         margin-top: 0.375rem;
-        color: var(--color-text-secondary);
-    }
-    .lists {
-        display: grid;
-        gap: 4rem clamp(2rem, 6vw, 6rem);
-        margin-top: clamp(4rem, 9vw, 7rem);
-        padding-inline: var(--gutter);
-    }
-    @media (min-width: 900px) {
-        .lists {
-            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-        }
-    }
-    .lists h2 {
-        margin-bottom: 1.5rem;
-        font-size: clamp(1.75rem, 3vw, 2.5rem);
-    }
-    .lists ul {
-        margin-bottom: 1rem;
-    }
-    .lists li {
-        padding: 1.125rem 0;
-        border-top: 1px solid var(--color-border);
-    }
-    .lists time {
-        display: block;
-        font-family: var(--font-mono);
-        font-size: 0.875rem;
-        color: var(--color-text-secondary);
-    }
-    .lists li a {
-        font-size: 1.1875rem;
-        font-weight: 650;
-        line-height: 1.35;
-        text-decoration: none;
-    }
-    .lists li a:hover {
-        color: var(--color-accent);
-        text-decoration: underline;
-        text-underline-offset: 4px;
-    }
-    .lists li p {
-        margin-top: 0.25rem;
         color: var(--color-text-secondary);
     }
 </style>

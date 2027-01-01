@@ -1,72 +1,77 @@
 import type { LandingCopy } from './de';
 
 export const pott: LandingCopy = {
-  title: 'Ruben Vitt: KI, die wat taugt, und Software fürs Ehrenamt',
+  title: 'Ruben Vitt: KI im Produkt und Software fürs Ehrenamt',
   description:
-    'Tach, ich bin Ruben, Consultant bei INNOQ und im Katastrophenschutz unterwegs. Hier geht et um KI in Produkten, um Lifeline Hub, Bereitstand und einsatzzeichen und darum, wann man sich auf Software verlassen kann.',
+    'Tach, ich bin Ruben, Consultant bei INNOQ und ehrenamtlich im Katastrophenschutz. Hier findse meine Arbeit mit KI in Produkten, meine Baustellen und mein Blog.',
   aiNote:
     'Den Text auf der Startseite hat ’ne generative KI gemacht und ausm Hochdeutschen übersetzt.',
-  search: {
-    title: 'Da wird einer vermisst. Und et wird langsam duster.',
-    lead: 'Stell dir ma ’ne Personensuche vor. Überm Wald steht ’ne Drohne. Im Einsatzleitwagen will die Einsatzleitung sehen, wat die Drohne sieht.',
+  me: {
+    title: 'Tach, ich bin der Ruben.',
+    lead: 'Ich bin Consultant bei INNOQ und helf Teams, KI so in ihre Software reinzubauen, dat man sich drauf verlassen kann. Nach Feierabend bin ich im Katastrophenschutz und bau die Software, die uns da gefehlt hat.',
     jump: 'Direkt nach',
-    work: ['Maloche', 'KI, auf die man sich verlassen kann'],
-    projects: ['Baustellen', 'Lifeline Hub, Bereitstand, einsatzzeichen'],
-    blog: ['Blog', 'Wat gut lief und wat nich'],
+    work: ['Maloche', 'KI im Produkt, Workshops, Vorträge'],
+    projects: ['Baustellen', 'Lifeline Hub, Bereitstand, einsatzzeichen und noch wat'],
+    blog: ['Blog', 'Wat ich bei beidem lern'],
   },
-  intro: {
-    title: 'Ich bin dat Ruben.',
+  work: {
+    title: 'Auf Maloche geht et mir um KI, die im Alltach läuft.',
     text: [
-      'Ich mach Software und bin im Katastrophenschutz. Damit dat Bild vonne Drohne auch im Einsatzleitwagen ankommt, bau ich nach Feierabend an Suchlage. Dat is noch am Ausprobieren.',
-      'Auf Maloche berat ich bei INNOQ Teams, die KI in ihre Produkte packen. Klingt weit wech vom Wald, is aber dieselbe Frage: Kann man sich da drauf verlassen?',
+      'So ’ne Demo mit ’nem Sprachmodell hasse schnell gebaut. Anstrengend wird et danach, wenn echte Leute damit arbeiten und die Antworten jedes Ma stimmen sollen. Da helf ich bei.',
+      'Mit Michael Seel hab ich dafür bei INNOQ dat Thema AI Product Engineering aufgebaut. Workshops machen wir da auch zu.',
     ],
-    link: 'Suchlage ankucken',
+    link: 'AI Product Engineering',
+    profile: 'Mein Profil bei INNOQ',
   },
-  paper: {
-    title: 'Papier fliecht nich.',
-    text: [
-      'Vor jedem Drohnenflug musse aufschreiben: Wetter, Risiko, Checklisten. Der Papierkram lach im Auto, geflogen wurd oft zich Meter weiter. Und Papier rechnet dir nich aus, wie dat auf 120 Meter Höhe bläst.',
-      'Da is die Flugmappe draus geworden. Die steckt im Handy, rechnet mit und läuft auch ohne Netz.',
-    ],
-    link: 'Flugmappe aufmachen',
-    read: 'Die Geschichte dazu',
+  talks: {
+    title: 'Hier kannze mich treffen',
+    all: 'Alle Talks',
+    with: 'mit',
   },
-  evenings: {
-    title: 'Drei Abende, drei Tools.',
+  run: {
+    title: 'So bau ich dat.',
     text: [
-      'Flugmappe, anonymet Feedback nachm Dienstabend, Dateien rüberschieben. Den Code hat die KI geschrieben, ich hab gesacht, wat am Ende rauskommen soll. Alle drei sind in Betrieb gegangen.',
+      'Dat Modell darf vorschlagen, wat als Nächstes passiert. Ob et echt passiert, entscheidet der Code drumrum, und wenn et heikel wird, ’n Mensch. Die fünf Sachen gehören für mich dazu:',
     ],
-    read: 'Drei Abende, drei Tools lesen',
+    steps: [
+      ['Vertrach', 'Prompt, Schema, Modell, Tools und Evals kriegen zusammen eine Version.'],
+      ['Modell', 'Dat macht Vorschläge. Den Ablauf steuert der Code.'],
+      ['Tools', 'Wat ’n Tool darf, steht im Code und nich im Prompt.'],
+      ['Evals', 'Die laufen bei jeder Änderung inne CI mit.'],
+      ['Freigabe', 'Wenn et heikel is, wartet dat System auf ’n Mensch.'],
+    ],
+    read: 'Wat in so ’nem Vertrach drinsteht',
   },
-  building: {
-    title: 'Bauen war dat Leichte.',
+  volunteer: {
+    title: 'Nach Feierabend bin ich im Katastrophenschutz.',
     text: [
-      '’n halbet Jahr später liefen neun kleine Apps. Jede mit eigener Datenbank, eigener Pipeline und eigenem Backup. Oder eben keinem.',
-      'Dann hingen die Downloads, und der Health-Check stand die ganze Zeit auf Grün. Der hat gekuckt, ob die App antwortet. Ob se dat kann, wofür man se aufmacht, hat den keiner gefracht.',
+      'Da bin ich ehrenamtlich inne Fachgruppe Information und Kommunikation. Für vieles, wat wir gebraucht hätten, gab et nix Passendes oder et war zu teuer. Also hab ich abends angefangen, dat mit KI selber zu bauen.',
+      'Irgendwann liefen neun kleine Apps, und ich durfte mich um alle neune kümmern. Bei einer sind die Downloads abgebrochen, und die Überwachung hat brav weiter Grün gezeigt. Da war klar, dat ich dat anders machen muss.',
     ],
-    read: 'Wat der Betrieb mir beigebracht hat',
+    first: 'Drei Abende, drei Tools',
+    later: 'Wat ich im Betrieb gelernt hab',
   },
   bereitstand: {
-    title: 'Aus neun mach eine.',
+    title: 'Aus die neun Apps is Bereitstand geworden.',
     text: [
-      'Bereitstand is ’ne Web-Suite für den Alltach vonne Bereitschaft: Material, Fahrzeuge, Geräte, Dienstabende. Einmal anmelden, eine Oberfläche, für die Zeit vorm und nachm Einsatz.',
+      'Material, Fahrzeuge, Geräte und Dienstabende liegen jetz in einer Anwendung, und anmelden musse dich nur noch einma. Bereitstand is für alles, wat ’ne Bereitschaft vorm und nachm Einsatz zu tun hat.',
     ],
     link: 'Ab nach Bereitstand',
-    shot: 'So sieht Bereitstand aus',
+    shot: 'Oberfläche von Bereitstand',
   },
   offline: {
-    title: 'Und wenn dat Netz wech is?',
+    title: 'Im Einsatz hilft Lifeline Hub.',
     text: [
-      'Im Einsatz darf nix da dran hängen, ob grad Empfang is. Lifeline Hub is Führungsunterstützung in einer einzigen Datei. Lage, Kräfte und Einsatztagebuch laufen im Einsatzleitwagen, ganz ohne Internet.',
-      'Seit Dezember 2026 gibbet ’ne erste Beta für eingewiesene Tester.',
+      'Im Einsatzleitwagen kann ich nich mit Internet rechnen. Deswegen is Lifeline Hub eine einzige Datei, die kopierse aufn Rechner und startest se. Lagekarte, Kräfteübersicht und Einsatztagebuch laufen dann auch ohne Netz.',
+      'Seit Dezember 2026 gibbet ’ne Beta für eingewiesene Testerinnen und Tester.',
     ],
     link: 'Ab nach Lifeline Hub',
-    shot: 'So sieht Lifeline Hub aus',
+    shot: 'Oberfläche von Lifeline Hub',
   },
   signs: {
-    title: 'Zeichen, die jeder gleich liest.',
+    title: 'Taktische Zeichen kannze dir hier selber bauen.',
     text: [
-      'Auf soner Lagekarte heißt jedet Zeichen wat: wer da is, womit und wofür. einsatzzeichen baut die nach Regeln zusammen, statt Bildkes zu sammeln. Mach dir eins, dat landet auf der Karte.',
+      'Meistens gibbet die als Sammlung fertiger Bilder, und dann fehlt genau die Kombination, die de grad brauchst. einsatzzeichen baut se aus ’ner Beschreibung zusammen. Probier ma, dein Zeichen landet auffe Karte.',
     ],
     link: 'Ab nach einsatzzeichen',
     who: 'Wer',
@@ -90,55 +95,48 @@ export const pott: LandingCopy = {
       recovery: 'Bergung',
     },
   },
-  work: {
-    title: 'Auf Maloche dieselbe Frage.',
+  drones: {
+    title: 'Und dann sind da noch die Drohnen.',
     text: [
-      'Auch ’n KI-Feature kann überall Grün melden und trotzdem Mist bauen. Bei INNOQ hab ich mit Michael Seel dat Thema AI Product Engineering aufgebaut: KI kommt raus ausm Chatfenster und rein inne Produktlogik.',
+      'Vor jedem Drohnenflug is Papierkram fällig: Wetter, Risiko, Checklisten. Die Unterlagen lagen bei uns im Fahrzeug, und der Pilot stand oft ’n ganzes Stück weiter wech. Mit der Flugmappe geht dat am Handy, auch ohne Netz.',
+      'An Suchlage bau ich grad noch. Bei ’ner Personensuche soll damit auch der Einsatzleitwagen sehen, wat die Drohne sieht.',
     ],
-    steps: [
-      [
-        'Vertrach',
-        'Prompt, Schema, Modell, Tools und Eval-Set gehören zusammen und kriegen eine Version.',
-      ],
-      ['Modell', 'Dat schlächt vor. Den Ablauf behält der Code.'],
-      ['Tools', 'Die dürfen nur, wat der Code erlaubt.'],
-      ['Evals', 'Die laufen inne CI, bei jeder Änderung.'],
-      ['Freigabe', 'Wo et heikel wird, sacht ’n Mensch wat Sache is.'],
-    ],
-    link: 'AI Product Engineering',
-    profile: 'Mein Profil bei INNOQ',
+    link: 'Ab zur Flugmappe',
+    read: 'Warum Papier nich fliegt',
+    suchlage: 'Suchlage auf GitHub',
   },
   labs: {
-    title: 'Nachmessen statt glauben.',
-    text: 'Kleine Experimente und Demos zu Fragen, die mir auf Maloche übern Weg laufen. Der Quellcode is immer offen.',
+    title: 'Zum Ausprobieren',
+    text: 'Wenn mich ’ne Frage aus ’nem Projekt nich in Ruhe lässt, bau ich wat Kleines dazu. Den Code kannze dir bei allen angucken.',
     items: {
       'grader-lab': 'Welcher Eval-Grader findet welchen Bock?',
-      'refund-agent': 'Is der richtige Tool-Call echt passiert?',
+      'refund-agent': 'Hat der Agent echt dat richtige Tool aufgerufen?',
       'memory-lab': 'Wat bleibt übrich, wenn einer den Chat löscht?',
       'multi-turn-lab': 'Kramt ’n Agent alte Wünsche wieder raus?',
       'cefr-loop': 'Wann is ’n Text einfach genuch?',
       'plan-from-issue': 'Wie wird ausm Issue ’n Plan?',
     },
   },
-  stage: { title: 'Auffe Bühne', all: 'Alle Talks', with: 'mit' },
-  written: 'Bei INNOQ geschrieben',
   projects: {
-    title: 'Eine Karte, fünf Baustellen.',
+    title: 'Meine Baustellen',
     items: {
-      'lifeline-hub': 'Führt den laufenden Einsatz, auch ohne Internet.',
-      bereitstand: 'Hält den Alltach vonne Bereitschaft am Laufen, vorm und nachm Einsatz.',
-      einsatzzeichen: 'Taktische Zeichen nach Regeln, als Bibliothek und Baukasten.',
-      flugmappe: 'Checklisten, Wetter und Risiko für Drohnenflüge.',
-      suchlage: 'Bringt dat Bild vonne Drohne in den Einsatzleitwagen.',
+      'lifeline-hub': 'Für die Einsatzleitung, solang der Einsatz läuft. Auch ohne Internet.',
+      bereitstand: 'Für alles, wat ’ne Bereitschaft vorm und nachm Einsatz zu tun hat.',
+      einsatzzeichen: 'Taktische Zeichen zum Zusammenbauen, auch als Bibliothek.',
+      flugmappe: 'Checklisten, Wetter und Risikobewertung für Drohnenflüge.',
+      suchlage: 'Dat Drohnenbild im Einsatzleitwagen.',
     },
     beta: 'Beta',
     trial: 'am Ausprobieren',
     all: 'Alle Baustellen',
   },
-  blog: { title: 'Frisch geschrieben', all: 'Ab zum Blog' },
+  blog: {
+    title: 'Frisch geschrieben',
+    all: 'Ab zum Blog',
+  },
   contact: {
-    title: 'Schreib ma.',
-    text: 'Zu KI im Produkt, zu Software im Ehrenamt oder wenne wat davon ausprobieren willst.',
+    title: 'Schreib mir ruhich.',
+    text: 'Ob de KI in dein Produkt bauen willst, Software fürs Ehrenamt suchst oder einfach ’ne Frage hast.',
     about: 'Mehr über mich',
   },
 };

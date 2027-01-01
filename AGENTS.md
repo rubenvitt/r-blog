@@ -41,7 +41,7 @@ Zweite Collection `projects` in `src/content/projects/`, eine Markdown-Datei pro
 
 ### Artikel an anderer Stelle
 
-Dritte Collection `extern` in `src/content/extern/` (nur Frontmatter, Link nach außen, z. B. INNOQ-Blog). Die Blog-Seite `/blog` mischt sie unter die Posts (`PostCard` mit `external`), die Startseite zeigt die drei neuesten von INNOQ, Projektseiten zeigen sie, wenn ihr Slug in `projects` steht. `language: en` markiert englische Originale.
+Dritte Collection `extern` in `src/content/extern/` (nur Frontmatter, Link nach außen, z. B. INNOQ-Blog). Die Blog-Seite `/blog` mischt sie unter die Posts (`PostCard` mit `external`), die Startseite zeigt den neuesten von INNOQ, Projektseiten zeigen sie, wenn ihr Slug in `projects` steht. `language: en` markiert englische Originale.
 
 ### Talks
 
@@ -49,10 +49,10 @@ Vierte Collection `talks` in `src/content/talks/` (nur Frontmatter, ein Termin p
 
 ### Startseite
 
-Die Startseite erzählt in neun Kapiteln eine Geschichte, begleitet von einer Lagekarte, die das Scrollen durchfliegt. Der Blog ist ein eigener Teil unter `/blog`.
+Die Startseite stellt Ruben vor und erzählt dann in Kapiteln, was er macht: erst Beruf und KI, nach Feierabend Ehrenamt und Projekte. Dazu läuft eine Lagekarte mit, auf der er als Zeichen „Person“ von Ort zu Ort zieht. Die Reihenfolge ist nach Wichtigkeit gewählt, die Person steht immer zuerst. Der Blog ist ein eigener Teil unter `/blog`.
 
-- Texte: `src/lib/landing/<locale>.ts`, Original ist `de.ts`. Die anderen Sprachen haben denselben Typ, eine Änderung gehört in alle sieben Dateien. Nur Belegtes schreiben; ändert sich der Reifegrad eines Projekts, auch hier nachziehen.
-- Karte: `src/lib/map/`. `places.ts` hält Orte und Kamera je Kapitel, `terrain.ts` rechnet das Gelände, `map.ts` zeichnet, `story.ts` verbindet das Scrollen. Die Reihenfolge von `SCENES` und den Abschnitten mit `data-scene` in `Story.astro` muss übereinstimmen. Die Karte ist Schmuck (`aria-hidden`), jeder Inhalt steht im HTML.
+- Texte: `src/lib/landing/<locale>.ts`, Original ist `de.ts`. Die anderen Sprachen haben denselben Typ, eine Änderung gehört in alle sieben Dateien. Ton: so, wie Ruben es jemandem erzählen würde, in ganzen Sätzen, ohne Slogans, Pointen und Gegensatzpaare („nicht X, sondern Y“). Nur Belegtes schreiben; ändert sich der Reifegrad eines Projekts, auch hier nachziehen.
+- Karte: `src/lib/map/`. `places.ts` hält Orte, Kamera je Kapitel und Rubens Weg (`WAY`), `terrain.ts` rechnet das Gelände, `map.ts` zeichnet, `story.ts` verbindet das Scrollen. Die Reihenfolge von `SCENES` und den Abschnitten mit `data-scene` in `Story.astro` muss übereinstimmen; ein Kapitel mit `data-span="2"` belegt zwei Stationen. Die Karte ist Schmuck (`aria-hidden`), jeder Inhalt steht im HTML.
 - Taktische Zeichen zeichnet `src/lib/signs.ts` beim Bauen mit `@einsatzzeichen/core`; der Baukasten lädt sie fertig aus `/signs.json`.
 
 ### KI-Kennzeichnung

@@ -6,11 +6,9 @@ import { getLocale, localePath, stripLocale, useTranslations, type Alternates } 
 
 interface Props {
     alternates: Alternates;
-    /** Startseite: Der Kopf liegt über der nächtlichen Karte und beginnt dunkel. */
-    night?: boolean;
 }
 
-const {alternates, night = false} = Astro.props;
+const {alternates} = Astro.props;
 const locale = getLocale(Astro.url);
 const t = useTranslations(locale);
 const currentPath = stripLocale(Astro.url.pathname);
@@ -28,7 +26,7 @@ const navLinks = [
 ];
 ---
 
-<header class:list={['sticky top-0 z-50 border-b border-(--color-border) bg-(--color-bg)/85 text-(--color-text) backdrop-blur-lg', night && 'dark']}>
+<header class="sticky top-0 z-50 border-b border-(--color-border) bg-(--color-bg)/85 text-(--color-text) backdrop-blur-lg">
     <nav class="mx-auto flex max-w-(--content-width-wide) items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <a href={localePath(locale, '/')} class="group flex shrink-0 items-center gap-2 font-display text-lg sm:gap-2.5 sm:text-xl font-bold tracking-[-0.03em] text-(--color-text)" style="font-variation-settings: 'opsz' 24">
             <Image src={logo} alt="" width={32} height={32} class="h-8 w-8 rounded-full object-cover ring-2 ring-(--color-signal) ring-offset-2 ring-offset-(--color-bg)"/>

@@ -1,11 +1,13 @@
 ---
-// Die Geschichte der Startseite: eine Lagekarte, durch die das Scrollen führt. Jeder Abschnitt mit
+// Die Geschichte der Startseite: eine Lagekarte, durch die das Scrollen führt. Ruben steht als Zeichen
+// „Person“ darauf und zieht von Kapitel zu Kapitel mit: tagsüber Beruf, nach Feierabend Ehrenamt. Jeder Abschnitt mit
 // `data-scene` gehört zu einem Ort in src/lib/map/places.ts, in derselben Reihenfolge wie SCENES.
 import { Image } from 'astro:assets';
 import type { LandingCopy } from '../../lib/landing';
 import type { Locale } from '../../lib/i18n';
 import { localePath } from '../../lib/i18n';
-import type { Project } from '../../lib/projects';
+import { isoDate, type Project } from '../../lib/projects';
+import type { Talk } from '../../lib/talks';
 import { COMMAND_VEHICLE, COMMAND_VEHICLE_OFFLINE, LAUNCH_SITE, OWN_SIGN, UNITS } from '../../lib/map/places';
 import { builderSvg, DEFAULT_SIGN, signSvg, toDataUri } from '../../lib/signs';
 import LandingLink from './LandingLink.astro';
@@ -15,16 +17,17 @@ interface Props {
     copy: LandingCopy;
     locale: Locale;
     projects: Record<string, Project>;
+    talks: Talk[];
 }
-const {copy, locale, projects} = Astro.props;
+const {copy, locale, projects, talks} = Astro.props;
 const post = (slug: string) => localePath(locale, `/blog/${slug}`);
 
 const org = 'hilfsorganisation';
 // Zeichen auf der Karte: Ort, Sichtbarkeit von Kapitel bis Kapitel, Größe in Pixeln.
 const markers = [
-    {svg: signSvg({kind: 'formation', organization: org, tasks: ['biological-location']}), at: [330, 520], from: -1, to: 1.6, size: 62},
-    {svg: signSvg({kind: 'formation', organization: org, tasks: ['reconnaissance']}), at: [LAUNCH_SITE[0], LAUNCH_SITE[1] + 22], from: -1, to: 2.5, size: 62},
-    {svg: signSvg({kind: 'vehicle-land', organization: 'fuehrung-leitung'}), at: [COMMAND_VEHICLE[0] + 14, COMMAND_VEHICLE[1] + 8], from: -1, to: 2.5, size: 66},
+    {svg: signSvg({kind: 'formation', organization: org, tasks: ['biological-location']}), at: [330, 520], from: 7.7, to: 99, size: 62},
+    {svg: signSvg({kind: 'formation', organization: org, tasks: ['reconnaissance']}), at: [LAUNCH_SITE[0], LAUNCH_SITE[1] + 22], from: 7.7, to: 99, size: 62},
+    {svg: signSvg({kind: 'vehicle-land', organization: 'fuehrung-leitung'}), at: [COMMAND_VEHICLE[0] + 14, COMMAND_VEHICLE[1] + 8], from: 7.7, to: 99, size: 66},
     {svg: signSvg({kind: 'vehicle-land', organization: 'fuehrung-leitung'}), at: COMMAND_VEHICLE_OFFLINE, from: 5.5, to: 7.4, size: 74},
     {svg: signSvg({kind: 'formation', organization: 'feuerwehr', tasks: ['fire-fighting']}), at: UNITS[0], from: 5.5, to: 7.4, size: 62},
     {svg: signSvg({kind: 'formation', organization: 'thw', tasks: ['recovery']}), at: UNITS[1], from: 5.5, to: 7.4, size: 62},
@@ -34,7 +37,7 @@ const markers = [
 const shots = {bereitstand: projects.bereitstand.data.screenshot!, 'lifeline-hub': projects['lifeline-hub'].data.screenshot!};
 ---
 
-<div class="story dark" data-story>
+<div class="story" data-story>
     <div class="stage" aria-hidden="true">
         <canvas></canvas>
         <div class="markers">
@@ -42,59 +45,75 @@ const shots = {bereitstand: projects.bereitstand.data.screenshot!, 'lifeline-hub
             <div data-x={OWN_SIGN[0]} data-y={OWN_SIGN[1]} data-from="6.7" data-to="7.4">
                 <img src={toDataUri(builderSvg(...DEFAULT_SIGN))} width="150" height="150" alt="" data-own-sign/>
             </div>
+            <div class="me" data-me>
+                <img src={toDataUri(signSvg({kind: 'person', organization: org}))} width="96" height="96" alt=""/>
+                <span>Ruben</span>
+            </div>
         </div>
         <div class="veil"></div>
     </div>
 
     <div class="beats">
-        <section class="beat hero" data-scene="search">
+        <section class="beat hero" data-scene="me">
             <div class="column">
-                <h1>{copy.search.title}</h1>
-                <p class="lead">{copy.search.lead}</p>
+                <h1>{copy.me.title}</h1>
+                <p class="lead">{copy.me.lead}</p>
             </div>
-            <nav class="jump" aria-label={copy.search.jump}>
+            <nav class="jump" aria-label={copy.me.jump}>
                 {[
-                    {href: '#work', item: copy.search.work},
-                    {href: '#projects', item: copy.search.projects},
-                    {href: localePath(locale, '/blog'), item: copy.search.blog},
+                    {href: '#work', item: copy.me.work},
+                    {href: '#projects', item: copy.me.projects},
+                    {href: localePath(locale, '/blog'), item: copy.me.blog},
                 ].map(({href, item}) => (
                     <a {href}><strong>{item[0]}</strong><span>{item[1]}</span></a>
                 ))}
             </nav>
         </section>
 
-        <section class="beat" data-scene="intro">
+        <section class="beat" data-scene="work" id="work">
             <div class="column">
-                <h2>{copy.intro.title}</h2>
-                {copy.intro.text.map((p) => <p>{p}</p>)}
-                <div class="actions"><LandingLink href="https://github.com/rubenvitt/suchlage" variant="quiet">{copy.intro.link}</LandingLink></div>
-            </div>
-        </section>
-
-        <section class="beat" data-scene="paper">
-            <div class="column">
-                <h2>{copy.paper.title}</h2>
-                {copy.paper.text.map((p) => <p>{p}</p>)}
+                <h2>{copy.work.title}</h2>
+                {copy.work.text.map((p) => <p>{p}</p>)}
                 <div class="actions">
-                    <LandingLink href="https://flugmappe.de">{copy.paper.link}</LandingLink>
-                    <LandingLink href={post('papier-fliegt-nicht')} variant="quiet">{copy.paper.read}</LandingLink>
+                    <LandingLink href="https://ai-product-engineering.com/">{copy.work.link}</LandingLink>
+                    <LandingLink href="https://www.innoq.com/de/staff/ruben-vitt/" variant="quiet">{copy.work.profile}</LandingLink>
                 </div>
+                {talks.length > 0 && (
+                    <div class="talks">
+                        <h3>{copy.talks.title}</h3>
+                        <ul>
+                            {talks.map(({data}) => (
+                                <li>
+                                    <a href={data.url ?? data.eventUrl ?? '/talks'} lang="de">{data.title}</a>
+                                    <p><time datetime={isoDate(data.date)}>{isoDate(data.date)}</time> {data.event}, {data.location}{data.coSpeakers.length > 0 && `, ${copy.talks.with} ${data.coSpeakers.join(', ')}`}</p>
+                                </li>
+                            ))}
+                        </ul>
+                        <LandingLink href="/talks" variant="quiet" hreflang={locale === 'de' ? undefined : 'de'}>{copy.talks.all}</LandingLink>
+                    </div>
+                )}
             </div>
         </section>
 
-        <section class="beat" data-scene="evenings">
+        <section class="beat long" data-scene="run" data-span="2">
             <div class="column">
-                <h2>{copy.evenings.title}</h2>
-                {copy.evenings.text.map((p) => <p>{p}</p>)}
-                <div class="actions"><LandingLink href={post('drei-abende-drei-tools')} variant="quiet">{copy.evenings.read}</LandingLink></div>
+                <h2>{copy.run.title}</h2>
+                {copy.run.text.map((p) => <p>{p}</p>)}
+                <ol class="steps">
+                    {copy.run.steps.map(([name, text]) => <li data-step><strong>{name}</strong><span>{text}</span></li>)}
+                </ol>
+                <div class="actions"><LandingLink href={post('agent-contract')} variant="quiet">{copy.run.read}</LandingLink></div>
             </div>
         </section>
 
-        <section class="beat" data-scene="building">
+        <section class="beat" data-scene="volunteer">
             <div class="column">
-                <h2>{copy.building.title}</h2>
-                {copy.building.text.map((p) => <p>{p}</p>)}
-                <div class="actions"><LandingLink href={post('ehrenamt-software-betreiben')} variant="quiet">{copy.building.read}</LandingLink></div>
+                <h2>{copy.volunteer.title}</h2>
+                {copy.volunteer.text.map((p) => <p>{p}</p>)}
+                <div class="actions">
+                    <LandingLink href={post('drei-abende-drei-tools')} variant="quiet">{copy.volunteer.first}</LandingLink>
+                    <LandingLink href={post('ehrenamt-software-betreiben')} variant="quiet">{copy.volunteer.later}</LandingLink>
+                </div>
             </div>
         </section>
 
@@ -125,16 +144,14 @@ const shots = {bereitstand: projects.bereitstand.data.screenshot!, 'lifeline-hub
             </div>
         </section>
 
-        <section class="beat" data-scene="work" id="work">
+        <section class="beat long" data-scene="drones" data-span="2">
             <div class="column">
-                <h2>{copy.work.title}</h2>
-                {copy.work.text.map((p) => <p>{p}</p>)}
-                <ol class="steps">
-                    {copy.work.steps.map(([name, text]) => <li data-step><strong>{name}</strong><span>{text}</span></li>)}
-                </ol>
+                <h2>{copy.drones.title}</h2>
+                {copy.drones.text.map((p) => <p>{p}</p>)}
                 <div class="actions">
-                    <LandingLink href="https://ai-product-engineering.com/">{copy.work.link}</LandingLink>
-                    <LandingLink href="https://www.innoq.com/de/staff/ruben-vitt/" variant="quiet">{copy.work.profile}</LandingLink>
+                    <LandingLink href="https://flugmappe.de">{copy.drones.link}</LandingLink>
+                    <LandingLink href={post('papier-fliegt-nicht')} variant="quiet">{copy.drones.read}</LandingLink>
+                    <LandingLink href="https://github.com/rubenvitt/suchlage" variant="quiet">{copy.drones.suchlage}</LandingLink>
                 </div>
             </div>
         </section>
@@ -152,7 +169,7 @@ if (builder) startSignBuilder(builder);
 
 <style>
     .story {
-        --ground: rgb(24 50 59);
+        --ground: rgb(231 233 227);
         --gutter: clamp(1.25rem, 5vw, 5rem);
         --header: 3.625rem;
         position: relative;
@@ -161,6 +178,9 @@ if (builder) startSignBuilder(builder);
         background: var(--ground);
         color: var(--color-text);
         transition: color 0.4s;
+    }
+    :global(.dark) .story {
+        --ground: rgb(24 50 59);
     }
     .stage {
         position: sticky;
@@ -187,7 +207,35 @@ if (builder) startSignBuilder(builder);
     .markers :global([data-own-sign]) {
         filter: drop-shadow(1px 0 0 #e9ebe6) drop-shadow(-1px 0 0 #e9ebe6) drop-shadow(0 1px 0 #e9ebe6) drop-shadow(0 -1px 0 #e9ebe6);
     }
-    /* Der Text steht links auf dunklem Grund, rechts bleibt die Karte frei. */
+    .me {
+        display: grid;
+        justify-items: center;
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        text-shadow: 0 0 3px var(--ground), 0 0 3px var(--ground), 0 0 8px var(--ground);
+    }
+    .me img {
+        filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.28));
+    }
+    /* Zwei Wellen beim Laden: Hier stehe ich. */
+    .me::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        width: 6rem;
+        height: 6rem;
+        border: 3px solid var(--color-signal);
+        border-radius: 50%;
+        opacity: 0;
+        animation: here 1.6s ease-out 0.5s 2;
+    }
+    @keyframes here {
+        from { transform: scale(0.5); opacity: 1; }
+        to { transform: scale(2.2); opacity: 0; }
+    }
+    /* Der Text steht links auf ruhigem Grund, rechts bleibt die Karte frei. */
     .veil {
         position: absolute;
         inset: 0;
@@ -214,6 +262,46 @@ if (builder) startSignBuilder(builder);
     .column {
         width: min(100%, 34rem);
     }
+    /* Der Text bleibt stehen, während die Karte weiterläuft. */
+    .long {
+        align-items: flex-start;
+        min-height: 190vh;
+        min-height: 190svh;
+    }
+    .long .column {
+        position: sticky;
+        top: 6rem;
+    }
+    .talks {
+        margin-top: 2.5rem;
+    }
+    .talks h3 {
+        margin-bottom: 0.5rem;
+        font-size: 1.375rem;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+    }
+    .talks li {
+        padding: 0.75rem 0;
+        border-top: 1px solid color-mix(in srgb, var(--color-text) 24%, transparent);
+        line-height: 1.45;
+    }
+    .talks li a {
+        font-weight: 650;
+        text-decoration: none;
+    }
+    .talks li a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+    .talks li p {
+        color: var(--color-text-secondary);
+    }
+    .talks time {
+        margin-right: 0.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+    }
     .beat h2,
     .beat h1 {
         font-variation-settings: 'opsz' 96;
@@ -223,7 +311,8 @@ if (builder) startSignBuilder(builder);
     }
     .beat h2 {
         margin-bottom: 1.75rem;
-        font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+        font-size: clamp(2.25rem, 4.3vw, 3.875rem);
+        text-wrap: balance;
     }
     .beat .column > p {
         max-width: 32rem;
@@ -265,16 +354,16 @@ if (builder) startSignBuilder(builder);
         padding-block: calc(var(--header) + clamp(2rem, 8vh, 6rem)) 1.5rem;
     }
     .hero .column {
-        width: min(100%, 52rem);
+        width: min(100%, 60rem);
     }
     .hero h1 {
-        font-size: clamp(2.75rem, 7.6vw, 7rem);
-        line-height: 0.94;
+        font-size: clamp(2.75rem, min(10.4vw, 19vh), 10.5rem);
+        line-height: 0.88;
         letter-spacing: -0.045em;
     }
     .hero .lead {
         margin-top: 1.75rem;
-        max-width: 30rem;
+        max-width: 34rem;
     }
     .jump {
         display: grid;
@@ -284,6 +373,7 @@ if (builder) startSignBuilder(builder);
     }
     .jump a {
         display: grid;
+        align-content: start;
         gap: 0.125rem;
         padding: 1rem 0;
         text-decoration: none;
@@ -354,6 +444,10 @@ if (builder) startSignBuilder(builder);
             width: 3rem;
             height: 3rem;
         }
+        .me img {
+            width: 4.5rem;
+            height: 4.5rem;
+        }
         .markers :global([data-own-sign]) {
             width: 6rem;
             height: 6rem;
@@ -371,7 +465,7 @@ if (builder) startSignBuilder(builder);
             background: linear-gradient(transparent, color-mix(in srgb, var(--ground) 80%, transparent) 3rem);
         }
         .hero h1 {
-            font-size: clamp(2.25rem, 10.6vw, 4rem);
+            font-size: clamp(2.5rem, 15vw, 6rem);
         }
         .hero .lead {
             margin-top: 1rem;
@@ -407,6 +501,9 @@ if (builder) startSignBuilder(builder);
         .story,
         .steps li::before {
             transition: none;
+        }
+        .me::before {
+            animation: none;
         }
     }
 </style>

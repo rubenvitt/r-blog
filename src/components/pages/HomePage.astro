@@ -13,16 +13,16 @@ import { getPosts, postSlug } from '../../lib/posts';
 import { getProjects } from '../../lib/projects';
 import { getTalks, splitByDate } from '../../lib/talks';
 
-// Startseite für jede Sprache: Geschichte mit Lagekarte, Beruf, Projekte, neueste Posts, Kontakt.
+// Startseite für jede Sprache: Geschichte mit Lagekarte, Labs, Projekte, neueste Artikel, Kontakt.
 // Der Blog selbst steht unter /blog (BlogPage).
 const locale = getLocale(Astro.url);
 const copy = LANDING[locale];
 const projects = Object.fromEntries((await getProjects()).map((p) => [p.id, p]));
 const talks = splitByDate(await getTalks()).upcoming.slice(0, 3);
-const articles = (await getCollection('extern', ({data}) => data.publisher === 'INNOQ'))
-    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-    .slice(0, 3);
-const posts = (await getPosts(locale)).slice(0, 3);
+// Die neuesten Posts und der neueste Artikel bei INNOQ in einer Liste wie auf /blog.
+const articles = await getCollection('extern', ({data}) => data.publisher === 'INNOQ' && locale === 'de');
+const newest = (a: {data: {date: Date}}, b: {data: {date: Date}}) => b.data.date.valueOf() - a.data.date.valueOf();
+const posts = [...(await getPosts(locale)).slice(0, 3), ...articles.sort(newest).slice(0, 1)].sort(newest);
 const contacts = [
     ['hello@rubeen.dev', 'mailto:hello@rubeen.dev'],
     ['LinkedIn', 'https://www.linkedin.com/in/ruben-vitt'],
@@ -30,15 +30,24 @@ const contacts = [
 ];
 ---
 
-<BaseLayout title={copy.title} description={copy.description} alternates={alternatesFor('/')} nightHeader>
-    <Story {copy} {locale} {projects}/>
-    <Labs {copy} {locale} {projects} {talks} {articles}/>
+<BaseLayout title={copy.title} description={copy.description} alternates={alternatesFor('/')}>
+    <Story {copy} {locale} {projects} {talks}/>
+    <Labs {copy} {locale} {projects}/>
     <ProjectMap copy={copy.projects} {locale} {projects}/>
     <div class="more">
         <section id="posts">
             <h2>{copy.blog.title}</h2>
             <div class="posts">
-                {posts.map((post) => (
+                {posts.map((post) => post.collection === 'extern' ? (
+                    <PostCard
+                            title={post.data.title}
+                            description={post.data.description}
+                            date={post.data.date}
+                            tags={[]}
+                            slug={post.id}
+                            external={post.data}
+                    />
+                ) : (
                     <PostCard
                             title={post.data.title}
                             description={post.data.description}
