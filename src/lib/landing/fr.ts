@@ -8,17 +8,18 @@ export const fr: LandingCopy = {
     'Le texte de cette page a été créé avec une IA générative et traduit de l’original allemand.',
   me: {
     title: 'Salut, moi c’est Ruben.',
-    lead: 'Je suis consultant chez INNOQ et j’aide des équipes à intégrer l’IA dans leurs logiciels de façon à ce qu’on puisse compter dessus. Sur mon temps libre, je suis bénévole dans la protection civile et je développe les logiciels qui nous y manquaient.',
+    lead: 'Je suis consultant chez INNOQ et je conseille des équipes qui veulent intégrer l’IA à leurs logiciels de façon à ce qu’on puisse compter dessus. Sur mon temps libre, je suis bénévole dans la protection civile et je développe les logiciels qui nous y manquaient.',
     jump: 'Aller directement à',
-    work: ['Métier', 'IA dans les produits, ateliers, conférences'],
+    work: ['Métier', 'Conseil en IA, ateliers, conférences'],
     projects: ['Projets', 'Lifeline Hub, Bereitstand, einsatzzeichen et d’autres'],
     blog: ['Blog', 'Ce que j’apprends des deux côtés'],
   },
   work: {
-    title: 'Au travail, je m’occupe d’une IA qui tient au quotidien.',
+    title: 'Au travail, je conseille des clients sur l’IA et le logiciel.',
     text: [
-      'Une démo avec un modèle de langage se construit vite. C’est après que ça devient difficile, quand de vraies personnes s’en servent et que les réponses doivent être justes à chaque fois. C’est là que j’aide.',
-      'Chez INNOQ, j’ai construit pour cela avec Michael Seel le thème AI Product Engineering. Nous animons aussi des ateliers sur le sujet.',
+      'Avant de recommander quoi que ce soit, je regarde ce qui existe déjà et ce qui coince. Ensuite, on voit ensemble où l’IA aide vraiment et ce que cela change pour l’architecture. Si un logiciel classique suffit, je le dis aussi.',
+      'Quand on passe à la réalisation, j’aide à faire de la démo quelque chose qui fonctionne au quotidien. Avec Michael Seel, j’ai développé pour cela le sujet AI Product Engineering chez INNOQ. Nous animons aussi des ateliers.',
+      'En interne, je cherche comment l’IA peut nous aider à entretenir nos connaissances et à les retrouver.',
     ],
     link: 'AI Product Engineering',
     profile: 'Mon profil chez INNOQ',

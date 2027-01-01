@@ -8,17 +8,18 @@ export const en: LandingCopy = {
     'The text of this page was created with generative AI and translated from the German original.',
   me: {
     title: 'Hi, I’m Ruben.',
-    lead: 'I’m a consultant at INNOQ and help teams build AI into their software in a way people can depend on. In my spare time I volunteer in civil protection and build the software we were missing there.',
+    lead: 'I’m a consultant at INNOQ and advise teams on building AI into their software in a way people can depend on. In my spare time I volunteer in civil protection and build the software we were missing there.',
     jump: 'Go straight to',
-    work: ['Work', 'AI in products, workshops, talks'],
+    work: ['Work', 'AI consulting, workshops, talks'],
     projects: ['Projects', 'Lifeline Hub, Bereitstand, einsatzzeichen and more'],
     blog: ['Blog', 'What I learn from both'],
   },
   work: {
-    title: 'At work, I care about AI that holds up in daily use.',
+    title: 'At work I advise clients on AI and software.',
     text: [
-      'A demo with a language model is quickly built. The hard part comes afterwards, when real people work with it and the answers have to be right every time. That’s the part I help with.',
-      'At INNOQ, Michael Seel and I built up the topic of AI Product Engineering for this. We run workshops on it, too.',
+      'Before I recommend anything, I look at what’s already there and where it gets stuck. Then we work out together where AI really helps and what that means for the architecture. If ordinary software will do, I say so.',
+      'When it comes to building, I help turn the demo into something that works day to day. Michael Seel and I set up the topic of AI Product Engineering at INNOQ for this. We run workshops on it too.',
+      'Internally, I look into how AI can help us maintain our own knowledge and find it again.',
     ],
     link: 'AI Product Engineering',
     profile: 'My INNOQ profile',

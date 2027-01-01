@@ -8,17 +8,18 @@ export const de = {
   aiNote: 'Der Text dieser Startseite wurde mit generativer KI erzeugt.',
   me: {
     title: 'Hallo, ich bin Ruben.',
-    lead: 'Ich bin Consultant bei INNOQ und helfe Teams, KI so in ihre Software einzubauen, dass man sich darauf verlassen kann. In meiner Freizeit bin ich im Katastrophenschutz und baue die Software, die uns dort gefehlt hat.',
+    lead: 'Ich bin Consultant bei INNOQ und berate Teams, wie sie KI so in ihre Software einbauen, dass man sich darauf verlassen kann. In meiner Freizeit bin ich im Katastrophenschutz und baue die Software, die uns dort gefehlt hat.',
     jump: 'Direkt zu',
-    work: ['Beruf', 'KI im Produkt, Workshops, Vorträge'],
+    work: ['Beruf', 'Beratung zu KI, Workshops, Vorträge'],
     projects: ['Projekte', 'Lifeline Hub, Bereitstand, einsatzzeichen und mehr'],
     blog: ['Blog', 'Was ich bei beidem lerne'],
   },
   work: {
-    title: 'Im Job geht es mir um KI, die im Alltag funktioniert.',
+    title: 'Im Job berate ich Kunden zu KI und Software.',
     text: [
-      'Eine Demo mit einem Sprachmodell ist schnell gebaut. Anstrengend wird es danach, wenn echte Leute damit arbeiten und die Antworten jedes Mal stimmen sollen. Bei diesem Teil helfe ich.',
-      'Mit Michael Seel habe ich bei INNOQ dafür das Thema AI Product Engineering aufgebaut. Wir geben dazu auch Workshops.',
+      'Bevor ich etwas empfehle, schaue ich mir an, was schon da ist und wo es hakt. Dann klären wir zusammen, wo KI wirklich hilft und was das für die Architektur heißt. Wenn normale Software reicht, sage ich das auch.',
+      'Beim Bauen helfe ich, aus der Demo etwas zu machen, das im Alltag funktioniert. Mit Michael Seel habe ich dafür bei INNOQ das Thema AI Product Engineering aufgebaut. Wir geben dazu auch Workshops.',
+      'Intern beschäftige ich mich damit, wie KI uns hilft, unser Wissen zu pflegen und wiederzufinden.',
     ],
     link: 'AI Product Engineering',
     profile: 'Mein Profil bei INNOQ',

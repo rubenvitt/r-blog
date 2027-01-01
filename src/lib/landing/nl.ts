@@ -8,17 +8,18 @@ export const nl: LandingCopy = {
     'De tekst van deze pagina is met generatieve AI gemaakt en uit het Duitse origineel vertaald.',
   me: {
     title: 'Hoi, ik ben Ruben.',
-    lead: 'Ik ben consultant bij INNOQ en help teams om AI zo in hun software in te bouwen dat je erop kunt vertrouwen. In mijn vrije tijd ben ik vrijwilliger in de rampenbestrijding en bouw ik de software die we daar misten.',
+    lead: 'Ik ben consultant bij INNOQ en adviseer teams hoe ze AI zo in hun software inbouwen dat je erop kunt vertrouwen. In mijn vrije tijd ben ik vrijwilliger in de rampenbestrijding en bouw ik de software die we daar misten.',
     jump: 'Direct naar',
-    work: ['Werk', 'AI in producten, workshops, talks'],
+    work: ['Werk', 'Advies over AI, workshops, talks'],
     projects: ['Projecten', 'Lifeline Hub, Bereitstand, einsatzzeichen en meer'],
     blog: ['Blog', 'Wat ik van allebei leer'],
   },
   work: {
-    title: 'Op mijn werk gaat het me om AI die in de praktijk werkt.',
+    title: 'Op mijn werk adviseer ik klanten over AI en software.',
     text: [
-      'Een demo met een taalmodel is snel gebouwd. Lastig wordt het daarna, als echte mensen ermee werken en de antwoorden elke keer moeten kloppen. Bij dat deel help ik.',
-      'Met Michael Seel heb ik daarvoor bij INNOQ het thema AI Product Engineering opgebouwd. We geven er ook workshops over.',
+      'Voordat ik iets aanraad, kijk ik wat er al is en waar het vastloopt. Daarna zoeken we samen uit waar AI echt helpt en wat dat voor de architectuur betekent. Als gewone software genoeg is, zeg ik dat ook.',
+      'Bij het bouwen help ik om van de demo iets te maken dat in de praktijk werkt. Met Michael Seel heb ik daarvoor bij INNOQ het thema AI Product Engineering opgezet. We geven er ook workshops over.',
+      'Intern houd ik me bezig met hoe AI ons helpt om onze kennis bij te houden en terug te vinden.',
     ],
     link: 'AI Product Engineering',
     profile: 'Mijn profiel bij INNOQ',
