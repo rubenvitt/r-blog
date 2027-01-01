@@ -8,17 +8,18 @@ export const sv: LandingCopy = {
     'Texten på den här sidan är skapad med generativ AI och översatt från det tyska originalet.',
   me: {
     title: 'Hej, jag heter Ruben.',
-    lead: 'Jag är konsult på INNOQ och hjälper team att bygga in AI i sin programvara så att det går att lita på den. På fritiden är jag frivillig i civilskyddet och bygger den programvara som vi saknade där.',
+    lead: 'Jag är konsult på INNOQ och ger team råd om hur de bygger in AI i sin programvara så att det går att lita på den. På fritiden är jag frivillig i civilskyddet och bygger den programvara som vi saknade där.',
     jump: 'Direkt till',
-    work: ['Jobbet', 'AI i produkter, workshoppar, föredrag'],
+    work: ['Jobbet', 'Rådgivning om AI, workshoppar, föredrag'],
     projects: ['Projekt', 'Lifeline Hub, Bereitstand, einsatzzeichen med flera'],
     blog: ['Blogg', 'Det jag lär mig av båda'],
   },
   work: {
-    title: 'På jobbet handlar det om AI som håller i vardagen.',
+    title: 'På jobbet ger jag kunder råd om AI och programvara.',
     text: [
-      'En demo med en språkmodell går snabbt att bygga. Det jobbiga kommer sedan, när riktiga människor använder den och svaren ska stämma varje gång. Det är den delen jag hjälper till med.',
-      'På INNOQ har jag tillsammans med Michael Seel byggt upp ämnet AI Product Engineering för just det. Vi håller också workshoppar.',
+      'Innan jag rekommenderar något tittar jag på vad som redan finns och var det tar stopp. Sedan reder vi tillsammans ut var AI verkligen hjälper och vad det betyder för arkitekturen. Räcker det med vanlig programvara säger jag det också.',
+      'När det är dags att bygga hjälper jag till att göra demon till något som fungerar i vardagen. Tillsammans med Michael Seel har jag byggt upp området AI Product Engineering på INNOQ för just det. Vi håller också workshoppar om det.',
+      'Internt arbetar jag också med hur vi kan göra vår egen kunskap lättare att använda.',
     ],
     link: 'AI Product Engineering',
     profile: 'Min profil på INNOQ',

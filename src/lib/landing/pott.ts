@@ -8,17 +8,18 @@ export const pott: LandingCopy = {
     'Den Text auf der Startseite hat ’ne generative KI gemacht und ausm Hochdeutschen übersetzt.',
   me: {
     title: 'Tach, ich bin der Ruben.',
-    lead: 'Ich bin Consultant bei INNOQ und helf Teams, KI so in ihre Software reinzubauen, dat man sich drauf verlassen kann. Nach Feierabend bin ich im Katastrophenschutz und bau die Software, die uns da gefehlt hat.',
+    lead: 'Ich bin Consultant bei INNOQ und berat Teams, wie se KI so in ihre Software reinbauen, dat man sich drauf verlassen kann. Nach Feierabend bin ich im Katastrophenschutz und bau die Software, die uns da gefehlt hat.',
     jump: 'Direkt nach',
-    work: ['Maloche', 'KI im Produkt, Workshops, Vorträge'],
+    work: ['Maloche', 'Beratung zu KI, Workshops, Vorträge'],
     projects: ['Baustellen', 'Lifeline Hub, Bereitstand, einsatzzeichen und noch wat'],
     blog: ['Blog', 'Wat ich bei beidem lern'],
   },
   work: {
-    title: 'Auf Maloche geht et mir um KI, die im Alltach läuft.',
+    title: 'Auf Maloche berat ich Kunden zu KI und Software.',
     text: [
-      'So ’ne Demo mit ’nem Sprachmodell hasse schnell gebaut. Anstrengend wird et danach, wenn echte Leute damit arbeiten und die Antworten jedes Ma stimmen sollen. Da helf ich bei.',
-      'Mit Michael Seel hab ich dafür bei INNOQ dat Thema AI Product Engineering aufgebaut. Workshops machen wir da auch zu.',
+      'Bevor ich wat empfehl, guck ich mir an, wat schon da is und wo et hakt. Dann klären wir zusammen, wo KI echt hilft und wat dat für die Architektur heißt. Wenn normale Software reicht, sach ich dat auch.',
+      'Beim Bauen helf ich, aus der Demo wat zu machen, dat im Alltach läuft. Mit Michael Seel hab ich dafür bei INNOQ dat Thema AI Product Engineering aufgebaut. Wir geben da auch Workshops zu.',
+      'Intern kümmer ich mich auch noch drum, wie wir unser Wissen besser aufbereiten können.',
     ],
     link: 'AI Product Engineering',
     profile: 'Mein Profil bei INNOQ',
